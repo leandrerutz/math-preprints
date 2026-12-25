@@ -1,0 +1,818 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.14in]{geometry}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue,
+  pdftitle={Unbounded minimum degree under strict increase of the Wiener index},
+  pdfsubject={Preprint on Cambie's Question 14},pdfauthor={Leandre Rutz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Sol}{\v{S}olt\'es}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calX}{\mathcal X}
+\setlength{\emergencystretch}{1.5em}
+\title{Unbounded minimum degree under strict\\increase of the Wiener index}
+\author{Leandre Rutz\\[2pt]\small\href{https://orcid.org/0009-0003-7637-1553}{ORCID iD\enspace 0009-0003-7637-1553}}
+\date{\normalsize Preprint \enspace$\cdot$\enspace 24 December 2026 \enspace$\cdot$\enspace\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer $D$ we construct a finite simple bipartite
+graph of minimum degree at least $D$ in which deleting any
+one vertex preserves connectivity and strictly increases the
+Wiener index. This answers Question~14 of Cambie in the negative.
+The construction uses words on a cycle, with certain coordinates
+absent on prescribed intervals. For many pairs a unique longest
+interval can be omitted. This forces a prescribed vertex in
+each of a long sequence of layers, at a cost of at least four
+additional steps to avoid it. A variant with just two degrees
+gives any prescribed relative change between $-1$ and $1/5$ in
+the limit, uniformly at every vertex, where the change is
+measured relative to the lost transmission.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite simple connected graph $G$ write
+\[
+ W(G)=\sum_{\{x,y\}\subseteq V(G)}d_G(x,y),\qquad
+ T(v)=\sum_{x\in V(G)}d_G(v,x).
+\]
+The first sum is over unordered pairs of distinct vertices.
+The problem of \Sol~\cite{soltes} concerns graphs satisfying
+$W(G-v)=W(G)$ for every vertex $v$, with all the graphs $G-v$
+connected. Cambie~\cite[Question~14]{cambie} asks whether the
+weaker condition $W(G-v)\ge W(G)$ at every vertex implies
+minimum degree at most seven.
+
+\begin{theorem}\label{answer}
+For every integer $q\ge32\,000\,000$ there is a finite simple
+connected bipartite graph $G$ of minimum degree $q+1$ such that
+for every vertex $v$, the graph $G-v$ is connected and
+\[
+ W(G-v)-W(G)\ \ge\ T(v)/15>0 .
+\]
+\end{theorem}
+
+For a surviving pair put
+$\eps_v(x,y)=d_{G-v}(x,y)-d_G(x,y)$ and set this to zero for
+coincident endpoints or for $v\in\{x,y\}$. Write
+$E_v=\frac12\sum_{x,y}\eps_v(x,y)$. Then
+\begin{equation}\label{eq:basic}
+ W(G-v)-W(G)=E_v-T(v).
+\end{equation}
+We obtain the lower bound on $E_v$ from paths on a cycle.
+Many edges of the cycle must be crossed to make the required
+changes of symbols. In a few prescribed intervals one can
+change a whole list of symbols by going only as far as an
+end of the interval and returning. We choose distinct interval
+lengths so that the best choice of where to turn back is
+unambiguous. All degrees, including those inside the intervals,
+can be made large. After the explicit proof we give a second
+construction in Theorem~\ref{relative} in which the minimum
+degree tends to infinity and the ratio of extreme degrees
+can be made arbitrarily close to one.
+
+\section{A cycle with partially specified words}
+
+Set $k=320\,000$. On an oriented cycle place $k$ distinguished
+edges $e_0,\ldots,e_{k-1}$ in cyclic order, called switches.
+Indices of switches are read modulo $k$. The edges strictly
+between $e_i$ and $e_{i+1}$ constitute a gap. An ordinary gap
+has one edge. At the 32 indices
+\[
+ i_j=(j-1)\,10\,000,\quad 1\le j\le32,
+\]
+use a special gap of $g_j=h_j+2$ edges, with $h_j=2j-1$.
+In order these are an initial edge, $h_j$ middle edges
+$f_{j,1},\ldots,f_{j,h_j}$, and a final edge. The cycle has
+even length
+\[
+ L=2k+\sum_{j=1}^{32}(h_j+1)=641\,056.
+\]
+We call its vertices layers. A special gap includes its two
+end layers. The total number of layers in special gaps is
+$S=\sum_j(g_j+1)=1120$.
+
+Take a set $\calX$ of full words with the following coordinates,
+all having alphabet $\{1,\ldots,q\}$:
+\begin{itemize}
+\item one coordinate $C_i$ for each switch $e_i$,
+\item coordinates $A_{j,l},B_{j,l}$ for $1\le j\le32$,
+      $1\le l\le h_j$.
+\end{itemize}
+Thus $M=|\calX|=q^{k+2\sum_jh_j}$. The coordinates $C_i$ are
+present at all layers. In a special gap with $i=i_j$,
+$A_{j,l}$ is absent from the layer just after $e_i$ up to and
+including the layer just before $f_{j,l}$. Similarly $B_{j,l}$
+is absent from the layer just after $f_{j,l}$ up to and including
+the layer just before $e_{i+1}$. All other occurrences of these
+coordinates are present. In particular, every layer outside
+special gaps has all $M$ words.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(340,100)
+\put(9,75){\line(1,0){322}}
+\multiput(9,75)(46,0){8}{\circle*{4}}
+\put(32,87){\makebox(0,0){$e_i$}}
+\put(78,87){\makebox(0,0){\small first}}
+\put(124,87){\makebox(0,0){$f_1$}}
+\put(170,87){\makebox(0,0){$f_2$}}
+\put(216,87){\makebox(0,0){$f_3$}}
+\put(262,87){\makebox(0,0){\small last}}
+\put(308,87){\makebox(0,0){$e_{i+1}$}}
+\put(32,57){\makebox(0,0)[r]{$A_1$}}
+\put(32,47){\makebox(0,0)[r]{$A_2$}}
+\put(32,37){\makebox(0,0)[r]{$A_3$}}
+\put(32,27){\makebox(0,0)[r]{$B_1$}}
+\put(32,17){\makebox(0,0)[r]{$B_2$}}
+\put(32,7){\makebox(0,0)[r]{$B_3$}}
+\linethickness{1.1pt}
+\put(55,57){\line(1,0){46}}
+\put(55,47){\line(1,0){92}}
+\put(55,37){\line(1,0){138}}
+\put(147,27){\line(1,0){138}}
+\put(193,17){\line(1,0){92}}
+\put(239,7){\line(1,0){46}}
+\end{picture}
+\caption{A special gap with three middle edges. Each horizontal
+bar indicates the layers where the named coordinate is absent.
+We suppress the index $j$.}\label{fig:gap}
+\end{figure}
+
+The vertices of $G$ over a layer are the assignments of symbols
+to its present coordinates. Join vertices on consecutive layers
+if they agree in every coordinate present at both, with the
+sole exception that on $e_i$ the coordinate $C_i$ may change
+freely. Edges are undirected. This gives a simple bipartite
+graph since $L$ is even.
+
+Each switch gives at least $q$ neighbours in either direction.
+A middle edge does the same, since one coordinate disappears
+and another appears. Each remaining edge gives exactly one
+neighbour on the other side. No two of these remaining edges
+are consecutive. Thus $\delta(G)\ge q+1$, with equality at
+the ends of any switch with ordinary gaps on both sides.
+
+Each full word gives a cycle of length $L$ by restriction at
+every layer. This cycle remains connected on its surviving
+vertices after a single deletion. If two full words differ
+only at $C_i$, the two corresponding cycles have two
+vertex-disjoint cross edges at $e_i$. If they differ only at
+one of the other coordinates, they share vertices on at least
+two layers, by the initial and final edges in Figure~\ref{fig:gap}.
+The cycles cover all vertices and any two words are linked by
+successive changes of one symbol. This proves both connectivity
+claims.
+
+For later use, the distance between any two vertices on layers
+$s,t$ is at most $L+\ell$, where $\ell$ is the shorter cyclic
+distance between the layers. Traverse a full cycle and then
+a shorter arc. For each $C_i$ use the last traversal of its
+switch to set the target value. Each other coordinate can be
+set when it reappears after its last absence, if it is present
+at the target. These choices are independent. Since each layer
+has at most $M$ vertices and the sum of distances from a vertex
+of an even cycle is $L^2/4$, we have
+\begin{equation}\label{trans}
+ T(v)\le \tfrac54 L^2M .
+\end{equation}
+
+\section{The cost of avoiding a vertex}
+
+Consider endpoints $x,y$ in layers $s,t$ outside all special
+gaps. Assume that their values of $C_i$ differ for every $i$
+and that
+\begin{equation}\label{range}
+ 20\,000<\ell<L/2-66 .
+\end{equation}
+The short arc contains at least one entire special gap. Indeed
+between the end of one special gap and the beginning of the
+next there are $10\,000$ switches and $9999$ ordinary gap edges,
+and neither endpoint lies in a special gap. Let $J$ be the
+longest special gap on the short arc and write $g$ for its
+length. All other gaps on this arc have length at most $g-2$.
+
+\begin{lemma}\label{forced}
+For each layer $u$ strictly inside the long arc, there is a
+vertex $w$ of that layer such that $\eps_w(x,y)\ge4$.
+\end{lemma}
+\begin{proof}
+Every walk projects, step for step, to a walk on the cycle.
+Each switch must occur. There is a walk of length
+\begin{equation}\label{route}
+ d_0=L+\ell-2g
+\end{equation}
+obtained by going from $s$ to the first end of $J$ along
+the short arc and returning to $s$, then traversing the long
+arc to $t$, and finally going to the other end of $J$ along
+the short arc and returning to $t$.
+This route admits all changes. It crosses every switch and
+visits a layer of absence of every other coordinate. In
+particular it reaches both end layers of $J$, where respectively
+all of one list of coordinates and all of the other are absent.
+As in the proof of \eqref{trans}, each coordinate can be assigned
+independently.
+
+We now classify all projections of length at most $d_0+2$.
+If no edge is missed, the edges used an odd number of times
+form one of the two arcs between the endpoints, by parity
+at each layer. Hence the length is at least $L+\ell$.
+Otherwise, the missed edges form a single consecutive interval
+by connectedness of the support, and this interval lies inside
+a gap since every switch occurs. If its length is $c$ and it
+lies on the long arc, the short arc is traversed at least once
+and the other used edges at least twice. The lower bound is
+$2L-\ell-2c$, greater than $L+\ell$ by \eqref{range} and
+$c\le65$. If the missed interval is on the short arc the
+bound is $L+\ell-2c$. These counts follow also by opening
+the cycle at a missed edge and using the unique path between
+$s$ and $t$ on the resulting line.
+
+It follows that $d_G(x,y)=d_0$ and that any walk of length at
+most $d_0+2$ misses either all of $J$ or all but one of its
+edges. In the latter case the one used edge of $J$ is its
+initial or final edge. It is traversed twice and can change
+no symbols. In both cases the projection uses no middle edge
+of $J$. When it misses all of $J$, at most one edge can be
+traversed twice above its minimum multiplicity, because the
+multiplicities on the line have fixed parity.
+
+Fix $u$ in the interior of the long arc. There is a visit to
+$u$ that separates the two sides of the projected walk. More
+precisely, on the line opened inside the missed interval,
+assume that $s$ precedes $u$ and $u$ precedes $t$. Either the
+edge immediately to the left of $u$ or the one immediately
+to its right is crossed just once, since both are long-arc
+edges. In the first case take the arrival from the left, and
+in the second take the departure to the right. Before this
+visit the walk lies weakly to the left of $u$, and afterwards
+weakly to its right.
+
+At this visit every present coordinate is forced, independently
+of the walk. For $C_i$ the switch is on just one side of $u$,
+so the opposite side carries this coordinate unchanged from
+its endpoint. For each other coordinate present at $u$, its
+interval of absence is entirely on one side of $u$ if the
+coordinate belongs to a gap other than $J$. If it belongs to
+$J$, the walk can meet its interval of absence only at one
+end of $J$, possibly including the adjacent layer reached
+along the initial or final edge. This end is fixed by the
+coordinate, since the walk uses no middle edge there. In all
+cases a side on which the coordinate is unchanged is specified
+by $u,J$ and the coordinate itself. The value must be the
+one at the endpoint on that side.
+
+Thus the visit is to the very same vertex $w$ in every walk
+of length at most $d_0+2$. Since $G$ is bipartite, avoiding
+$w$ costs at least four extra steps.
+\end{proof}
+
+\section{Counting the forced vertices}
+
+Fix any layer $u$. For a given $\ell$ satisfying \eqref{range}
+there are $2(L-\ell-1)$ ordered choices of $s,t$ at separation
+$\ell$ with $u$ strictly inside the long arc. Indeed there are
+two orientations, and in each there are $L-\ell-1$ choices
+of the position of $u$ on that arc. Removing all choices with
+one or both endpoints in a special gap leaves at least
+\begin{equation}\label{count}
+ 2\sum_{l=20\,001}^{L/2-67}(L-l-1)-2SL
+ =281\,492\,534\,288
+\end{equation}
+ordered layer pairs. At each of them at least $(99/100)M^2$
+ordered vertex pairs differ in every $C_i$, since the fraction
+failing is at most $k/q\le1/100$. Multiplying \eqref{count}
+by $99/100$ gives more than $2L^2/3$.
+
+By Lemma~\ref{forced} the sum of $E_w$ over the vertices in this
+layer is at least
+\[
+ \tfrac12\cdot4\cdot\tfrac23 L^2 M^2=\tfrac43 L^2M^2 .
+\]
+The factor $1/2$ accounts for the ordering of the pairs.
+Independent permutations of the alphabet in each coordinate,
+applied wherever the coordinate is present, act transitively
+within each layer. The layer has at most $M$ vertices. Therefore
+$E_v\ge \tfrac43 L^2 M$ for every vertex $v$. Combining
+\eqref{eq:basic} and \eqref{trans} yields
+\[
+ W(G-v)-W(G)\ge \tfrac1{12}L^2M\ge T(v)/15,
+\]
+as asserted.
+
+\section{Prescribing the relative change at every vertex}
+
+The large variation of vertex degrees and layer sizes in the
+first construction is avoidable. We now keep all layers of
+equal size. For a vertex $v$ write
+\[
+ R_G(v)=\frac{W(G-v)-W(G)}{T(v)}.
+\]
+This normalization compares the increase on surviving pairs
+with the entire sum lost on deleting the pairs incident with $v$.
+
+\begin{theorem}\label{relative}
+Fix $\rho\in[-1,1/5]$. There is a sequence of irregular
+bipartite graphs, connected after any single deletion, with
+$\delta(G)\to\infty$ and
+\begin{equation}\label{relclose}
+ \max_{v\in V(G)} |R_G(v)-\rho|\to0 .
+\end{equation}
+Each of the following degree conditions can be imposed.
+\begin{enumerate}
+\item There are just two degrees, $2^N+1$ and $2^{N-1}+1$,
+each on a proportion tending to $1/2$, with $N\to\infty$.
+\item There are just three degrees, each on a proportion
+tending to $1/3$, with $\Delta(G)/\delta(G)\to1$.
+\end{enumerate}
+\end{theorem}
+
+In particular there are sequences as in either case for which
+all $R_G(v)$ are positive and tend uniformly to zero, and others
+where they are all negative and tend uniformly to zero. This
+follows by taking successive targets $\rho=\pm1/j$ for $j\ge6$
+and errors below $1/(2j)$. A strictly positive fixed target
+also gives another proof that the minimum degree in Cambie's
+question is unbounded, even with $\Delta(G)/\delta(G)$
+arbitrarily close to one.
+
+\subsection{Preserving the size of each layer}
+
+We describe a variant of the construction of Section 2. Use
+a cycle of length $L$ alternating switches and single matching
+edges. Each switch $i$ has a private coordinate $C_i$ of
+alphabet size $p_i\ge1$, present everywhere and allowed to
+change only at that switch.
+
+To specify all other coordinates, choose a finite set $D$.
+For each $a\in D$ choose an alphabet of size $b_a\ge2$ and a
+set of at least three switches, called updates of $a$.
+For each two cyclically consecutive updates of $a$ introduce
+one coordinate of size $b_a$, absent on the interval of
+layers from just after the first update through just before
+the second. This coordinate is present everywhere else.
+The intervals for $a$ partition the cycle layers, so exactly
+one coordinate of size $b_a$ from this list is absent at every
+layer. We use the same adjacency rule as in Section 2.
+
+Let $M_0$ be the common number of vertices per layer, and
+$n=LM_0$. Every switch $i$ gives
+\begin{equation}\label{valence}
+ r_i=p_i\prod_{a:\ i\text{ updates }a} b_a
+\end{equation}
+neighbours in each direction. Indeed, an update makes one
+coordinate present and another absent. The degree on the two
+layers incident with this switch is $r_i+1$. Connectivity after
+deletion follows by the same argument with cycles of full
+words, since every interval of absence contains at least two
+layers.
+
+For any projected walk and two specified endpoint words on its
+end layers the following test for a lift is exact.
+\begin{itemize}
+\item For each different pair of private symbols the walk must
+cross the associated switch.
+\item For each other coordinate present at both endpoints
+with different symbols the walk must meet its interval of
+absence.
+\end{itemize}
+These requirements are necessary by the edge rule. For
+sufficiency, use the final crossing or the final reappearance
+to set the target symbol. Coordinates present at just one
+endpoint impose no additional constraints. In particular the
+test depends only on the support of the walk.
+
+\begin{lemma}\label{bounded}
+Suppose every $r_i\ge2$. For any pair $x,y$ and any layer $u$,
+\[
+ \sum_{w\text{ in layer }u}\eps_w(x,y)\le24 .
+\]
+\end{lemma}
+\begin{proof}
+First a single increment is at most eight. In any shortest
+path through $w$, if the two incident edges use the same
+switch, they can be replaced by two edges through another
+vertex in that layer. In fact the components across a switch
+are complete bipartite graphs with $r_i$ vertices on each
+side. Two matching edges in succession are impossible.
+Reverse the path if necessary so that it contains the segment
+$a,w,b$, with $a,w$ across a switch and $w,b$ a matching edge.
+Let $c$ be any neighbour of $b$ across the next switch.
+
+Choose a coordinate $i$ that can be varied freely at $w$ on
+arrival from $a$. Similarly choose $j$ variable at $b$ on
+arrival from $c$. These choices can be made since both switch
+valencies are at least two. The first coordinate is carried
+unchanged across $b,c$, and the second across $a,w$.
+Indeed a symbol just restored cannot disappear at the next
+switch, because its list has at least three updates. The
+assertion for private coordinates is immediate. Thus $i,j$
+are distinct. Superscripts indicate replacing the corresponding
+symbols by fixed alternatives. The walk
+\[
+ a,\ w^i,\ b^i,\ c^i,\ b^{ij},\ w^{ij},\ a^j,\
+ w^j,\ b^j,\ c,\ b
+\]
+avoids $w$ and takes ten steps in place of two.
+
+The projection of a shortest path can use any edge at most
+twice. If the support is a proper interval of the cycle, the
+minimum counts on that line are one between its endpoints
+of travel and two on the other used edges. These are attained
+by going out to the extremes in the appropriate order. If all
+edges are used, one full circuit followed by the shorter arc
+attains the parity bound, also when the two layers coincide.
+All these walks lift by the support test. Thus in either case
+there are at most three visits to any one layer, counting
+possible endpoints. Only vertices of one shortest path can
+give a nonzero increment, proving the bound.
+\end{proof}
+
+\subsection{Choice of the intervals}
+
+Fix positive integers $d,p$ for now. Use $2d$ blocks of
+consecutive switches, with exactly $K$ ordinary switches
+between successive blocks. Matching edges still separate
+every two successive switches. Alternate the following blocks:
+\begin{enumerate}
+\item $d$ blocks of length $T$, called standard blocks,
+\item one block of each length $T+j$ for $1\le j\le d$,
+called numbered blocks.
+\end{enumerate}
+The number $T$ exceeds $d+3$. Every member of $D$ is updated
+\emph{exactly once} in each block. Each switch in a block
+updates at least one member. In each numbered block one
+central switch has a private alphabet of size $2^p$.
+For even length choose either of the two middle switches.
+All other switches in all blocks have $p_i=1$.
+
+The ordinary switches update one member of $D$ each, using
+a cyclic listing of $D$ restarted after each block. Their
+private alphabets are large. We take a limit with
+\begin{equation}\label{regime}
+ K\to\infty,\qquad T+|D|=o(K),\qquad
+ \frac{K}{\min_{i\ {\rm ordinary}}p_i}\to0 ,
+\end{equation}
+keeping $d,p$ fixed. We will realize these conditions with the
+specified degrees in the last subsection. In particular there
+are at least three updates per member, and the distance between
+its updates is $O(T+|D|)$.
+
+Take independent uniform vertices $x,y$ with layers $s,t$.
+These layers are independent uniform positions. Given them,
+all private coordinates are independent uniform symbols.
+Call a numbered block available if the two symbols at its
+central switch agree. The availability events are independent
+with probability $2^{-p}$, regardless of $s,t$.
+
+Write $\ell$ for the shorter cyclic distance. Discard pairs
+where some ordinary private coordinate agrees, where either
+endpoint layer is within $10(T+|D|+d)$ steps of a block,
+or where $\ell$ is within that distance of zero or $L/2$.
+The discarded probability is $o(1)$ by \eqref{regime}.
+When the short arc contains at least two standard blocks,
+the following gives the exact detour on the long arc.
+
+\begin{lemma}\label{twolevels}
+For a pair not discarded whose short arc contains at least
+two standard blocks, and a layer $u$ at cyclic distance at
+least four from both endpoint layers,
+\[
+ \sum_{w\text{ in layer }u}\eps_w(x,y)=
+ \begin{cases}
+ 4 &\text{if $u$ is on the long arc and the short arc}\\
+   &\text{contains an available numbered block},\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+All ordinary switches and the central switches of unavailable
+numbered blocks must occur. A block of $t'$ switches, together
+with all incident matching edges, occupies $2t'+1$ edges.
+This interval can be omitted for any standard or available
+block. The private coordinate condition holds, and no interval
+of absence is lost entirely since this would require two
+updates of one member of $D$ inside the omitted block.
+Equivalently, each coordinate absent somewhere in the omitted
+block is absent at one of its two end layers as well.
+At an unavailable block the central switch separates the
+possible omissions into two segments each of length at most
+$2\lfloor(T+d)/2\rfloor+1<2T+1$.
+
+Opening the cycle at a missed edge as in Lemma~\ref{forced}
+now gives distance $L+\ell-2g$, where $g$ is the length in
+edges of the longest omissible block on the short arc.
+Omission on the long arc cannot compete by the exclusion
+near $L/2$. If a numbered block is available on the short
+arc, there is a unique longest choice with at least two
+edges of advantage. By the same line argument any route
+within two steps of optimum misses all its switches, possibly
+visiting one extra matching edge.
+
+For clarity, each interval of absence is a single cyclic
+interval. If the coordinate is present at $u$ on the long
+arc, the interval cannot straddle the entire omitted block,
+since every list is updated in that block. Its visited part
+is consequently on a fixed side of $u$ on the opened line.
+The argument at the separating visit of Lemma~\ref{forced}
+therefore applies, including when one endpoint lacks that
+coordinate. The endpoint on the side without an absence
+has the required value. The resulting forced vertex at $u$
+has increment at least four. There is only one visit to
+$u$ on the exhibited shortest route.
+
+To see the converse bound, consider the end of the omitted
+block reached on the excursion from $s$. Extend this excursion
+over the first matching edge and the first switch and then
+return over them, adding four steps. Take a member of $D$
+updated at that switch. The coordinate that becomes absent
+there in the direction of this extension can be given an
+arbitrary value on return. Its interval of absence runs right
+through the far end of the block to the next update in the
+ordinary switches. It does not reach $t$ because the endpoints
+are far from blocks. In particular this coordinate is present
+throughout the long arc and can be assigned a different symbol
+there. It can still reach its prescribed final value by way
+of the excursion from $t$. This avoids the forced vertex.
+
+If there is no available numbered block on the short arc,
+choose two different standard blocks there. Omitting one or
+the other gives two optimal routes. A private coordinate
+at an ordinary switch between the blocks has different values
+on their long-arc traversals. Thus no vertex there is forced.
+
+Finally a layer on the short arc visited by the optimal route
+lies on one of its two returning excursions. Unless it is
+within the excluded distance of an endpoint, there is an
+ordinary switch between the endpoint and that layer. Its
+private coordinate may be chosen freely between the outward
+and return crossings. In particular the assigned symbol
+can avoid the value at any given vertex in the layer on
+both visits. This proves the remaining case.
+\end{proof}
+
+\subsection{The limiting change}
+
+Let $a=\ell/L$. A short arc of length $\ell$ contains
+$da+O(1)$ numbered blocks and $da+O(1)$ standard blocks in
+the limit \eqref{regime}, with an absolute bound on the
+rounding errors. Indeed for fixed $d$ the normalized block
+locations tend to the equally spaced points $j/(2d)$ and the
+lengths tend to zero on this scale. Thus the event of fewer
+than two standard blocks costs $O(1/d)+o(1)$ in probability.
+The condition that a fixed layer $u$ be strictly inside the
+long arc has probability $1-a-1/L$ conditional on
+$0<\ell<L/2$, by translation.
+
+Let $d,p$ next tend to infinity, with $d2^{-p}\to\lambda$
+in $[0,\infty]$. The probability that an arc contains an
+available numbered block is
+\[
+ 1-(1-2^{-p})^{da+O(1)} .
+\]
+For each $a>0$ this tends to $1-e^{-\lambda a}$, with the
+usual convention at infinity. The convergence is uniform
+away from $a=0$, and is uniform in the position of the arc.
+Hence one may use this limit also with the indicator that a
+fixed $u$ belongs to the long arc, first restricting to
+$a\ge\eta$ and then letting $\eta$ decrease to zero.
+
+For $v$ over $u$, transitivity within the layer gives
+\[
+ \frac{E_v}{nL}=\frac12\,\mathbb E\!
+    \sum_{w\text{ in layer }u}\eps_w(x,y).
+\]
+The factor uses $M_0=n/L$. Apply Lemmas~\ref{bounded}
+and~\ref{twolevels}, using the first on discarded pairs and
+within three steps of either endpoint. Since $\ell/L$ tends
+to the uniform law of density two on $[0,1/2]$, the successive
+limits give, uniformly over $v$,
+\begin{equation}\label{gainlimit}
+ \frac{E_v}{nL}\ \longrightarrow\
+ 4\int_0^{1/2}(1-a)(1-e^{-\lambda a})\,da .
+\end{equation}
+More explicitly the errors from short arcs with too few blocks
+are $O(1/d)+o(1)$, and those from $a<\eta$ are $O(\eta)+o(1)$.
+The other errors tend to zero by the uniform convergence just
+noted and Riemann summation. These estimates also give a single
+sequence by choosing the parameters in \eqref{regime} sufficiently
+far out at each fixed $d,p$.
+
+For any fixed starting vertex and a uniform target, all ordinary
+private coordinates differ with probability $1-o(1)$ in
+\eqref{regime}. In this case any missed segment has at most
+$2(T+d)+1$ edges. Thus the distance is between
+$L+\ell-2(2(T+d)+1)$ and $L+\ell$ by the line bound and
+the full tour. This proves $T(v)/(nL)\to5/4$ uniformly, even
+for vertices inside blocks. By \eqref{eq:basic} the limiting
+relative change is
+\[
+ \frac{16}{5}\int_0^{1/2}(1-a)(1-e^{-\lambda a})\,da-1.
+\]
+This is continuous and strictly increasing from $-1$ at zero
+to $1/5$ at infinity. It realizes every required target.
+
+\subsection{Realizing the degrees}
+
+It remains to implement \eqref{regime}. Keep $d,p$ fixed
+and let the integer $N$ tend to infinity, taking $K=N^4$.
+A prescribed switch valency is its number $r_i$ in
+\eqref{valence}, so the actual degree is one larger.
+
+\paragraph{Two degrees.}
+Put $T=(d+2)N$ and use $TN$ members of $D$, each of
+alphabet size two. At each standard block divide them into
+$T$ groups of $N$, one per switch. At the block of length
+$T+j$, prescribe $jN-p$ switches of valency $2^{N-1}$ and
+the remaining ones of valency $2^N$. Their total exponent
+is $TN+p$. Subtract $p$ from the exponent at the central
+switch, since its private coordinate supplies that factor.
+The resulting exponents are positive and sum to $TN$ for
+$N>p+1$. They give the required group sizes for the updates.
+Use the two valencies alternately at ordinary switches,
+putting $p_i=r_i/2$. This realizes \eqref{regime} and
+the claimed proportions, since only $o(K)$ switches per
+block are exceptional.
+
+\paragraph{Three degrees.}
+Fix $\epsilon>0$. For an integer vector $z=(z_1,z_2)$ write
+$F(z)=2^{z_1}3^{z_2}$. There exists an integer basis $u,v$
+of $\mathbb Z^2$ such that
+\[
+ 1<F(u),F(v)<1+\epsilon,\qquad
+ u_1>0,\quad u_2<0,\quad v_1<0,\quad v_2>0.
+\]
+Indeed start from $(1,0),(0,1)$ and apply the Euclidean
+algorithm to $\log 2,\log 3$, making the identical integer
+subtractions on the vectors. The ratio is irrational by
+unique factorization, so the remainders are positive and
+tend to zero. Their consecutive vectors remain a basis,
+and the signs follow after both vectors have been changed.
+The determinant in the displayed order is one, as each
+subtraction preserves it. In particular every vector with
+nonnegative integer coordinates is a nonnegative integer
+combination of $u,v$ by the inverse matrix formula.
+
+Put $w=(N,N)$. Use just the three valencies
+\[
+ F(w),\qquad F(w-u),\qquad F(w-v).
+\]
+They are distinct by unique factorization. For $1\le j\le d$
+write
+\[
+ jw-(p,0)=a_j u+b_j v,\qquad a_j,b_j\in\mathbb Z_{\ge0}.
+\]
+Here $N>p$, and $a_j+b_j=O(N)$ at fixed $d,p,u,v$. Choose
+$T=d+4+\max_j(a_j+b_j)+N$. Use $TN$ members of $D$ of
+alphabet size two and $TN$ of size three. At a standard
+block prescribe only $F(w)$. At a numbered block prescribe
+$a_j$ copies of $F(w-u)$ and $b_j$ copies of $F(w-v)$, with
+the remaining valencies $F(w)$. The sum of their exponent
+vectors is
+\[
+ (T+j)w-a_j u-b_j v=Tw+(p,0).
+\]
+Again subtract $(p,0)$ at the central switch. For sufficiently
+large $N$ both components of every resulting vector are
+positive, so they specify a partition of the two lists of
+members into update groups of precisely the needed sizes.
+
+Run through the three valencies in cyclic order in each
+ordinary stretch. Divide the desired valency by the alphabet
+size of the member updated there to obtain $p_i$. This is
+integral for all sufficiently large $N$. We have $T=O(N)$,
+$|D|=O(N^2)$, and the least ordinary private alphabet grows
+exponentially in $N$, giving \eqref{regime}. Each of the three
+degrees occurs in proportion tending to $1/3$ and the ratio
+of extreme degrees is at most $1+\epsilon$. Letting $\epsilon$
+tend to zero in the diagonal choice following \eqref{gainlimit}
+completes the proof of Theorem~\ref{relative}. \hfill$\square$
+
+\subsection{An obstruction to exact equality at a block boundary}
+
+We finish by testing the same construction against the regularity
+conjecture. The test detects a difference one order of magnitude
+below the transmission scale. Write $B_v=W(G-v)-W(G)$.
+Let $P,Q$ be the endpoints of the matching edge with all symbols
+equal to one immediately before the first switch of a standard
+block, in the order of the cycle. Thus $P$ is incident with
+the preceding ordinary switch $f$ and $Q$ is incident with the
+first switch of the block. Take the same successive limits as
+in \eqref{gainlimit}.
+
+\begin{theorem}\label{boundary}
+For every finite $0\le\lambda<\infty$ the construction above
+satisfies
+\[
+ \liminf \frac{B_P-B_Q}{n}
+ \ \ge\ 2\int_0^{1/2} e^{-\lambda a}\,da>0 .
+\]
+In particular, for the parameter giving zero limiting relative
+change, at least one absolute discrepancy still grows at least
+linearly in the order of the graph.
+\end{theorem}
+\begin{proof}
+Write $J=G-PQ$. In $J$ the neighbours of $P$ are all on the
+opposite side of one complete bipartite component, so a
+passage through $P$ can be replaced at no cost. The same is true
+for $Q$. The graph $J$ is connected, since the deleted edge lies
+on a cycle of a full word. Consequently
+\[
+ B_P-B_Q=T_J(Q)-T_J(P).
+\]
+For any target $y$ put $D(y)=d_J(Q,y)-d_J(P,y)$. Its absolute
+value is at most eleven. Indeed, precede the ten-step walk
+of Lemma~\ref{bounded}, with $w=P,b=Q$, by the edge $P,a$.
+All its matching steps avoid $PQ$.
+
+Choose $y$ uniformly and measure its shorter cyclic distance
+$\ell$ from the layer of $P$. Omit targets near a block,
+near separation zero or $L/2$, or with any ordinary private
+symbol equal to one, as in \eqref{regime}. Their probability is
+$o(1)$. We impose no exclusion on the starting layers here.
+Call the direction from $P$ to $Q$ right. Apart from a further
+$O(1/d)+o(1)$ probability we may suppose that in either
+direction an arc of length $\ell$ contains a complete standard
+block other than the initial one.
+
+First take a target to the left. The optimal omission on the
+short arc has length $g\ge2T+1$. All ordinary switches are
+needed. The line calculation applies even though the source is
+near the block. Indeed the longest gap between required
+switches on the short arc is a standard or available block,
+and omitting it admits a lift just as in Lemma~\ref{twolevels}.
+No coordinate absent at the starting layer has a prescribed
+initial symbol. Starting from $Q$ adds one edge to the short
+arc and leaves $g$ unchanged since $f$ must be crossed.
+Thus
+\[
+ d_G(Q,y)=d_G(P,y)+1.
+\]
+The shortest route from $P$ may start with the excursion to
+the left. On its return to the starting layer it carries the
+new value of the private symbol of $f$, since it never crosses
+$f$ again. Therefore its subsequent matching step avoids $PQ$,
+and $d_J(P,y)=d_G(P,y)$. From $Q$ every shortest route starts
+with $QP$. Indeed omitting the initial matching edge would
+permit only a one-edge omission there, and for an optimal
+omission beyond $f$ a route initially going right would have
+to repeat a long-arc edge above its minimum multiplicity.
+By parity $d_J(Q,y)\ge d_G(Q,y)+2$. Thus $D(y)\ge3$.
+
+Now take a target to the right. We always have
+$d_J(P,y)\le d_G(P,y)+2$. If the initial standard block is
+optimal, we may omit it and avoid $PQ$ altogether, since it
+starts with this matching edge. Otherwise use a shortest
+route omitting an optimal block farther to the right. Precede
+this by crossing $f$ and returning through $f$, changing
+its private symbol to a different value on return. The two
+crossings of the initial matching edge now avoid $PQ$.
+On the passage through $f$ on the long arc set the private
+symbol to its prescribed final value. No other symbol needs
+to change in the added steps. The triangle inequality in $G$
+therefore gives $D(y)\ge-3$, improving to $D(y)\ge-1$ when
+the initial standard block is optimal. The improvement holds
+whenever no numbered block on the short arc is available.
+
+The two directions occur equally often up to $O(1/L)$.
+The contributions of $3$ and $-3$ thus cancel up to the
+excluded targets, whose total effect is $O(1/d)+o(1)$ by the
+absolute bound. At separation $\ell$ in the right direction
+the probability of no available numbered block is
+$(1-2^{-p})^{d\ell/L+O(1)}$. As in \eqref{gainlimit},
+averaging the improvement of two gives the stated integral.
+\end{proof}
+
+
+\paragraph{Scope.}
+The approximation in Theorem~\ref{relative} is relative to
+the transmission. It does not give zero absolute change.
+The regularity conjecture for \Sol\ graphs~\cite{bks} remains
+open here.
+
+
+\section*{Acknowledgements}
+The author thanks Mika Han and Basile Rutz. The author also
+thanks ChatGPT 6.3 Astra for assistance with the construction,
+the proofs and their verification.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bks}
+N. Ba\v{s}i\'c, M. Knor and R. \v{S}krekovski,
+On regular graphs with \Sol\ vertices,
+\emph{Ars Math. Contemp.} \textbf{25} (2025), P2.01.
+\href{https://arxiv.org/abs/2303.11996}{arXiv:2303.11996}.
+\bibitem{cambie}
+S. Cambie, Towards the essence of \Sol' problem,
+\emph{Appl. Math. Comput.} \textbf{508} (2026), 129621.
+\href{https://arxiv.org/abs/2406.03451}{arXiv:2406.03451}, Question~14.
+\bibitem{soltes}
+\v{L}. \Sol, Transmission in graphs: a bound and vertex removing,
+\emph{Math. Slovaca} \textbf{41} (1991), 11--16.
+\end{thebibliography}
+\end{document}

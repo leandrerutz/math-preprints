@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[pdfencoding=unicode,unicode=true,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue,
+  pdftitle={Infinitely many negative-Šoltés graphs},pdfsubject={Preprint on Cambie's Question 13},pdfauthor={Leandre Rutz}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Sol}{\v{S}olt\'es}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\title{Infinitely many negative-\Sol\ graphs}
+\author{Leandre Rutz\\[2pt]\small\href{https://orcid.org/0009-0003-7637-1553}{ORCID iD\enspace 0009-0003-7637-1553}}
+\date{\normalsize Preprint \enspace$\cdot$\enspace 24 December 2026 \enspace$\cdot$\enspace\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer Question~13 of Cambie by constructing infinitely many
+cubic bipartite vertex-transitive graphs in which deleting any
+vertex strictly increases the Wiener index. In our graphs of
+order $n=2k\,2^k$ the increase is the same at every vertex and
+is at least $(1/8-o(1))nk$. The proof relates the cost of a
+detour to the difference between the two largest parts of a
+uniform random composition.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite simple connected graph $G$, its Wiener index is the
+sum of distances over unordered pairs of distinct vertices,
+\[
+ W(G)=\sum_{\{a,b\}\subseteq V(G)} d_G(a,b).
+\]
+The problem of \Sol~\cite{soltes} concerns graphs for which
+$G-v$ is connected and $W(G-v)=W(G)$ at every vertex $v$.
+Cambie~\cite[Question~13]{cambie} asks whether there are
+infinitely many \emph{negative-\Sol\ graphs}. In such a graph
+all single vertex deletions are connected and $W(G)-W(G-v)$
+is a constant $z\le0$ independent of $v$. We give an affirmative
+answer with $z<0$.
+
+\begin{theorem}\label{main}
+There is a sequence $(G_k)_{k\ge3}$ of cubic bipartite
+vertex-transitive graphs of orders $n_k=2k\,2^k$ with all
+single vertex deletions connected and
+\[
+ \liminf_{k\to\infty}
+ \frac{W(G_k-v)-W(G_k)}{n_k k}\ \ge\ \frac18.
+\]
+In particular every sufficiently large $k$ gives a negative-\Sol\
+graph with strict increase at every vertex.
+\end{theorem}
+
+The constant $z$ is allowed to vary with the graph. Our
+construction makes $z$ tend to $-\infty$. The proof uses
+a cycle with a binary coordinate at each position. A shortest
+route between two vertices usually omits one interval of this
+cycle. When one choice of interval is better than all others,
+many vertices on the remainder of the cycle become expensive
+to avoid.
+
+\section{A graph on binary words}
+
+Fix $k\ge3$ and put $n=2k\,2^k$. Index positions by
+$\mathbb Z/k\mathbb Z$. At each position $i$ there are two
+vertices $L_i(x)$ and $R_i(x)$ for each word $x\in\{0,1\}^k$.
+Use the following edges.
+\begin{itemize}
+\item A \emph{move} joins $R_i(x)$ to $L_{i+1}(x)$.
+\item A \emph{block edge} joins $L_i(x)$ to $R_i(y)$ if $x$
+and $y$ agree outside $i$. We allow $y=x$.
+\end{itemize}
+Thus the moves are a perfect matching and the blocks are copies
+of $K_{2,2}$. This is the splitting and shifting rule of the
+split Praeger--Xu graphs~\cite[Sections 2.3--2.4]{bgs} with
+word length extended to $k$. Indeed, identify $R_{i-1}(x)$
+and $L_i(x)$ as the two copies of a state at $i$. Reading the
+word from $i$ onwards, a transition to the next state drops
+the first bit and appends either bit.
+
+The graph is cubic and bipartite with parts $L,R$. Each fixed word
+forms a cycle of length $2k$. Two words differing in one bit have
+two vertex-disjoint block edges between their cycles. Hence the
+graph is connected and remains so after any vertex deletion.
+Adding a fixed binary word modulo two, rotating the positions
+and coordinates together, and reflecting them together while
+swapping $L,R$ are automorphisms. These act transitively.
+
+Write $G=G_k$. For independent uniform vertices $a,b$ let
+$\eps_v(a,b)=d_{G-v}(a,b)-d_G(a,b)$, with value zero if $v$
+is an endpoint. For a fixed vertex $v$ we have
+\begin{equation}\label{balance}
+ \frac{W(G-v)-W(G)}{nk}
+ =\frac{1}{2k}\E\sum_{w\in V(G)}\eps_w(a,b)
+    -\frac1k\E d_G(a,b).
+\end{equation}
+Indeed the change in the index is the sum of the increases
+over surviving pairs minus the sum of the distances from $v$.
+Transitivity allows averaging over the deleted vertex. The factor
+$1/2$ converts ordered pairs to unordered pairs.
+
+Let $s,t$ be the positions of $a,b$, let $x,y$ be their words
+and let $\ell$ be the shorter distance between $s,t$ on the
+cycle. A walk projects to a walk on the cycle by keeping only
+its moves. It must visit every coordinate where $x,y$ differ.
+Going once around the cycle and continuing a further $\ell$
+moves to $t$ allows all required changes, since a straight
+passage through each block can set its bit arbitrarily.
+At either endpoint at most two block edges suffice. Thus
+\begin{equation}\label{dist}
+ \E d_G(a,b)\le 2(k+\E\ell)+3=\tfrac52 k+O(1),
+\end{equation}
+where $\E\ell=k/4+O(1)$ by uniformity of $t-s$.
+
+\section{Forced crossings}
+
+Assume $0<\ell<k/2$. Mark $s,t$ and all positions at which
+$x,y$ differ. The intervals between consecutive marks on each
+arc are called gaps, with lengths measured in cycle edges.
+On the short arc write $g,g_2$ for the largest and second
+largest gap lengths, counted with multiplicity. Put $g_2=0$
+if there is only one gap. Set
+\[
+ H=4\ind_{\{g-g_2\ge1\}}+2\ind_{\{g-g_2\ge2\}} .
+\]
+We call a pair typical when, with $L=\lceil4\log_2 k\rceil$,
+\begin{equation}\label{typical}
+ \begin{gathered}
+ 5L\le\ell\le k/2-5L,\qquad
+ \text{all gaps on both arcs have length at most }L,\\
+ g\ge5,\qquad
+ \text{both end gaps on the short arc have length at most }g-3 .
+ \end{gathered}
+\end{equation}
+
+\begin{lemma}\label{force}
+For a typical pair,
+\[
+ \sum_{w\in V(G)}\eps_w(a,b)\ \ge\ 2(k-\ell-2)H .
+\]
+\end{lemma}
+\begin{proof}
+We need only consider $H>0$, when there is a unique gap of
+length $g$. It is interior to the short arc and both its ends
+require a change of bit. Go from $s$ to the nearer end of this
+gap along the short arc, turn back, traverse the long arc
+from $s$ to $t$, continue to the other end of the gap and
+return to $t$. Here the nearer end means the one reached
+first from $s$ along the short arc. The number of moves is
+$m_0=k+\ell-2g$.
+
+\begin{figure}[ht]
+\centering\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(344,82)
+\put(12,32){\line(1,0){320}}
+\multiput(12,32)(64,0){2}{\circle*{4}}
+\multiput(268,32)(64,0){2}{\circle*{4}}
+\put(160,32){\circle*{4}}\put(184,32){\circle*{4}}
+\put(12,20){\makebox(0,0){$A$}}\put(76,20){\makebox(0,0){$s$}}
+\put(268,20){\makebox(0,0){$t$}}\put(332,20){\makebox(0,0){$B$}}
+\put(160,20){\makebox(0,0){$u$}}\put(184,20){\makebox(0,0){$v$}}
+\put(172,40){\makebox(0,0){$e$}}
+\put(76,61){\vector(-1,0){64}}\put(12,61){\line(0,-1){10}}
+\put(12,51){\vector(1,0){320}}\put(332,51){\line(0,1){10}}
+\put(332,61){\vector(-1,0){64}}
+\put(44,73){\makebox(0,0){first}}\put(300,73){\makebox(0,0){last}}
+\put(76,4){\line(1,0){59}}\put(209,4){\line(1,0){59}}
+\put(172,4){\makebox(0,0){long arc}}
+\end{picture}
+\caption{Opening the cycle at the omitted gap with ends $A,B$.
+The three stages go from $s$ to $A$, then to $B$, then to $t$.
+A single crossing of $e$ fixes the word there.}
+\end{figure}
+
+For a simple path with $m$ moves let $\tau$ count changes of
+direction between moves. Let $\alpha$ equal zero or one according
+as the first move can be taken from the starting type or requires
+switching types first. Define $\beta$ in reverse at the finish.
+The length is at least
+\begin{equation}\label{cost}
+ 2m-1+\tau+\alpha+\beta .
+\end{equation}
+Consecutive moves in the same direction require a block edge
+between them. A reversal requires two or more block edges,
+since otherwise it would retrace the matching edge immediately.
+The exhibited walk attains this bound with $\tau=2$ and endpoint
+costs denoted $\alpha_0,\beta_0$. Each turn takes two block edges
+and changes its bit. All other changes can be made on straight
+passages, including the revisits to $s,t$. Write
+$d_0=2m_0+1+\alpha_0+\beta_0$ for this length.
+
+Consider any simple path, possibly after a deletion. If its
+projection uses every cycle edge, then $m\ge k+\ell$. Indeed
+the edges traversed an odd number of times form one of the
+two arcs, and every other edge occurs at least twice.
+Otherwise cut the cycle at any unused edge in a gap of length
+$g'$. On the resulting line every marked position must be
+visited. Edges between $s,t$ on the line occur at least once
+and edges out to the extreme marks beyond them at least twice.
+It follows that
+\[
+ m\ge
+ \begin{cases}
+ k+\ell-2g'&\text{for a cut on the short arc},\\
+ 2k-\ell-2g'&\text{for a cut on the long arc}.
+ \end{cases}
+\]
+For full coverage, a cut on the long arc or a cut in an end
+gap on the short arc, \eqref{typical} gives $m\ge m_0+5$.
+Even without any turns or endpoint costs, \eqref{cost} gives
+length at least $d_0+6$.
+
+For a cut in an interior short gap there must be at least two
+turns, since there are marks beyond both $s,t$ on the line.
+Every edge of the long arc occurs an odd number of times.
+If $\alpha<\alpha_0$, the first move goes along the long arc.
+The walk must return to $s$, visit the extreme on that side and
+still reach $t$. Thus the first long-arc edge occurs at least
+three times. A saving at the finish likewise costs two extra
+crossings of the last edge. Consequently the length is at least
+\begin{equation}\label{cross}
+ d_0+4(g-g')+2\sum_e(m_e-1)+(\tau-2),
+\end{equation}
+where $e$ runs over all long-arc edges except the first and
+last and $m_e$ is its crossing count. Each saved endpoint unit
+is covered by four units on an excluded edge. This also shows
+$d_G(a,b)=d_0$.
+
+Fix one of the edges $e$ in the sum. If the path has a cut in
+the gap of length $g$ and crosses $e$ just once, the word at
+that crossing is forced. On the departure side of $e$ all
+bits must already be final, while on the arrival side they
+are still initial. Moving the cut within the same gap changes
+this prescription only at positions where $x,y$ agree.
+Consequently the path uses the same matching edge of $G$ as
+the exhibited walk.
+
+A cut in another interior gap costs at least $4(g-g_2)\ge H$.
+With the original gap, avoiding either endpoint of the forced
+matching edge requires $m_e\ge3$. We claim this costs at least
+six. Otherwise \eqref{cross} allows exactly three crossings of
+$e$ and one crossing of every other edge in the sum. The first
+and last edges must also occur once, since any two extra
+crossings there cost at least three after endpoint savings,
+in addition to the four already charged at $e$. Thus the three
+crossings of $e$ are consecutive moves. Their two reversals
+are additional to the two turns beyond $s,t$. Now $\tau\ge4$
+contradicts a cost less than six in \eqref{cross}.
+
+It follows that deleting either endpoint of this matching edge
+costs at least $H$. The $k-\ell-2$ edges under consideration
+give disjoint pairs of vertices, none of them $a,b$. This
+proves the lemma.
+\end{proof}
+
+\section{The two largest gaps}
+
+Given the short arc, its interior marks are independent fair
+bits. Its gap lengths therefore form a uniform composition of
+$\ell$, that is, a uniformly chosen ordered list of positive
+integers summing to $\ell$. There are $2^{\ell-1}$ such lists.
+The multiplicity of the maximum in a much more general class
+of compositions is studied by Bender, Canfield and
+Gao~\cite[Theorem~1(f)]{bcg}. We give an elementary estimate
+here to make the constant in the graph argument explicit.
+
+\begin{lemma}\label{largest}
+For a uniform composition of $\ell$ with $g,g_2$ as above,
+\[
+ \liminf_{\ell\to\infty}\Pr(g>g_2)\ge\frac7{10},
+ \qquad
+ \liminf_{\ell\to\infty}\E H\ge\frac72.
+\]
+\end{lemma}
+\begin{proof}
+Let $u_\ell=\Pr(g>g_2)$. For $\ell\ge2$, shortening the largest
+part by one gives a bijection from compositions with $g-g_2\ge2$
+to compositions of $\ell-1$ with a unique largest part.
+The inverse increases that part by one. In particular
+\begin{equation}\label{bijection}
+ \E H=4u_\ell+u_{\ell-1}.
+\end{equation}
+
+Take a subsequence along which $u_\ell$ approaches its lower
+limit. Set $J=\lfloor\log_2\ell\rfloor$ and pass to a further
+subsequence with $\ell\,2^{-J}\to x\in[1,2]$. For fixed
+$j\in\mathbb Z$ put $r=J+j$ and $\lambda=x2^{-j}$. On our
+subsequence the probability of an interior gap of length $r$
+strictly longer than all other gaps tends to
+\begin{equation}\label{limit}
+ \tfrac12\lambda e^{-\lambda}.
+\end{equation}
+
+To see this, mark $0,\ell$ deterministically. For an interior
+start $1\le i\le\ell-r-1$ condition on marks at $i,i+r$ and
+no mark between them, an event of probability $2^{-r-1}$.
+A gap of length at least $r$ starts at $t$ precisely when
+$t$ is marked and the next $r-1$ positions are unmarked,
+where $0\le t\le\ell-r$. First count only positive starts
+whose windows $[t,t+r-1]$ are disjoint from $[i,i+r]$.
+
+For any fixed $h\ge1$, the sum of the conditional intersection
+probabilities over $h$ distinct such starts, unordered, is
+\[
+ \frac{\ell^h+O_h(r\ell^{h-1})}{h!}\,2^{-rh}
+ \ \longrightarrow\ \frac{\lambda^h}{h!}.
+\]
+Indeed two starts closer than $r$ are incompatible. Removing
+the forbidden starts and all close pairs excludes only
+$O_h(r\ell^{h-1})$ ordered tuples, and all remaining windows
+are independent. The estimates are uniform in $i$. Truncating
+inclusion-exclusion at successive even and odd orders and
+then letting the orders tend to infinity shows that the
+conditional probability of no such start tends to
+$e^{-\lambda}$. Of the excluded starts other than $i$,
+only $0$ and $i+r$ can give an additional gap. Each has
+conditional probability at most $2^{1-r}$ when possible.
+The same limit therefore holds with all competing starts
+included. The events giving a unique maximum at different
+$i$ are disjoint, so summing over $i$ proves \eqref{limit}.
+
+The events for different $r$ are also disjoint. Summing first
+over any fixed finite set of $j$ and then enlarging that set
+gives
+\[
+ \liminf_{\ell\to\infty} u_\ell
+ \ \ge\ \frac12\sum_{j\in\mathbb Z} x2^{-j}e^{-x2^{-j}}.
+\]
+For a uniform lower bound put $P(y)=336+96y+8y^2-y^3$.
+For $y\ge0$ we have $(240y-P(y))e^y+P(2y)\ge0$. In its power
+series the coefficients through degree two vanish, the cubic
+coefficient is one, and for $h\ge4$ the coefficient times $h!$
+is $h((h-1)(h-10)+144)-336>0$. Thus
+\[
+ y e^{-y}\ge \frac{P(y)e^{-y}-P(2y)e^{-2y}}{240}.
+\]
+Summing at $y=x2^{-j}$ telescopes and gives the lower bound
+$P(0)/240=7/5$ for the bilateral sum. This proves the first
+claim and \eqref{bijection} proves the second.
+\end{proof}
+
+\section{Proof of the theorem}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For any fixed separation in the range of \eqref{typical},
+the probability that a gap exceeds $L$ is at most $k2^{-L}$
+by a union bound. Let $a_k=\lfloor(\log_2 k)/4\rfloor$ and
+restrict temporarily to
+\[
+ \sqrt{k}\le\ell\le k/2-\sqrt{k}.
+\]
+This range is contained in the range of \eqref{typical} for
+large $k$ and omits a set of probability $O(k^{-1/2})$.
+Among the interior positions of the short arc take disjoint
+blocks of $a_k$ consecutive positions. The probability that
+none of these blocks is entirely unmarked is at most
+\[
+ (1-2^{-a_k})^{\lfloor(\ell-1)/a_k\rfloor}=o(1)
+\]
+uniformly in this range. Thus $g\ge a_k+1$ with probability
+$1-o(1)$. Either specified end gap exceeds $a_k-2$ with
+probability at most $2^{2-a_k}$. Together these estimates give
+\eqref{typical} with probability $1-o(1)$ uniformly over the
+restricted separations.
+
+The value $H$ is bounded by six. Hence Lemma~\ref{largest}
+gives $\E[H\ind_{\{\text{typical}\}}\mid\ell]\ge7/2-o(1)$
+uniformly there. Each of these separations has probability
+$2/k$. By Lemma~\ref{force} and nonnegativity of all increments,
+\begin{align*}
+ \frac{1}{2k}\E\sum_w\eps_w(a,b)
+ &\ge \left(\frac72-o(1)\right)
+ \frac2k\sum_{\sqrt{k}\le\ell\le k/2-\sqrt{k}}
+          \left(1-\frac{\ell+2}{k}\right)\\
+ &=\frac72\cdot\frac34-o(1)=\frac{21}{8}-o(1).
+\end{align*}
+Subtracting the bound in \eqref{dist} divided by $k$ in
+\eqref{balance} gives $21/8-5/2=1/8$ in the lower limit.
+\end{proof}
+
+\section*{Acknowledgements}
+The author thanks Mika Han and Basile Rutz, and thanks ChatGPT
+6.3 Astra for help with the construction and proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bgs}
+M. Barbieri, V. Grazian and P. Spiga,
+\href{https://doi.org/10.1007/s10801-022-01176-5}{On the number of
+fixed edges of automorphisms of vertex-transitive graphs of small
+valency}, \emph{J. Algebraic Combin.} \textbf{57} (2023), 329--348.
+\bibitem{bcg}
+E. A. Bender, E. R. Canfield and Z. Gao,
+\href{https://mathweb.ucsd.edu/~ebender/reprints/118.pdf}{Locally
+restricted compositions IV. Nearly free large parts and gap-freeness},
+\emph{Electron. J. Combin.} \textbf{19}(4) (2012), P14.
+\bibitem{cambie}
+S. Cambie, Towards the essence of \Sol' problem,
+\emph{Appl. Math. Comput.} \textbf{508} (2026), 129621.
+\href{https://arxiv.org/abs/2406.03451}{arXiv:2406.03451}.
+\bibitem{soltes}
+\v{L}. \Sol, Transmission in graphs: a bound and vertex removing,
+\emph{Math. Slovaca} \textbf{41} (1991), 11--16.
+\end{thebibliography}
+\end{document}
