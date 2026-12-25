@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+# Retain the deposited line endings for exact archive checks.
+graffiti-40/verify-balanced-cores.cpp -text
+soltes/Question14.tex -text

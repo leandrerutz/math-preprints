@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: Please cite the individual preprint using its Zenodo DOI. The five BibTeX entries are in references.bib.
+title: Mathematics preprints and computational checks
+type: dataset
+authors:
+- family-names: Rutz
+  given-names: Leandre
+  orcid: https://orcid.org/0009-0003-7637-1553
+references:
+- type: generic
+  title: Infinitely many negative-Šoltés graphs
+  authors:
+  - family-names: Rutz
+    given-names: Leandre
+    orcid: https://orcid.org/0009-0003-7637-1553
+  year: 2026
+  doi: 10.5281/zenodo.25615530
+  url: https://zenodo.org/records/25615530
+  license: CC-BY-4.0
+- type: generic
+  title: Unbounded minimum degree under strict increase of the Wiener index
+  authors:
+  - family-names: Rutz
+    given-names: Leandre
+    orcid: https://orcid.org/0009-0003-7637-1553
+  year: 2026
+  doi: 10.5281/zenodo.25615572
+  url: https://zenodo.org/records/25615572
+  license: CC-BY-4.0
+- type: generic
+  title: Average distance in Eulerian graphs with independence number two
+  authors:
+  - family-names: Rutz
+    given-names: Leandre
+    orcid: https://orcid.org/0009-0003-7637-1553
+  year: 2026
+  doi: 10.5281/zenodo.25596106
+  url: https://zenodo.org/records/25596106
+  license: CC-BY-4.0
+- type: generic
+  title: Induced forests, simple 2-matchings, and path covers in Graffiti.pc Conjecture 40
+  authors:
+  - family-names: Rutz
+    given-names: Leandre
+    orcid: https://orcid.org/0009-0003-7637-1553
+  year: 2026
+  doi: 10.5281/zenodo.25596257
+  url: https://zenodo.org/records/25596257
+  license: CC-BY-4.0
+- type: generic
+  title: A base-21 counterexample to the inequality condition for regular Kaprekar cycles
+  authors:
+  - family-names: Rutz
+    given-names: Leandre
+    orcid: https://orcid.org/0009-0003-7637-1553
+  year: 2026
+  doi: 10.5281/zenodo.25596293
+  url: https://zenodo.org/records/25596293
+  license: CC-BY-4.0

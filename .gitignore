@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.exe
+*.pdb
+*.o
+.DS_Store
+/soltes/build/
+/graffiti-40/attachments
+/graffiti-40/cores
