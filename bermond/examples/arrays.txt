@@ -1,0 +1,3 @@
+PASS 1 rows, 1 patterns, 1 graphs
+PASS 2 rows, 3 patterns, 112 graphs
+PASS 3 rows, 66 patterns, 660 graphs

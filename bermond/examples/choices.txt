@@ -1,0 +1,5 @@
+PASS example path lists, marked edges, both pivot rounds and Figure 2
+PASS 3 x 9 with 5 cycles, 27 vertices, 135 edges
+PASS {'blocked_start': 954, 'surviving_chains': 6144, 'applied': 1536, 'both_sides': 189, 'longest': 6, 'blocked_step': 582, 'schedules': 384}
+Distinct second matchings 384
+Verified 384 five-layer decompositions for the printed first round

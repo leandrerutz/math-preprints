@@ -1,0 +1,7 @@
+Python 3.10.5
+last-move regression seed 13
+first batch {'cases': 530, 'vertices': 141622, 'edges': 1313732, 'control': 1, 'rare': 1, 'initial': 528}
+host samples {'cases': 1190, 'vertices': 255340, 'edges': 3062204, 'control': 1, 'rare': 1, 'initial': 528, 'rank_four': 132, 'shuffled': 528}
+PASS {'cases': 1780, 'vertices': 361033, 'edges': 4481350, 'control': 1, 'rare': 1, 'initial': 528, 'rank_four': 132, 'shuffled': 528, 'structured': 234, 'mixed': 176, 'reversed': 176, 'long': 2, 'large': 2, 'rejected': 5}
+construction counts {'primary_pivots': 7411, 'primary_reversals': 3424, 'one_isolate': 171, 'parallel_virtual': 2520, 'aux_pivots': 7411, 'aux_reversals': 4120, 'both_halves': 652, 'one_hit': 5, 'odd_single': 201, 'zero': 759, 'shifted_main_edge': 271, 'one_other': 6, 'many': 207, 'even_odd_core': 554, 'even_even_core': 613}
+certificates 8

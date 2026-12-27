@@ -1,0 +1,13 @@
+PASS 4 x 3 with 2 cycles, 12 vertices, 24 edges
+PASS 4 x 5 with 2 cycles, 20 vertices, 40 edges
+PASS 4 x 7 with 2 cycles, 28 vertices, 56 edges
+PASS 4 x 9 with 2 cycles, 36 vertices, 72 edges
+PASS 4 x 4 with 2 cycles, 16 vertices, 32 edges
+PASS 4 x 6 with 2 cycles, 24 vertices, 48 edges
+PASS 4 x 8 with 2 cycles, 32 vertices, 64 edges
+PASS 4 x 10 with 2 cycles, 40 vertices, 80 edges
+PASS example path lists, marked edges, both pivot rounds and Figure 2
+PASS 3 x 9 with 5 cycles, 27 vertices, 135 edges
+PASS 5 x 9 with 5 cycles, 45 vertices, 225 edges
+PASS 7 x 9 with 5 cycles, 63 vertices, 315 edges
+PASS 11 decompositions from manuscript data

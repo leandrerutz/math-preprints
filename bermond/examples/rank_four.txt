@@ -1,0 +1,12 @@
+Python 3.10.5
+candidate cycles avoiding the fixed one 1553
+inputs 1000
+inputs 2000
+inputs 3000
+inputs 4000
+inputs 5000
+inputs 6000
+inputs 7000
+PASS {'inputs': 7944, 'direct_products': 31776, 'direct_edges': 6434640}
+separately rebuilt {'dark_steps': 63552, 'light_steps': 31776, 'products': 15888, 'edges': 2859840, 'plans': 7944}
+construction counts {'primary_pivots': 95328, 'primary_reversals': 43537, 'one_isolate': 9270, 'shifted_main_edge': 11370, 'parallel_virtual': 54720, 'aux_pivots': 95328, 'aux_reversals': 72724, 'even_even_core': 15888, 'both_halves': 11328, 'zero': 14562}

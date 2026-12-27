@@ -1,0 +1,11 @@
+Python 3.10.5
+PASS 198 four-layer cores
+PASS rank 2, order 5, 1 normalized lists
+PASS rank 2, order 6, 3 normalized lists
+PASS rank 2, order 7, 23 normalized lists
+PASS rank 2, order 8, 177 normalized lists
+PASS rank 2, order 9, 1553 normalized lists
+PASS rank 3, order 7, 8 normalized lists
+PASS rank 3, order 8, 352 normalized lists
+PASS {'dark_steps': 17840, 'light_steps': 12696, 'products': 4364, 'edges': 614960, 'plans': 2182}
+construction counts {'primary_pivots': 5144, 'primary_reversals': 920, 'zero': 2136, 'parallel_virtual': 1076, 'aux_pivots': 5144, 'aux_reversals': 1473, 'shifted_main_edge': 468, 'both_halves': 116, 'odd_single': 4, 'many': 31, 'one_isolate': 10, 'one_hit': 1}
