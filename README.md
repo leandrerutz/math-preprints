@@ -1,6 +1,14 @@
 # Mathematics preprints
 
-[Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · Five preprints deposited on Zenodo on 24 December 2026
+[Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · Research preprints and verification files
+
+## Hamilton decompositions of Cartesian products
+
+[**Bermond’s conjecture on Hamilton decompositions of Cartesian products**](bermond/paper/Bermond.pdf) · 27 December 2026
+
+If the edges of two finite simple graphs split into Hamilton cycles, can the edges of their Cartesian product be split the same way? This preprint gives a proof for all positive numbers of cycles, with a formalization in Lean 4.
+
+[LaTeX](bermond/paper/Bermond.tex) · [Lean proof](bermond/lean/) · [Examples and verification](bermond/)
 
 ## Vertex deletion and the Wiener index
 
@@ -25,8 +33,8 @@ These two papers address Questions 13 and 14 in Stijn Cambie's [*Towards the ess
 
 ## Citation and reproducibility
 
-Cite the individual preprint using its DOI. [BibTeX entries](references.bib) are available for all five. The [checksum list](SHA256SUMS) covers the original Zenodo files. To check them from the repository root on Linux, run `sha256sum -c SHA256SUMS`.
+[BibTeX entries](references.bib) identify each paper. Use the individual DOI where available. The [checksum list](SHA256SUMS) covers the papers and supporting files. To check them from the repository root on Linux, run `sha256sum -c SHA256SUMS`.
 
-Each folder explains what its programs test and how to run them. The computations cover finite examples and enumerations. The papers give the mathematical arguments.
+Each folder explains what its programs test and how to run them. The Python checks cover finite examples and enumerations. The Bermond folder also contains a formal proof of the general theorem.
 
 The Zenodo deposits carry the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). The linked records describe the use of ChatGPT or OpenAI Codex in the research, writing and verification of each paper.
