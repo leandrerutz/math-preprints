@@ -6,7 +6,9 @@
 
 [**Bermond’s conjecture on Hamilton decompositions of Cartesian products**](bermond/paper/Bermond.pdf) · 27 December 2026
 
-If the edges of two finite simple graphs split into Hamilton cycles, can the edges of their Cartesian product be split the same way? This preprint gives a proof for all positive numbers of cycles, with a formalization in Lean 4.
+If the edges of two finite simple graphs split into Hamilton cycles, can the edges of their Cartesian product be split the same way? Leandre Rutz presents a complete, AI-assisted proof of Jean-Claude Bermond’s 1978 conjecture, formalized and checked in Lean 4.
+
+[Zenodo DOI 10.5281/zenodo.25690318](https://doi.org/10.5281/zenodo.25690318) · [Hexagon 2612.09444v1](https://hexagonmath.org/2612.09444v1)
 
 [LaTeX](bermond/paper/Bermond.tex) · [Lean proof](bermond/lean/) · [Examples and verification](bermond/)
 

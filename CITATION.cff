@@ -64,4 +64,6 @@ references:
     given-names: Leandre
     orcid: https://orcid.org/0009-0003-7637-1553
   year: 2026
-  url: https://github.com/leandrerutz/math-preprints/tree/main/bermond
+  doi: 10.5281/zenodo.25690318
+  url: https://zenodo.org/records/25690318
+  license: CC-BY-4.0
