@@ -1,0 +1,82 @@
+Lean (version 4.8.0, aarch64-apple-darwin, commit df668f00e6c0, Release)
+Retrieving digama0/lean4lean 05b1f4a68c5facea96a5ee51c6a56fef21276e0f
+Retrieving leanprover-community/batteries 3025cb124492b423070f20cf0a70636f757d117f
+info: lean4lean: no previous manifest, creating one from scratch
+✔ [1/47] Built Lean4Lean.Declaration
+✔ [2/47] Built Lean4Lean.List
+✔ [3/47] Built Lean4Lean.LocalContext
+✔ [4/47] Built Lean4Lean.Environment.Basic
+✔ [5/47] Built Lean4Lean.Instantiate
+✔ [6/47] Built Std.Lean.Name
+✔ [7/47] Built Lean4Lean.ForEachExprV
+✔ [8/47] Built Std.Control.ForInStep.Basic
+✔ [9/47] Built Std.Data.List.Init.Lemmas
+✔ [10/47] Built Lean4Lean.Expr
+✔ [11/47] Built Std.Data.Array.Init.Lemmas
+✔ [12/47] Built Std.Lean.Position
+✔ [13/47] Built Std.Data.List.Init.Attach
+✔ [14/47] Built Std.Classes.BEq
+✔ [15/47] Built Std.Lean.Meta.Basic
+✔ [16/47] Built Std.Data.Nat.Basic
+✔ [17/47] Built Lean4Lean.Stream
+✔ [18/47] Built Std.Util.ProofWanted
+✔ [19/47] Built Std.Tactic.OpenPrivate
+✔ [20/47] Built Std.CodeAction.Attr
+✔ [21/47] Built Std.Control.ForInStep.Lemmas
+✔ [22/47] Built Std.Tactic.SeqFocus
+✔ [23/47] Built Lean4Lean.Level
+✔ [24/47] Built Lean4Lean.Inductive.Reduce
+✔ [25/47] Built Std.Data.Array.Basic
+✔ [26/47] Built Std.Classes.SatisfiesM
+✔ [27/47] Built Lean4Lean.Quot
+✔ [28/47] Built Std.Tactic.Init
+✔ [29/47] Built Std.CodeAction.Basic
+✔ [30/47] Built Std.CodeAction.Deprecated
+✔ [31/47] Built Std.Data.Array.Monadic
+✔ [32/47] Built Std.CodeAction.Misc
+✔ [33/47] Built Std.CodeAction
+✔ [34/47] Built Std.Tactic.Alias
+✔ [35/47] Built Std.Data.List.Basic
+✔ [36/47] Built Std.Data.AssocList
+✔ [37/47] Built Std.Data.HashMap.Basic
+✔ [38/47] Built Std.Data.List.Lemmas
+✔ [39/47] Built Std.Data.Array.Lemmas
+✔ [40/47] Built Lean4Lean.Std.Basic
+✔ [41/47] Built Lean4Lean.UnionFind
+✔ [42/47] Built Lean4Lean.EquivManager
+✔ [43/47] Built Lean4Lean.TypeChecker
+✔ [44/47] Built Lean4Lean.Primitive
+✔ [45/47] Built Lean4Lean.Inductive.Add
+✔ [46/47] Built Lean4Lean.Environment
+✔ [47/47] Built Main
+Build completed successfully.
+adding thmDecl Bermond.Bridge.decode
+adding thmDecl Bermond.hamiltonDecomposition_boxProd
+Checked Bermond.hamiltonDecomposition_boxProd in an initially empty environment
+Resulting constants: 7106
+Axioms: [Quot.sound, Classical.choice, propext]
+Lean4Lean rejected Review.wrongBody with a type mismatch
+Lean kernel rejected Review.wrongBody with a type mismatch
+Lean4Lean rejected Review.wrongClaim with a type mismatch
+Lean kernel rejected Review.wrongClaim with a type mismatch
+PASS Bermond.hamiltonDecomposition_boxProd
+adding thmDecl Bermond.hamiltonDecomposition_boxProd
+adding thmDecl Orders.product
+Checked Orders.product in an initially empty environment
+Resulting constants: 7138
+Axioms: [Quot.sound, Classical.choice, propext]
+Lean4Lean rejected Review.wrongBody with a type mismatch
+Lean kernel rejected Review.wrongBody with a type mismatch
+Lean4Lean rejected Review.wrongClaim with a type mismatch
+Lean kernel rejected Review.wrongClaim with a type mismatch
+PASS Orders.product
+adding thmDecl SmallRank.allRanks
+adding thmDecl SmallRank.rankFour
+Checked SmallRank.rankFour in an initially empty environment
+Resulting constants: 7159
+Axioms: [Quot.sound, Classical.choice, propext]
+Lean4Lean rejected Review.wrongBody with a type mismatch
+Lean kernel rejected Review.wrongBody with a type mismatch
+Lean4Lean rejected Review.wrongClaim with a type mismatch
+Lean kernel rejected Review.wrongClaim with a type mismatch
+PASS SmallRank.rankFour
