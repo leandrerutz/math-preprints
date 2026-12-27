@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Bermond's conjecture on Hamilton decompositions of Cartesian products"
+  description: >-
+    A Hamilton decomposition partitions the edges of a graph into cycles that
+    each visit every vertex exactly once. For finite simple undirected graphs
+    G and H with decompositions into r and s Hamilton cycles respectively,
+    where both counts are positive, the Cartesian product of G and H admits
+    a decomposition into r + s Hamilton cycles. The Lean statement covers
+    all such graphs, including odd cycle factors and every positive value
+    of the other rank. It uses mathlib's simple graphs, walks and box product.
+  authors: ["Leandre Rutz"]
+  responsible_maintainers: ["Leandre Rutz"]
+  license: MIT
+
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C45", "05C51", "05C76"]
+
+sources:
+  - title: "Bermond's conjecture on Hamilton decompositions of Cartesian products"
+    authors: ["Leandre Rutz"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25690318"
+    location: "Version 1, Theorem 1.1 and Section 9"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: >-
+      The preprint and the original Lean development arose from the same
+      project. This package ports the main formal theorem to a later toolchain.
+  - title: "Hamiltonian Decompositions of Graphs, Directed Graphs and Hypergraphs"
+    authors: ["Jean-Claude Bermond"]
+    type: paper
+    id: "https://doi.org/10.1016/S0167-5060(08)70494-1"
+    location: "Conjecture 1.11"
+    relationship: background
+    note: >-
+      Source of the conjecture. The present formulation uses finite simple
+      undirected graphs with a positive number of cycles in each decomposition.
+  - title: "Hamilton decompositions of Cartesian products of graphs"
+    authors: ["Richard Stong"]
+    type: paper
+    id: "https://doi.org/10.1016/0012-365X(91)90354-5"
+    location: "Pages 169–170, Propositions 1 and 13, Theorem 14"
+    relationship: adapts
+    note: >-
+      The proof uses the reduction to a cycle factor and develops related
+      exchange and expansion ideas. The argument proves the needed reduction
+      internally and does not assume Stong's sufficient conditions.
+  - title: "Degree conditions for matchability in 3-partite hypergraphs"
+    authors: ["Ron Aharoni", "Eli Berger", "Dani Kotlar", "Ran Ziv"]
+    type: paper
+    id: "https://doi.org/10.1002/jgt.22140"
+    location: "See also the proof of Theorem 1.10 in arXiv:1605.05667"
+    relationship: adapts
+    note: >-
+      The ordered selection argument adapts a matching-complex method. The
+      Lean proof establishes the required binary chain and selection lemmas.
+  - title: "Bermond's (1978) Conjecture on Cartesian Products Holds at Large Rank"
+    authors: ["Dave Goel"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25521350"
+    location: "Version 4, Theorem 1.1, Lemma 6.1 and Open Problem 7.2"
+    relationship: background
+    note: >-
+      The large-rank result and the question about rank four motivated
+      this approach. The two-layer insertion here uses forests at a cut
+      and does not require the pure-row hypotheses of Goel's lemma.
+
+related_formalizations:
+  - id: "https://github.com/leandrerutz/math-preprints/tree/6e68026711a3b8566c1f08efe8733c7fc4fd8c3e/bermond/lean"
+    relationship: adapts
+    note: >-
+      Port of the author's Lean 4.8.0 proof in Bermond.lean. The checked
+      declaration selected here is the graph-level theorem. The separate
+      cyclic-list and rank-four files remain in the earlier release.
+  - id: "https://github.com/david44hello/paper_bermond-1978-conjecture-cartesian-products/blob/v4/lean/Bermond/Paper/Statements.lean#L59-L69"
+    relationship: independent
+    note: >-
+      Goel's large-rank theorem in this file takes three literature inputs
+      as hypotheses. This development imports none of that Lean code and
+      requires neither those inputs nor a large-rank threshold.
+
+status:
+  scope: >-
+    Theorem 1.1 for finite simple undirected graphs with both ranks positive.
+    The conclusion concerns existence. No algorithmic complexity bound or
+    statement about directed graphs, multigraphs or rank zero is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: Bermond.hamiltonDecomposition_boxProd
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Proof development, manuscript preparation, Lean formalization,
+        programmatic tests and review of the original development.
+      prompting_notes: >-
+        Rutz specified the full conjecture, proposed the reduction,
+        identified the rank-four test family and suggested investigating
+        insertion of pairs of layers.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Port of the main proof, isolation of the statement for Comparator,
+        metadata, source checks and build preparation for Palomar.
+  notes: >-
+    Leandre Rutz directed the research and reviewed the manuscript.
+    OpenAI Codex developed the mathematical argument, wrote the formal proof
+    and test programs, and drafted and revised the text. The manuscript
+    credits the system as OpenAI GPT 6.3 Astra. No human line-by-line
+    audit of the port is claimed.
+
+review:
+  status: self-assessed
+  notes: >-
+    The author's manuscript review and AI self-review are distinct from
+    independent peer review, which has not been established. The original
+    Lean 4.8.0 release records kernel and Lean4Lean checks. Those checks
+    concern that release only. For this port, Lean 4.37.1 compiled the
+    solution locally. A separate local comparison with con-ron in verified
+    mode accepted the exported proof for the target in Challenge.lean.
+
+fidelity:
+  divergences: >-
+    No known mathematical divergence from Theorem 1.1. Vertex types live
+    in Lean's Type and have Fintype instances. Every finite graph admits
+    such a representation up to relabeling. Product adjacency is mathlib's
+    box product. Neither factor has an added parity, order or size condition.
+    The deliberate placeholder in Challenge.lean identifies the proof to
+    compare and contributes nothing to Solution.lean.
+
+alignment:
+  namespace: Bermond
+  statements:
+    - source: "Rutz, Theorem 1.1"
+      lean: Bermond.hamiltonDecomposition_boxProd
+      module: Solution
+      note: >-
+        Each indexed walk is a spanning cycle. An unordered edge belongs
+        to exactly one index. The conclusion uses the same predicate on
+        the product with the sum of the two cycle counts.
+
+acknowledgements: "The author thanks Mika Han and the Lean and mathlib communities."
