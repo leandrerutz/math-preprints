@@ -1,0 +1,1009 @@
+% Standalone LaTeX source. Run pdflatex at least twice, or use latexmk -pdf.
+% No bibliography processor, generated figures or external data are required.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=29.5mm,top=27mm,bottom=27mm,headsep=6mm]{geometry}
+% Figures are drawn in TikZ. No external conversion is required.
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs,xcolor,tikz,enumitem,flafter}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{123D5C}
+\definecolor{accent}{HTML}{006358}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfauthor={Leandre Rutz},pdftitle={Bermond's conjecture on Hamilton decompositions of Cartesian products},
+ pdfsubject={Bermond's conjecture for finite simple undirected graphs},
+ pdfkeywords={Hamilton decomposition, Cartesian product, graph theory, Lean 4}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cp}{\mathbin{\square}}
+\newcommand{\A}{\mathsf{A}}
+\newcommand{\B}{\mathsf{B}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\phase}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2em,itemsep=2pt,
+                     topsep=4pt,parsep=0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title[Hamilton decompositions of Cartesian products]{Bermond's conjecture on\\
+Hamilton decompositions of Cartesian products}
+\author{Leandre Rutz}
+\date{27 December 2026}
+\subjclass[2020]{Primary 05C45, 05C51. Secondary 05C76}
+\keywords{Hamilton decomposition, Cartesian product, rainbow matching}
+
+
+\begin{document}
+\begin{abstract}
+Let \(G\) and \(H\) be finite simple undirected graphs whose edges
+partition into \(r\) and \(s\) Hamilton cycles, respectively, with
+\(r,s\ge1\). We prove that their Cartesian product decomposes into \(r+s\)
+Hamilton cycles, resolving Bermond's 1978 conjecture. After reducing to
+a cycle factor, we construct decompositions on three and four layers
+and insert pairs of layers. On three layers we open Hamilton cycles
+into spanning paths while preserving specified edges. The unused edges
+form a matching on the path endpoints. Allowing this matching to pair
+the endpoints differently from the paths lets us organize the exchanges
+along a spanning tree. A second opening supplies the paths for insertion.
+The proof is self-contained and has been formalized in Lean~4.
+\end{abstract}
+\maketitle
+\markboth{Leandre Rutz}{Hamilton decompositions of Cartesian products}
+
+\section{Introduction}\label{sec:intro}
+
+All graphs in the theorem are finite, simple and undirected. A Hamilton
+cycle visits each vertex once before returning to its start. A \emph{Hamilton
+decomposition of rank \(r\)} partitions the edge set into \(r\ge1\) Hamilton
+cycles. The Cartesian product \(G\cp H\) has vertex set \(V(G)\times V(H)\).
+Its edges change one coordinate along an edge of the corresponding graph
+and leave the other fixed.
+
+\begin{theorem}\label{thm:main}
+If \(G\) and \(H\) admit Hamilton decompositions of ranks \(r\) and \(s\),
+respectively, then \(G\cp H\) admits a Hamilton decomposition of rank \(r+s\).
+\end{theorem}
+
+The number of cycles is forced by the degree. The existence assertion
+is Bermond's conjecture~\cite[Conjecture~1.11]{Bermond} in the simple
+graph setting.
+
+\subsection{Reduction to a cycle}
+Suppose \(r\le s\), interchanging the factors if necessary. Following
+Stong~\cite[pp.~169--170]{Stong}, write \(G_1,\ldots,G_r\) for the cycles of
+\(G\), and partition the cycles of \(H\) into \(r\) nonempty groups of sizes
+\(s_i\), with spanning unions \(B_i\). Then
+\begin{equation}\label{eq:reduction}
+ E(G\cp H)=\bigsqcup_{i=1}^{r}E(G_i\cp B_i).
+\end{equation}
+Indeed, an edge changing its first coordinate belongs to the unique part
+specified by its projection in \(G\). For the second coordinate the group
+containing the projected edge of \(H\) specifies the part. Each part spans
+the whole product. It suffices to partition each part into
+\(s_i+1\) Hamilton cycles, since \(\sum_i(s_i+1)=r+s\).
+
+\subsection{Earlier bounds}
+Write \(m=|V(G)|\) and \(n=|V(H)|\). For \(r\le s\), Stong's
+theorem~\cite[Theorem~14]{Stong} covers the product under any one of
+\[
+  s\le3r,\qquad r\ge3,\qquad m\text{ even},\qquad
+  n\ge6\lceil s/r\rceil-3 .
+\]
+For \(G=C_m\), these conditions leave odd \(m\), \(s\ge4\)
+and \(2s+1\le n\le6s-4\), before excluding special families. Goel~\cite[Theorem~1.1]{Goel} gives an asymptotic
+result for \(s\) at least an absolute constant. His Open Problem~7.2
+asks about odd \(m\) and \(8\)-regular \(H\) of order \(9\) through \(20\)
+with a decomposition into four Hamilton cycles. Theorem~\ref{thm:main}
+covers this case. The proof below is independent of both bounds.
+
+\subsection{Method}
+It remains to treat \(C_m\cp H\) for \(m\ge3\), where \(s\) now denotes the
+rank of the current \(H\). Think of its \(m\) copies of \(H\) as layers.
+On three layers one would like to cut one edge from each cycle of \(H\)
+and use the deleted edges to begin a tree of exchanges, as in the
+tree construction of Stong~\cite[Proposition~13]{Stong}. Requiring each
+cut to serve both purposes imposes a pairing constraint. We separate them.
+A change in the paths already cut lets us choose the next edge of a matching
+while preserving designated edges in their original paths.
+
+Section~\ref{sec:setup} gives the two tools common to both parities.
+Sections~\ref{sec:pivot} and~\ref{sec:tree} construct the paths, matching
+and tree. Sections~\ref{sec:three} and~\ref{sec:odd} use them to treat all
+odd \(m\). Section~\ref{sec:even} treats even \(m\) directly. We give
+explicit data for \(C_3\cp K_9\) in Section~\ref{sec:example}. The
+independent selection argument is proved in Appendix~\ref{sec:array}.
+
+\section{Layers and a choice of edges}\label{sec:setup}
+
+Let \(V=V(H)\), and let \(H_0=C,H_1,\ldots,H_k\) be the given cycles,
+where
+\[
+  k=s-1,\qquad n=|V|=2s+d,\qquad d\ge1 .
+\]
+The last inequality follows from simplicity and \(2s\)-regularity.
+Write \(xy\) for the unordered edge with ends \(x,y\). The vertices over
+\(x\in V\) form its \emph{column}. Edges inside a layer are horizontal.
+For consecutive layers \(a,b\) modulo \(m\), call the \(n\) vertical edges
+joining them the \emph{cut} \(ab\), referring to the layer order.
+We call the class to which an edge is assigned its \emph{owner}.
+
+A spanning linear forest is a union of vertex-disjoint paths covering all
+vertices, with isolated vertices allowed. In a directed linear forest each
+path is directed from its start to its end. An isolate is both a start
+and an end.
+
+\begin{lemma}[Insertion]\label{lem:insert}
+Fix a cut in a Hamilton decomposition of \(C_m\cp H\). For each owner \(i\)
+let \(S_i\) be the columns of its edges in the cut. Suppose there are
+directed spanning linear forests \(T_i\) on \(V\) such that
+\begin{enumerate}
+\item the starts of \(T_i\) are exactly \(S_i\),
+\item the end sets of the \(T_i\) partition \(V\), and
+\item the undirected edge sets of the \(T_i\) partition \(E(H)\).
+\end{enumerate}
+Then \(C_{m+2b}\cp H\) has a Hamilton decomposition with the same number
+of cycles for every integer \(b\ge0\).
+\end{lemma}
+
+\begin{proof}
+Insert two layers at the cut. For each cut edge in column \(x\in S_i\),
+enter the first new layer at \(x\), follow its \(T_i\)-path to its end
+\(z\), cross to the second layer at \(z\), follow the path backwards to
+\(x\) and leave there. Traverse this replacement in reverse if necessary.
+It has exactly the old ends, including when \(x=z\). For each owner the
+interiors of these replacements are disjoint and cover both new layers.
+Every old cycle thus remains one spanning cycle. The two outer cuts are
+partitioned by the starts and the middle cut by the ends. Horizontal
+coverage in both new layers follows from~\textup{(iii)}. Either outer cut
+has the original sets \(S_i\), so the operation can be repeated.
+\end{proof}
+
+\subsection{An ordered block}
+Choose the starting point and direction of \(C\) and write its cyclic order as
+\begin{equation}\label{eq:block}
+ \bigl(\underbrace{y_0,y_1,\ldots,y_{L-1}}_{Y},\,
+       \underbrace{x_k,x_{k-1},\ldots,x_1}_{X}\bigr),
+ \qquad L=n-k=s+d+1\ge3 .
+\end{equation}
+Use \(u=y_0,\ v=y_1,\ w=y_{L-1}\). The \(Y\)-path goes from \(u\) to \(w\)
+in the displayed order. The other \(u,w\)-path of \(C\) is
+\[
+                    U=(u,x_1,\ldots,x_k,w).
+\]
+For \(k=0\) it is the edge \(uw\). Thus the indices on \(X\) increase
+when walking along \(U\) away from \(u\).
+
+\begin{lemma}[Ordered selection]\label{lem:select}
+There is a choice of one directed edge from each \(H_i\), \(1\le i\le k\),
+with distinct tails exhausting \(X\) and distinct heads. The head of the
+edge with tail \(x_j\) belongs to
+\[
+      \{x_{j+1},\ldots,x_k\}\ \cup\ (Y\setminus\{u,v\}).
+\]
+\end{lemma}
+
+We defer the proof to Appendix~\ref{sec:array}. The key count is that for
+any \(h\) of the \(k\) cycles there are at least \(2h-j\) possible heads
+in row \(x_j\). One of the forbidden neighbors lies on \(C\) and so
+costs nothing in the count.
+
+Let \(F\) be the selected arcs, also viewed as an undirected edge set when
+orientations are immaterial. The choice is empty for \(k=0\). Each vertex
+has indegree and outdegree at most one. A directed cycle is impossible by
+the order on \(X\). Hence \(F\) gives a spanning linear forest. Each
+nontrivial path has all its vertices in \(X\) except its terminal vertex in
+\(Y\setminus\{u,v\}\). In particular \(u\) and \(v\) are isolated.
+
+\section{Opening cycles at a free vertex}\label{sec:pivot}
+
+Consider a family of indexed spanning cycles on a common vertex set.
+Each cycle may have one protected edge. Some protected edges may
+be \emph{virtual}, with their copies distinguished by index. The union of
+the ordinary edges is simple, with each ordinary edge used just once.
+A virtual edge may be parallel to an ordinary edge in another cycle.
+Each cycle is given by a cyclic ordering of at least three distinct
+vertices. We require each protected edge to stay in its own indexed class.
+
+At an intermediate stage the edges, including any virtual copies, are
+partitioned among
+\begin{enumerate}
+\item the unchanged cycles that have yet to be opened,
+\item one spanning path for each opened index, and
+\item a matching \(M\) of ordinary unprotected edges.
+\end{enumerate}
+All the path endpoints are distinct and their set is \(V(M)\), the vertices
+covered by \(M\). No equality of the two pairings of this set is required.
+A vertex outside \(V(M)\) is \emph{free}. The initial state has no paths
+and \(M=\varnothing\).
+
+\begin{lemma}[Pivot]\label{lem:pivot}
+Let \(c\) be free and let \(q\ge1\) unopened cycles be eligible. Let \(p\)
+count the incidences at \(c\) of protected edges in the eligible cycles
+and the current paths. For at least \(2q-p\) distinct free vertices
+\(z\ne c\) there is a move opening one eligible cycle and adjoining
+\(cz\) to \(M\) while preserving the stated conditions. If \(p=0\),
+any specified edge at \(c\) in any eligible cycle can be the edge deleted
+from that cycle.
+\end{lemma}
+
+\begin{proof}
+Each old path contains \(c\) internally. For either endpoint \(b\) of that
+path, let \(f(b)\) be the neighbor of \(c\) on the side towards \(b\).
+Leave \(f(b)\) undefined when that edge at \(c\) is protected. The defined
+values are distinct, since they come from distinct ordinary edges at \(c\).
+
+The \(2q\) candidate starts are the incidences \(cb_0\) in eligible cycles.
+Discard protected starts. The retained \(b_0\)'s are all distinct and outside
+the image of \(f\), again by simplicity of the ordinary edges. From each
+such \(b_0\), follow
+\[
+                 b_0,\quad b_1=f(b_0),\quad\ldots,\quad b_\ell
+\]
+while the current vertex is covered by \(M\). Discard a chain if it needs
+an undefined step. The chains cannot meet or revisit a vertex, since
+\(f\) is injective where defined and no start has a predecessor. Finiteness
+therefore forces termination. Each undefined step spoils at most one
+start. Including the protected starts, the loss is at most \(p\).
+The remaining chains end at distinct free vertices \(b_\ell\ne c\).
+The last edge \(cb_\ell\) is ordinary and unprotected, including when
+\(\ell=0\).
+
+Fix a surviving chain. Delete \(cb_0\) from its eligible cycle. In every
+old path, remove \(c\) from the vertex list to display its two sides.
+Reverse a side's list if its old outer endpoint belongs to
+\(\{b_0,\ldots,b_{\ell-1}\}\), then put the sides back around \(c\).
+For a step \(b_j\mapsto b_{j+1}\) this operation replaces \(cb_{j+1}\)
+by \(cb_j\) and moves the outer endpoint from \(b_j\) to \(b_{j+1}\).
+The internal edges of that side are unchanged as undirected edges.
+Even if both sides of one path are reversed, their vertex sets remain
+disjoint and the result is still a spanning path.
+
+The changes telescope. The new path contributes ends \(c,b_0\) and the
+old paths change their endpoint multiset by replacing \(b_0\) with
+\(b_\ell\) when \(\ell>0\). The only newly unused edge is \(cb_\ell\).
+Thus the endpoint set gains just \(c,b_\ell\), both previously free.
+Adjoin \(cb_\ell\) to \(M\). All edges that changed class are ordinary
+and unprotected. With \(p=0\) every start survives.
+\end{proof}
+
+\section{A matching and a tree for three layers}\label{sec:tree}
+
+Write \(\A=01,\ \B=12,\ \D=20\) for the three cuts.
+The following proposition gives all the data used on \(H\) for this base.
+
+\begin{prop}\label{prop:tree}
+There exist a matching \(M\) of size \(s\) and spanning paths
+\(P_0,\ldots,P_k\) partitioning \(E(H)\setminus M\), with all endpoints
+distinct and together covering \(V(M)\). There are sets of marked edges
+\(J_i\subseteq E(P_i)\cap E(H_i)\) with the following properties.
+\begin{enumerate}
+\item \(M\cup J\) is a spanning tree, where \(J=\bigcup_{i=0}^k J_i\).
+\item The edges in \(J\) have labels \(\B,\D\), with each label class
+a matching.
+\item For \(i>0\), \(J_i\) consists of the edge selected from \(H_i\)
+in Lemma~\ref{lem:select}. Moreover \(P_0=C-a\) for some edge \(a\) of \(U\).
+The \(d\) marks in \(J_0\) lie on the \(Y\)-path and alternate in label
+when read in its order, ignoring unmarked edges.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Protect the chosen edge of each \(H_i\), \(i>0\). No edge of \(C\)
+is protected. Start with \(M=\varnothing\) and open the cycles by
+Lemma~\ref{lem:pivot}, keeping \(C\) ineligible until all the others have
+been opened. We make sure that every edge added to \(M\) joins different
+components of the current forest \(F\cup M\). The forest condition concerns
+the \emph{last} edge of the pivot chain, whereas the requirement on
+\(a\) concerns its \emph{first} edge.
+
+\phase{Attaching the paths of \(F\)}
+Let \(t\) be the number of nontrivial paths of \(F\) and put \(R=k-t\).
+Call the original isolated vertices of \(F\) \emph{roots}, a designation
+we retain throughout the proof. They all lie in \(Y\), including \(u\),
+and there are
+\[
+                   n-(k+t)=d+2+R
+\]
+of them. Reserve \(R\) roots, including \(u\) if \(R>0\). A component
+is rooted if it contains a root.
+
+Process the nontrivial paths in any order. Pivot at the terminal \(c\)
+of the next path and require a partner in a rooted component outside
+the reserves. To justify this, suppose \(j<t\) paths have been processed
+in this manner. The untouched paths are exactly the unrooted components,
+and every vertex in them is free. There are \(q=k-j\) eligible cycles.
+Each processed path had at least two vertices, so at most
+\[
+                    k+t-2j=2q-R
+\]
+vertices are unrooted. At \(c\) precisely one incidence is protected.
+The pivot lemma gives at least \(2q-1\) distinct partners. Neither \(c\)
+nor its neighbor on the protected edge can occur, since the final edge
+is ordinary, unprotected and \(H\) is simple. Both vertices are unrooted.
+At most \(2q-R-2\) partners are therefore unrooted, and at most \(R\)
+others are reserved. At least one partner is admissible.
+
+This attaches one path to a rooted component, leaving the reserves
+isolated. The index opened here can differ from the index of
+the protected edge at \(c\). At the end each component has exactly one root.
+Each root was initially a free singleton. Attaching a path of length \(\ell\)
+increased the free count by \(\ell-1\), adding \(\ell+1\) vertices and covering two.
+Each nontrivial component has a free leaf in \(X\) incident with just
+one protected edge, namely the initial vertex of the last path attached
+to it. Thus each component has a free vertex with at most one protected
+incidence. Excluding the reserves, there are \(d+2\) components and
+\(d+2+R\) free vertices in total, since \(\sum(\ell-1)=k-t=R\).
+
+\phase{Preparing the last opening}
+There remain \(R\) unopened cycles other than \(C\). We open these so
+as to leave either \(u\) isolated or a component whose only free vertex
+is a leaf of \(F\) in \(X\).
+
+If \(R\ge2\), minimize the number \(b\) of free vertices over nonreserved
+components. Then
+\[
+              b\le1+\left\lfloor \frac{R}{d+2}\right\rfloor\le R-1 ,
+\]
+using \(d+2\ge3\), also for \(R=2\). Pivot in this component at a free
+vertex with at most one protected incidence. Of at least \(2R-1\)
+partners, at most \(b-1\) lie in the same component and at most \(R\)
+are reserved. Choose a partner avoiding both sets. Use the other \(R-1\)
+openings at reserved isolates distinct from \(u\). When \(q\ge1\) cycles
+remain eligible there are \(q+1\) such reserves counting \(u\) and the
+pivot. No protected edge meets the pivot. Of the \(2q\) possible partners
+at most \(q\) are reserved, so one can avoid them and keep \(u\) isolated.
+
+If \(R=1\), among the nonreserved components one has two free vertices and
+\(d+1\ge2\) have one each. If any of the latter is an isolate, pivot there.
+Both starts survive and one can avoid \(u\). Otherwise the sole free vertex
+in each of these \(d+1\) components is a leaf of \(F\) in \(X\). Pivot
+at one of them. At least one partner is available and every partner is
+outside the component. If \(u\) is used, another of these components
+remains untouched, with its leaf free.
+
+If \(R=0\), all attached paths have length one and each component has just
+one free vertex. If any path was attached, take the component of the last
+one. Otherwise \(k=0\) and \(u\) is isolated.
+
+\phase{Opening \(C\)}
+At an isolated \(u\) we may prescribe the start \(ux_1\) if \(k>0\)
+and \(uw\) if \(k=0\), since no protected incidence occurs there.
+In the other case pivot at the sole free leaf just obtained. It has at
+most one protected incidence and both incident edges of \(C\) lie on
+\(U\). Thus at least one start survives. In both cases the partner
+is outside the pivot's component and the edge \(a\) deleted from \(C\)
+lies on \(U\). Since \(C\) was opened last, \(P_0=C-a\). The pivot
+conditions give the claimed edge and endpoint partitions. We now have a
+forest \(F\cup M\) with \(n-k-s=d+1\) components, each containing a root.
+
+\phase{Completing the tree}
+Scan the \(Y\)-path from \(u\) to \(w\). At the step \(xy=y_jy_{j+1}\)
+let \(A_x\) denote the current component of \(x\). Mark and add \(xy\)
+precisely when
+\begin{equation}\label{eq:mark}
+   y\notin A_x \quad\text{and}\quad
+   A_x\text{ has no root in }\{y_{j+1},\ldots,y_{L-1}\}.
+\end{equation}
+Before the step, every component except possibly \(A_x\) has a root in
+the suffix beginning at \(x\). This holds initially. On removing \(x\)
+from the suffix only \(A_x\) can lack such a root. If \(y\in A_x\) we may
+carry that exception forward. Otherwise, when \(A_x\) lacks a remaining
+root, the rule joins it to the component of \(y\), which has one. This
+proves the invariant, and after any addition every component has a root
+in the remaining suffix.
+
+At \(w\) the suffix has just one vertex. No component other than that of
+\(w\) is possible. Every addition merged two components, so exactly \(d\)
+edges were marked and a tree was obtained. All these marks belong to
+\(C-a\). They constitute \(J_0\).
+
+\phase{Assigning the labels}
+A terminal \(y\) of a nontrivial \(F\)-path is not a root. If the preceding
+edge of the scan was added on entry to \(y\), its enlarged component has
+a root strictly later than \(y\). Thus the next edge, if present, cannot
+be marked. We call the edges of \(J_0\) \emph{main marks}. At most one meets each such terminal.
+
+Label \(J_0\) alternately \(\B,\D\) in scan order. Label each nontrivial
+\(F\)-path alternately working backwards from its terminal, choosing the
+first label to avoid any main mark there. The rest of the path lies in
+\(X\) and the paths are vertex-disjoint. Adjacent main marks have opposite
+labels. Hence each label class is a matching. Each selected edge of \(F\)
+has stayed with its own index, so taking it as the unique mark there
+gives all the required properties.
+\end{proof}
+
+\section{Three layers}\label{sec:three}
+
+\begin{prop}\label{prop:three}
+The edges of \(C_3\cp H\) admit a Hamilton decomposition into owners
+\(0,\ldots,k,Z\). On cut \(\A\) the columns of owner \(i\), \(0\le i\le k\),
+are the two ends of \(P_i\) in Proposition~\ref{prop:tree}, and those
+of \(Z\) are \(V\setminus V(M)\).
+\end{prop}
+
+\begin{proof}
+Give owner \(i\ne Z\) copies of \(P_i\) in layers 0 and 1, the
+\(\A\)-verticals at their ends and the intact cycle \(H_i\) in layer 2.
+This gives two disjoint circuits, one on layers 0 and 1 and one on layer 2.
+Give \(Z\) both copies of \(M\) on layers 0 and 1, all remaining
+\(\A\)-verticals and every vertical on \(\B\) and \(\D\). This partitions
+the edges by the path and endpoint conditions of Proposition~\ref{prop:tree}.
+
+At each mark \(xy\in J_i\) of label \(ab\), exchange the two copies
+of \(xy\) in layers \(a,b\) held by \(i\) for the two verticals on cut
+\(ab\) at \(x,y\) held by \(Z\). These copies are present because
+\(xy\in E(P_i)\cap E(H_i)\). The marks are distinct and each cut label
+is a matching, so all exchanges are available and preserve the edge
+partition and degrees. Make the main exchanges in scan order, followed
+by the others in any order. None affects \(\A\).
+
+\phase{Owner \(Z\)}
+To describe just this owner, start with one vertical triangle in each
+column. For each \(xy\in M\), replace the two \(\A\)-verticals at \(x,y\)
+by the copies of \(xy\) in layers 0 and 1. This gives exactly the initial
+\(Z\) above. Now follow the exchanges for the marks. The full sequence
+uses the edges of the tree \(M\cup J\) once each.
+
+After any prefix there is one circuit on the columns of each component
+of the subforest used so far. Indeed the next edge has ends in different
+components. Its two required verticals are still present by the matching
+condition on each cut, including \(\A\). Removing one from each circuit
+leaves two paths which the horizontal pair joins into one circuit.
+This proves the assertion by induction from the triangles. Thus the
+final \(Z\) is Hamilton.
+
+\phase{Owners \(1,\ldots,k\)}
+The single exchange for each removes one horizontal edge from each
+of its two circuits. The two verticals join the resulting paths into one
+spanning circuit. No subsequent operation affects that owner.
+
+\phase{Owner \(0\)}
+View its initial state as three copies of \(C\), with the copies of \(a\)
+in layers 0 and 1 replaced by the two \(\A\)-verticals at its ends.
+This description holds even if \(a\notin M\).
+
+After any nonempty prefix of the main exchanges, list the switched
+edges of \(C\) cyclically starting with \(a\), labelled \(\A\).
+The remaining labels alternate between \(\B\) and \(\D\) since
+\(a\in E(U)\). Consequently consecutive labels differ, also across the
+wrap. At each switched edge a single horizontal copy passes through in
+the layer omitted by its label. At each end the other two layers are
+joined by a vertical.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=.73cm,>=Stealth,font=\small]
+  \foreach \h/\j in {0/0,1/1,2/2} {
+    \node[anchor=east] at (-1.25,\h){layer \(\j\)};
+    \foreach \p in {0,2,4,6} {\fill (\p,\h) circle (1.55pt);}
+  }
+  \draw[ink,very thick,rounded corners=1.5pt] (-1,2)--(6,2)--(6,1)--(0,1)--(0,0)--(7,0);
+  \foreach \x in {1.15,3.15,5.15} {
+    \draw[ink,very thick,->] (\x-.32,2)--(\x+.12,2);
+    \draw[ink,very thick,->] (\x+.32,1)--(\x-.12,1);
+    \draw[ink,very thick,->] (\x-.32,0)--(\x+.12,0);
+  }
+  \draw[ink,very thick,->] (-.93,2)--(-.26,2);
+  \draw[ink,very thick,->] (6.2,0)--(6.88,0);
+  \node[anchor=east] at (-.14,.5) {\(\A\)};
+  \node[anchor=west] at (6.14,1.5) {\(\B\)};
+  \node[above] at (0,2.14) {left end};
+  \node[above] at (6,2.14) {right end};
+\end{tikzpicture}
+\caption{A segment of the main owner's circuit between switches labelled
+\(\A\) and \(\B\). The common layer is traversed backwards. Relabelling
+the three layers gives all other pairs of distinct labels.}\label{fig:three}
+\end{figure}
+
+Consider the vertex path between successive switched edges, including
+the two ends facing each other. The pairs of layers joined at its ends
+have precisely one common layer. Enter on the layer unpaired at the left,
+traverse the path, return in the common layer and traverse it again in
+the third layer (Figure~\ref{fig:three}). This joins the two through
+edges and visits all three copies of the path. For adjacent switches
+the path consists of a single vertex and the two verticals give exactly
+the same connection. The intervening vertex paths partition \(V\), so
+tracing them in cyclic order gives one Hamilton cycle after each nonempty
+prefix. There is such a prefix because \(d\ge1\).
+\end{proof}
+
+\section{Insertion at the two endpoints}\label{sec:odd}
+
+To use Lemma~\ref{lem:insert} at cut \(\A\), each owner \(i\ne Z\) needs
+two paths covering \(V\), one starting at each end of \(P_i\). Simply
+deleting an edge from each \(P_i\) would give no control over the forest
+left for \(Z\). We obtain both requirements by a second application of
+the pivot lemma.
+
+\begin{lemma}\label{lem:second}
+Let \(M,P_0,\ldots,P_k\) satisfy the edge and endpoint partitions of
+Proposition~\ref{prop:tree}. Close each \(P_i\) with a new virtual edge
+\(e_i^*\) between its endpoints. There is a matching
+\(K\subseteq E(H)\setminus M\) such that
+\begin{enumerate}
+\item the edge copies in these cycles partition into \(K\) and spanning
+paths \(Q_i\), with \(e_i^*\in E(Q_i)\) for every \(i\),
+\item the endpoints of the \(Q_i\) are distinct and cover \(V(K)\), and
+\item \(M\cup K\) is a spanning linear forest of even-length paths,
+counting length in edges.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Protect precisely the virtual edges. They form a matching on \(V(M)\).
+Each can be parallel to an ordinary edge in a different index, and the
+ordinary edges form exactly \(E(H)\setminus M\). Use
+Lemma~\ref{lem:pivot} with fresh matching \(K\), initially empty.
+With \(q\) unopened cycles, maintain the following description of
+\(M\cup K\). There are \(q\) components consisting of a single \(M\)-edge,
+called pending, and all other components are paths of even length,
+including isolates. Initially \(q=s\).
+
+Take an end \(c\) of a pending edge. It is free of \(K\) and has exactly
+one protected incidence, whether its protected edge is in an unopened
+cycle or in an old path. All unopened cycles are eligible. Hence at least
+\(2q-1\) distinct partners are available. The mate of \(c\) in \(M\)
+cannot be one, since the ordinary edge to it is absent and every virtual
+edge is protected. The other pending edges have just \(2q-2\) endpoints.
+Some partner therefore lies on an even path. Being free of \(K\), it is
+an isolate or the end missing \(K\) on a nontrivial alternating path.
+
+The new \(K\)-edge unites the pending edge and that path into a single
+path of length two more than before. This gives the invariant for \(q-1\).
+At termination all paths are even. The other conclusions follow from the
+pivot conditions.
+\end{proof}
+
+\begin{prop}\label{prop:odd}
+For all odd \(m\ge3\), \(C_m\cp H\) has a Hamilton decomposition of
+rank \(s+1\).
+\end{prop}
+
+\begin{proof}
+Start with Proposition~\ref{prop:three}. For \(i\ne Z\), remove the
+distinguished copy \(e_i^*\) from \(Q_i\). The two remaining pieces
+each have one end of \(P_i\) and one end of \(Q_i\). Direct each from
+the former to the latter, allowing the two ends of a piece to coincide
+at an isolate. The ordinary edges in these spanning forests partition
+\(E(H)\setminus(M\cup K)\).
+
+For \(Z\), direct each nontrivial path of \(M\cup K\) from its end
+missing \(M\) to its end missing \(K\). These ends exist and are
+distinct because the path alternates and is even. Each isolate misses
+both matchings. The starts for \(Z\) are therefore \(V\setminus V(M)\)
+and the ends are \(V\setminus V(K)\). The starts agree with the actual
+cut \(\A\), all the end sets partition \(V\), and every edge of \(H\)
+is used once. Apply Lemma~\ref{lem:insert}.
+\end{proof}
+
+\subsection{Pure rows and parity}
+In Goel's insertion lemma~\cite[Lemma~6.1]{Goel}, the base has odd
+length at least three and an unmodified pure row. In that formalism
+\(s\) cycles each enter once at distinct columns forming a set \(S\).
+A permutation moves every element of \(S\), with one vertex outside \(S\)
+on each nontrivial orbit. Its arcs from \(S\) must be edges of \(H\), and
+the complement of those arcs must split into spanning paths from each
+point of \(S\) to its image. Our odd base has two arrivals per indexed
+owner on \(\A\), and a virtual closure need not even be an edge of \(H\).
+Lemma~\ref{lem:insert} instead uses a partition into forests at the cut.
+All virtual copies have been removed before insertion.
+
+There is a parity reason to allow this extra freedom. Suppose that \(H\)
+is bipartite and \(m\) is odd. Then \(n\) is even since \(H\) is
+Hamiltonian. In any Hamilton cycle of the product the number of horizontal
+edges is even by projection to \(H\), and hence so is the total number of
+vertical edges. The counts at any two neighboring cuts have the same
+parity, by summing degrees in the layer between them. There are an odd
+number of cuts, so every count is even. In particular a cycle crossing
+each cut just once is impossible in this setting.
+
+\section{Four layers and all even lengths}\label{sec:even}
+
+Here we use the same selected forest \(F\) without the opening procedure.
+The construction expands a product on fewer columns, in the spirit of
+Stong~\cite[Proposition~1]{Stong}. We first give a decomposition with
+specified vertical edges.
+
+\begin{lemma}\label{lem:four}
+Temporarily close the \(Y\)-path by the edge \(wu\), called the wrap edge.
+The resulting \(C_4\cp C_L\) has a decomposition into a red and a blue
+Hamilton cycle such that
+\begin{enumerate}
+\item the wrap copies in layers \(0,1\) are red, and those in \(2,3\) are blue,
+\item on cut \(12\) only the vertical in column \(u\) is blue, and
+\item at each \(y_j\) with \(j\ge2\) the vertical \(01\) is blue and \(23\)
+is red.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The following lists give the cases \(L=3,4\). In the lists only,
+\(ij\) denotes column \(y_i\) in layer \(j\), with implicit return
+to the start.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+\(L\)&Cycle&Vertex order\\
+\midrule
+3&Red&\texttt{00 01 21 22 23 13 03 02 12 11 10 20}\\
+3&Blue&\texttt{00 10 13 12 22 02 01 11 21 20 23 03}\\
+\addlinespace[2pt]
+4&Red&\texttt{00 01 31 32 33 23 22 21 11 12 02 03 13 10 20 30}\\
+4&Blue&\texttt{00 10 11 01 02 32 22 12 13 23 20 21 31 30 33 03}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each pair both lists visit all \(4L\) vertices. The consecutive
+unordered pairs, including closure, are product edges, disjoint between
+the two lists and hence all \(8L\) edges. The three conditions follow
+by reading the indicated positions.
+
+Insert two new columns \(p,q\) in that order between \(w\) and \(u\).
+Write \(p_j\) for the copy of \(p\) in layer \(j\), and similarly for
+\(q\). Replace the wrap edge in each layer by a path with the same old
+ends, from the copy of \(w\) to the copy of \(u\). Use these internal
+vertex lists.
+\[
+\begin{array}{ccl@{\qquad}ccl}
+ \text{red}&0&p_0,q_0 &\text{blue}&2&p_2,q_2\\
+ \text{red}&1&p_1,p_2,p_3,q_3,q_2,q_1
+ &\text{blue}&3&p_3,p_0,p_1,q_1,q_0,q_3
+\end{array}
+\]
+Each color visits all eight new vertices once. At both new columns
+red uses \(12,23\) and blue uses \(30,01\). The four edges between
+\(p\) and \(q\) occur once, red in layers 0 and 3 and blue in 1 and 2.
+The outer links retain the old layer colors, including the new wrap
+\(qu\). This verifies edge coverage and all three conditions for \(L+2\).
+\end{proof}
+
+\begin{prop}\label{prop:even}
+For all even \(m\ge4\), \(C_m\cp H\) has a Hamilton decomposition of
+rank \(s+1\).
+\end{prop}
+
+\begin{proof}
+Begin with four layers. For each \(i>0\) let \(a_i\to b_i\) be the arc of
+\(F\) selected from \(H_i\). Give owner \(i\) the spanning path
+\(H_i-a_i b_i\) in all four layers. Join at \(b_i\) on cuts \(01,23\)
+and at \(a_i\) on cuts \(12,30\). This is one Hamilton cycle, traversing
+the path from \(a_i\) to \(b_i\) in layers 0 and 2 and in reverse in
+layers 1 and 3.
+
+No two such owners use the same vertical, since the tails are distinct
+and the heads are distinct. At an internal vertex of a nontrivial
+\(F\)-path they use all verticals. At its source in \(X\) they use just
+\(12,30\), and at its terminal in \(Y\) just \(01,23\).
+
+\phase{Extending red and blue}
+In the two cycles of Lemma~\ref{lem:four}, replace each wrap copy by
+the copy of \(U\) in its own layer. This adds \(X\) in layers 0 and 1
+to red and in layers 2 and 3 to blue. If \(X\) is empty the wrap is
+unchanged.
+
+Every terminal \(t\) of a nontrivial \(F\)-path is some \(y_j\) with
+\(j\ge2\). The vertical \(01\) there is blue and \(23\) is red. Both have
+already been claimed by the indexed owners. Replace each of them in its
+respective color by a detour. In one layer follow the \(F\)-path backwards
+from \(t\) to its source, cross at that source and return along the path
+in the other layer. Both required verticals at the source are available.
+
+For each color these replacements preserve the old ends, have disjoint
+interiors and use exactly the two copies of \(X\) missing in that color.
+Thus red and blue are Hamilton. Together they use every copy of \(C\)
+and of \(F\), which are exactly the remaining horizontal edges. In \(X\)
+the only available verticals were the detour edges at sources. In \(Y\)
+the indexed owners used just the pairs removed at terminals. This gives
+the vertical partition as well, and there are \(k+2=s+1\) cycles.
+
+\phase{Insertion}
+On cut \(12\), owner \(i>0\) uses the column \(a_i\), blue uses just \(u\)
+and red uses every remaining column. Give \(i\) the path
+\(H_i-a_i b_i\) directed from \(a_i\) to \(b_i\), and give blue the path
+\(C-uv\) from \(u\) to \(v\). Give red the reversed arcs of \(F\),
+the arc \(v\to u\) and all remaining isolates. This is a spanning
+linear forest since \(u,v\) miss \(F\). Its starts are the complement
+of \(X\cup\{u\}\), and its ends the complement of
+\(\{b_i:1\le i\le k\}\cup\{v\}\). The edges of \(F\) and \(uv\) left by
+the other paths are exactly red's edges, also when \(k=0\). Lemma~\ref{lem:insert} now applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Propositions~\ref{prop:odd} and~\ref{prop:even} treat every length
+\(m\ge3\) and every \(s\ge1\). Applying them in each spanning part
+of~\eqref{eq:reduction} proves the assertion.
+\end{proof}
+
+\section{An example on 27 vertices}\label{sec:example}
+
+Take \(H=K_9\) on \(0,\ldots,8\). The example illustrates two points
+where the proof uses the freedom to change pairings. The edge cut from
+\(C\) does not enter \(M\), and every virtual closing edge is parallel to
+an ordinary edge. Each string below is a vertex list. Only the \(H_i\)
+are read cyclically. The subscript on a mark specifies its cut.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(i\)&\(H_i\)&\(P_i\)&\(J_i\)&\(Q_i\)\\
+\midrule
+0&\texttt{807162534}&\texttt{162534807}&\(25_{\B}\)&\texttt{176084352}\\
+1&\texttt{810273645}&\texttt{463720158}&\(58_{\D}\)&\texttt{485107263}\\
+2&\texttt{821304756}&\texttt{304571286}&\(03_{\B}\)&\texttt{630457128}\\
+3&\texttt{832415067}&\texttt{506783142}&\(78_{\B}\)&\texttt{052416837}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(U=(1,7,0,8,4)\), and \(F\) consists of the paths
+\(0\to3\) and \(7\to8\to5\), with isolates understood. Thus \(R=1\)
+and the reserved root is \(1\). Pivot first at \(3\) and \(5\) to open
+\(H_3,H_2\) by deleting \(32,56\), respectively. Pivot at \(4\) to open
+\(H_1\) by deleting \(45\). The chain \(5,7\) leaves \(47\) unused.
+
+The prescribed start at \(1\) deletes \(17\) from \(C\). The chain is now
+\(7,3,5,8\). Figure~\ref{fig:pivot} shows the three affected sides of
+the old paths. The edge \(17\) moves into path 2, \(13\) into path 3
+and \(15\) into path 1. This gives
+\[
+           M=\{23,56,47,18\},\qquad J_0=\{25\}.
+\]
+In fact the two components of \(F\cup M\) have vertex sets
+\(\{0,2,3\}\) and \(\{1,4,5,6,7,8\}\). The scan along \(1,6,2,5,3,4\)
+first needs to merge at \(25\). The data yield five Hamilton cycles
+of \(C_3\cp K_9\) by Proposition~\ref{prop:three}.
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=.68cm,y=.75cm,>=Stealth,font=\small]
+ \node at (3.0,1) {Before the last pivot};
+ \node at (13.7,1) {After the last pivot};
+ \newcommand{\pivotside}[4]{
+   \begin{scope}[shift={(#1,#2)}]
+    \draw[thin] (1,0)--(#3,0);
+    \draw[ink,very thick] (0,0)--(1,0);
+    \foreach \num [count=\j from 0] in {#4} {
+      \ifnum\j=0
+       \node[circle,fill=ink,text=white,inner sep=0pt,minimum size=4.4mm] at (\j,0){\num};
+      \else
+       \ifnum\j=#3
+        \node[circle,draw=accent,thick,fill=white,inner sep=0pt,minimum size=4.4mm] at (\j,0){\num};
+       \else
+        \node[fill=white,inner sep=1.1pt] at (\j,0){\num};
+       \fi
+      \fi
+    }
+   \end{scope}
+ }
+ \pivotside{0}{0}{5}{1,3,0,4,5,7}
+ \pivotside{10.7}{0}{5}{1,7,5,4,0,3}
+ \pivotside{0}{-1}{6}{1,5,0,6,7,8,3}
+ \pivotside{10.7}{-1}{6}{1,3,8,7,6,0,5}
+ \pivotside{0}{-2}{2}{1,8,5}
+ \pivotside{10.7}{-2}{2}{1,5,8}
+ \foreach \row/\owner in {0/2,-1/3,-2/1} {
+  \node[anchor=east] at (-.7,\row) {\(\owner\)};
+  \draw[->,thin] (7.5,\row)--(9.25,\row);
+ }
+\end{tikzpicture}
+\caption{Only the side that changes in each indexed path is shown, read
+from the pivot (solid) to the current endpoint (circled). The other side
+of that path stays fixed. The last unused edge is \(18\).}\label{fig:pivot}
+\end{figure}
+
+For insertion the four distinguished copies in \(Q_0,Q_1,Q_2,Q_3\) are
+\(17,48,36,25\), respectively. Delete just those copies. The second
+matching and the even path for \(Z\) are
+\[
+      K=\{02,13,78,46\},\qquad M\cup K=(0,2,3,1,8,7,4,6,5).
+\]
+The end \(0\) misses \(M\) and \(5\) misses \(K\). Thus the same data
+give all odd lengths.
+
+\section{Formal verification}\label{sec:formal}
+The file \texttt{Bermond.lean} proves Theorem~\ref{thm:main} using
+Lean~4.8.0~\cite{Lean} and mathlib v4.8.0~\cite{Mathlib}.
+It uses the library's simple graphs on finite types and its Cartesian product.
+
+A decomposition consists of indexed closed walks, each a cycle visiting
+every vertex, with exactly one index per unordered edge. The theorem is named
+\[
+  \texttt{Bermond.hamiltonDecomposition\_boxProd}.
+\]
+The proof tracks vertex and edge multiplicities and includes the selection
+argument below. It uses only propositional extensionality, choice and
+quotient soundness as axioms. An equivalent formulation in
+\texttt{Orders.lean} uses cyclic lists and adjacency relations.
+The corollary \texttt{SmallRank.rankFour} in \texttt{SmallRank.lean}
+gives five cycles for \(C_m\cp H\) whenever \(m\ge3\) and \(H\) has rank four.
+
+The Lean kernel and Lean4Lean~\cite{Carneiro} each rechecked the main
+theorem, the cyclic-list formulation and the rank-four corollary from
+their compiled declarations. The
+\href{https://github.com/leandrerutz/math-preprints/tree/main/bermond}{companion repository}
+contains the Lean project, build instructions and a Python implementation.
+The latter uses finite backtracking for Lemma~\ref{lem:select} and checks
+the examples separately. The proof uses no computational search results.
+We make no claim of polynomial running time.
+
+\appendix
+\section{An array lemma and the ordered selection}\label{sec:array}
+
+For Lemma~\ref{lem:select} we adapt the matching-complex argument of
+Aharoni, Berger, Kotlar and Ziv~\cite{ABKZ} to our ordered rows.
+
+\subsection{Binary chains}
+For a finite graph \(D\) let \(C_j(D)\) be the vector space over
+\(\Ftwo\) with basis the independent sets of \(j\) vertices. We index by
+size, so \(C_0(D)\) has the single basis element \(\varnothing\).
+Put \(C_{-1}(D)=0\). Define the linear boundary operator on basis sets by
+\[
+  \partial S=\sum_{x\in S}\bigl(S\setminus\{x\}\bigr),
+  \qquad \partial\varnothing=0 .
+\]
+Then \(\partial^2=0\) since double deletions occur twice. Say \(D\)
+has property \(\mathcal P_h\) if for every \(0\le j<h\) and
+\(z\in C_j(D)\) with \(\partial z=0\) there is a \(c\in C_{j+1}(D)\)
+with \(\partial c=z\).
+
+Property \(\mathcal P_0\) holds for every graph. If \(D\) has an isolated
+vertex \(x\), all the properties hold. Indeed let \(T\) adjoin \(x\)
+to a basis set missing it and send a basis set containing it to zero.
+Then \(\partial T+T\partial=1\), by cancellation of the terms deleting
+a vertex other than \(x\). Thus a chain with zero boundary is filled by
+its image under \(T\).
+
+\begin{lemma}\label{lem:delete}
+Let \(xy\) be an edge of \(D\). Let \(D'\) delete just that edge, and
+let \(D''\) remove \(x,y\) and all their neighbors. For \(h\ge1\),
+if \(D'\) has \(\mathcal P_h\) and \(D''\) has \(\mathcal P_{h-1}\),
+then \(D\) has \(\mathcal P_h\).
+\end{lemma}
+
+\begin{proof}
+Given \(z\) as in the definition, first fill it in \(D'\), obtaining
+\(\partial c=z\). The only terms of \(c\) that can fail to be independent
+in \(D\) are those containing both \(x,y\). If none occur we are done.
+Otherwise \(j\ge1\). These terms form \(\{x,y\}*a\), where \(*\)
+adjoins the indicated vertices to every term and
+\(a\in C_{j-1}(D'')\). In the boundary the terms still containing both
+\(x,y\) are \(\{x,y\}*\partial a\). Since \(z\) has none,
+\(\partial a=0\), automatically also when \(j=1\). As \(j-1<h-1\),
+write \(a=\partial b\) in \(D''\). Replacing \(c\) by
+\(c+\partial(\{x,y\}*b)\) cancels precisely the offending terms
+without changing its boundary. This fills \(z\) in \(D\).
+\end{proof}
+
+\subsection{Cells and conflicts}
+In a finite array with some positions occupied, let \(D\) be a graph
+on the occupied cells. Conflicts (edges) may occur only within a row
+or column. Any subset of these conflicts is allowed.
+
+\begin{lemma}[Array bound]\label{lem:array}
+If \(h\) distinct rows numbered \(1,\ldots,h\) have at least \(2h-i\)
+occupied cells in row \(i\), then \(D\) has \(\mathcal P_h\). Additional
+rows are allowed.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:delete} we may branch on any conflict. Deleting
+the conflict leaves \(h\) unchanged. Removing its endpoints and their
+neighbors decreases \(h\) by one. Both operations decrease the edge count.
+Each branch need only reach \(h=0\), an isolate or a case already proved.
+
+Induct on \(h\), the assertion for \(h=0\) being immediate. First choose
+conflicts internal to row \(h\) while possible. If endpoints and neighbors
+are removed, every earlier row loses at most two cells, in the two
+affected columns. Its remaining size is at least \(2(h-1)-i\).
+The induction hypothesis applies with the remnants of row \(h\) allowed
+as extra cells.
+
+Along the other branch we eventually delete all conflicts within row
+\(h\), leaving at least \(h\) cells there. Pick one and choose its
+incident conflicts until it becomes isolated or endpoints and neighbors
+are removed. Such a removal cannot touch another cell of row \(h\).
+The chosen cell has no neighbors in that row, and its opponent lies in
+a different row in the same column, hence cannot conflict with a different
+cell of row \(h\). Continue with another remaining cell in the row.
+This forces an isolated vertex or at least \(h\) removals, as required.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:select}]
+The case \(k=0\) is empty. For \(k>0\) use the ordered tails
+\(x_1,\ldots,x_k\) as rows and \(V\) as columns. Put color \(i\) in
+cell \((x_j,z)\) if \(x_jz\in E(H_i)\), \(i>0\), and the head \(z\)
+is allowed in the lemma. The factorization and simplicity give at
+most one entry per position. Put a conflict between every two distinct
+cells sharing a row or column.
+
+For a set \(I\) of \(h\ge1\) colors, retain only their cells to obtain
+\(D_I\). In row \(j\) there were \(2h\) distinct neighbors in these
+cycles. The forbidden vertices other than \(x_j\) are the \(j-1\) earlier
+tails together with \(u,v\). For \(j=1\) the edge to \(u\) belongs to
+\(C\), and for \(j>1\) the edge to \(x_{j-1}\) belongs to \(C\).
+At most \(j\) neighbors are therefore lost. The first \(h\) rows give
+\(\mathcal P_h\) for \(D_I\) by Lemma~\ref{lem:array}.
+
+Construct chains \(c_I\in C_{|I|}(D_I)\) in increasing order of \(|I|\).
+Take \(c_\varnothing\) to be the empty-set basis vector. For \(I\ne
+\varnothing\) require
+\begin{equation}\label{eq:color}
+                    \partial c_I=\sum_{i\in I}c_{I\setminus\{i\}},
+\end{equation}
+viewing chains of smaller subarrays in \(D_I\). The right side has zero
+boundary, by the initial convention for singletons and by double
+cancellation otherwise. Property \(\mathcal P_{|I|}\) supplies \(c_I\).
+
+Map each independent set to its color set if its colors are distinct
+and to zero otherwise, extending linearly into the chains of the
+edgeless graph on the colors. This map commutes with \(\partial\).
+Indeed, in a set with repetitions a deletion can give distinct colors
+only when there is a single repeated pair and all other colors are
+distinct. The two successful deletions then have equal images and cancel.
+
+The empty-set vector maps to itself. Inductively the image of \(c_I\)
+for nonempty \(I\) is the basis vector \(I\), since that is the only
+possible basis set of its size and its boundary, by~\eqref{eq:color},
+is the nonzero sum of all its facets. Consequently some term for the
+full color set uses each color once. Its \(k\) independent cells use
+all the rows and distinct columns. They give the required arcs.
+\end{proof}
+
+\section*{Acknowledgements}
+The author thanks Mika Han. OpenAI Codex, credited here as
+\emph{OpenAI GPT 6.3 Astra}, developed the proof from the proposed
+research plan, wrote the Lean formalization and verification programs,
+and drafted and revised the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{ABKZ}
+R. Aharoni, E. Berger, D. Kotlar and R. Ziv,
+\href{https://doi.org/10.1002/jgt.22140}{Degree conditions for matchability in
+3-partite hypergraphs}, \emph{J. Graph Theory} \textbf{87} (2018), 61--71.
+See also the \href{https://arxiv.org/abs/1605.05667}{preprint},
+proof of Theorem~1.10.
+
+\bibitem{Bermond}
+J.-C. Bermond,
+\href{https://doi.org/10.1016/S0167-5060(08)70494-1}{Hamiltonian
+decompositions of graphs, directed graphs and hypergraphs}, in
+B.~Bollob\'as (ed.), \emph{Advances in Graph Theory},
+Ann. Discrete Math. \textbf{3} (1978), 21--28.
+See \href{https://hal.science/hal-02321683/document\#page=3}{Conjecture~1.11}.
+
+\bibitem{Carneiro}
+M. Carneiro, \href{https://doi.org/10.4230/LIPIcs.TYPES.2025.2}{Lean4Lean:
+Verifying a typechecker for Lean, in Lean}, in \emph{TYPES 2025},
+LIPIcs \textbf{384} (2026), 2:1--2:23.
+
+\bibitem{Goel}
+D. Goel, \href{https://doi.org/10.5281/zenodo.25521350}{Bermond's
+(1978) conjecture on Cartesian products holds at large rank},
+preprint, version~4, 22 December 2026. See
+\href{https://mathpreprints.org/QWVAB.EUYZT/v4.pdf\#page=34}{Open Problem~7.2}.
+
+\bibitem{Mathlib}
+The mathlib Community,
+\href{https://doi.org/10.1145/3372885.3373824}{The Lean mathematical library},
+in \emph{Certified Programs and Proofs} (CPP 2020), ACM, 2020, 367--381.
+
+\bibitem{Lean}
+L. de Moura and S. Ullrich,
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{The Lean 4 theorem prover
+and programming language}, in \emph{Automated Deduction} (CADE 28),
+Springer, 2021, 625--635.
+
+\bibitem{Stong}
+R. Stong,
+\href{https://doi.org/10.1016/0012-365X(91)90354-5}{Hamilton decompositions
+of Cartesian products of graphs}, \emph{Discrete Math.} \textbf{90}
+(1991), 169--190.
+\end{thebibliography}
+\end{document}
+
