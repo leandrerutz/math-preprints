@@ -2,6 +2,10 @@
 
 [Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · Preprint · 27 December 2026
 
+Leandre Rutz presents a complete, AI-assisted proof of Jean-Claude Bermond’s 1978 conjecture on Hamilton decompositions of Cartesian products. The formal proof was checked by the Lean 4 kernel and Lean4Lean.
+
+[Zenodo DOI 10.5281/zenodo.25690318](https://doi.org/10.5281/zenodo.25690318) · [Hexagon 2612.09444v1](https://hexagonmath.org/2612.09444v1)
+
 [Read the paper](paper/Bermond.pdf) · [LaTeX source](paper/Bermond.tex) · [Lean project](lean/) · [Download Lean files](Bermond-Lean.zip) · [Examples and tests](examples/)
 
 A Hamilton cycle visits every vertex of a graph once and returns to its starting point. Can the edges of a product graph be partitioned into such cycles whenever the edges of each factor can? [Bermond asked this question in 1978](https://hal.science/hal-02321683/document#page=3) for the Cartesian product.
