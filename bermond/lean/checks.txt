@@ -1,0 +1,64 @@
+Bermond proof, build and replay record
+27 December 2026 UTC
+Lean 4.8.0, aarch64-apple-darwin, commit df668f00e6c0
+Mathlib 4.8.0, b5eba595428809e96f3ed113bc7ba776c5f801ac
+
+The 7 pinned Git revisions were fetched into a separate directory.
+Only the 784 cached dependency files needed by the imports were fetched.
+No compiled project files from the development directory were reused.
+An optional ProofWidgets release was unavailable in the shallow checkout.
+Lake used its local fallback. No script uses interactive widgets.
+
+Qq 53156671405fbbd5402ed17a79bd129b961bd8d6 checked
+batteries 551ff2d7dffd7af914cdbd01abbd449fe3e3d428 checked
+aesop 53ba96ad7666d4a2515292974631629b5ea5dfee checked
+proofwidgets e6b6247c61280c77ade6bbf0bc3c66a44fe2e0c5 checked
+Cli a11566029bd9ec4f68a65394e8c3ff1af74c1a29 checked
+importGraph 77e081815b30b0d30707e1c5b0c6a6761f7a2404 checked
+mathlib b5eba595428809e96f3ed113bc7ba776c5f801ac checked
+
+lake build Cache.Main:olean
+⚠ [1/5] Fetched proofwidgets:optRelease
+info: proofwidgets: wanted prebuilt release, but no tag found for revision
+warning: failed to fetch cloud release; falling back to local build
+Build completed successfully.
+
+lake env lean --run .lake/packages/mathlib/Cache/Main.lean get $(cat imports.txt)
+Downloaded: 784 file(s) [attempted 784/784 = 100%] (100% success)
+Decompressing 784 file(s)
+Unpacked in 1454 ms
+Completed successfully!
+
+lake build
+⚠ [1/787] Fetched proofwidgets:optRelease
+info: proofwidgets: wanted prebuilt release, but no tag found for revision
+warning: failed to fetch cloud release; falling back to local build
+ℹ [786/787] Built Bermond
+info: ././././Bermond.lean:7284:0: 'Bermond.hamiltonDecomposition_boxProd' depends on axioms: [propext, Quot.sound, Classical.choice]
+Build completed successfully.
+real 63.03
+user 50.69
+sys 4.37
+
+lake env lean Check.lean
+def Bermond.HamiltonDecomposition : {V : Type} → SimpleGraph V → ℕ → Prop :=
+fun {V} G r =>
+  ∃ start tour,
+    (∀ (i : Fin r), (tour i).IsCycle ∧ ∀ (x : V), x ∈ (tour i).support) ∧ ∀ e ∈ G.edgeSet, ∃! i, e ∈ (tour i).edges
+def SimpleGraph.boxProd.{u_2, u_1} : {α : Type u_1} →
+  {β : Type u_2} → SimpleGraph α → SimpleGraph β → SimpleGraph (α × β) :=
+fun {α} {β} G H => { Adj := fun x y => G.Adj x.1 y.1 ∧ x.2 = y.2 ∨ H.Adj x.2 y.2 ∧ x.1 = y.1, symm := ⋯, loopless := ⋯ }
+Bermond.hamiltonDecomposition_boxProd {V W : Type} [Fintype V] [Fintype W] {r s : ℕ} {G : SimpleGraph V}
+  {H : SimpleGraph W} (pr : 1 ≤ r) (ps : 1 ≤ s) (g : Bermond.HamiltonDecomposition G r)
+  (h : Bermond.HamiltonDecomposition H s) : Bermond.HamiltonDecomposition (G □ H) (r + s)
+'Bermond.hamiltonDecomposition_boxProd' depends on axioms: [propext, Quot.sound, Classical.choice]
+Review.product_partition {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} {r s : ℕ} [Fintype V] [Fintype W]
+  (hr : 0 < r) (hs : 0 < s) (g : Review.Partition G r) (h : Review.Partition H s) : Review.Partition (G □ H) (r + s)
+'Review.product_partition' depends on axioms: [propext, Quot.sound, Classical.choice]
+
+lake env lean --run Replay.lean
+Kernel replay completed for 1244 logical declarations
+Target Bermond.hamiltonDecomposition_boxProd
+Transitive declaration count 6902
+Axioms [Quot.sound, Classical.choice, propext]
+Kernel replay from the empty environment succeeded

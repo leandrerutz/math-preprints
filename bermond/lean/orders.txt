@@ -1,0 +1,10 @@
+Orders.product {V W : Type} {r s : ℕ} [Fintype V] [Fintype W] {A : V → V → Prop} {B : W → W → Prop} (sa : Symmetric A)
+  (ia : Irreflexive A) (sb : Symmetric B) (ib : Irreflexive B) (hr : 0 < r) (hs : 0 < s) (g : Orders.partition A r)
+  (h : Orders.partition B s) : Orders.partition (fun p q => A p.1 q.1 ∧ p.2 = q.2 ∨ B p.2 q.2 ∧ p.1 = q.1) (r + s)
+'Orders.Comparison.equivalent' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Orders.product' depends on axioms: [propext, Quot.sound, Classical.choice]
+Kernel replay completed for 22 logical declarations
+Target Orders.product
+Transitive declaration count 6934
+Axioms [Quot.sound, Classical.choice, propext]
+Kernel replay from the empty environment succeeded

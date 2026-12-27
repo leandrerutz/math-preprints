@@ -1,0 +1,13 @@
+def SmallRank.cycle : (m : ℕ) → 3 ≤ m → SimpleGraph (Fin m) :=
+fun m hm =>
+  { Adj := fun x y => ↑x + 1 = ↑y ∨ ↑y + 1 = ↑x ∨ ↑x + 1 = m ∧ ↑y = 0 ∨ ↑y + 1 = m ∧ ↑x = 0, symm := ⋯, loopless := ⋯ }
+SmallRank.allRanks {m : ℕ} {W : Type} [Fintype W] {H : SimpleGraph W} {s : ℕ} (hm : 3 ≤ m) (hs : 1 ≤ s)
+  (h : Bermond.HamiltonDecomposition H s) : Bermond.HamiltonDecomposition (SmallRank.cycle m hm □ H) (1 + s)
+SmallRank.rankFour {m : ℕ} {W : Type} [Fintype W] {H : SimpleGraph W} (hm : 3 ≤ m)
+  (h : Bermond.HamiltonDecomposition H 4) : Bermond.HamiltonDecomposition (SmallRank.cycle m hm □ H) 5
+'SmallRank.rankFour' depends on axioms: [propext, Quot.sound, Classical.choice]
+Kernel replay completed for 10 logical declarations
+Target SmallRank.rankFour
+Transitive declaration count 6955
+Axioms [Quot.sound, Classical.choice, propext]
+Kernel replay from the empty environment succeeded

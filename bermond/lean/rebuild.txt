@@ -1,0 +1,58 @@
+Fresh project build using the same pinned library checkout and its cached imports
+No compiled Bermond, Orders or SmallRank files were copied
+Lean (version 4.8.0, aarch64-apple-darwin, commit df668f00e6c0, Release)
+lake build
+⚠ [1/789] Fetched proofwidgets:optRelease
+info: proofwidgets: wanted prebuilt release, but no tag found for revision
+warning: failed to fetch cloud release; falling back to local build
+ℹ [786/789] Built Bermond
+info: ././././Bermond.lean:7284:0: 'Bermond.hamiltonDecomposition_boxProd' depends on axioms: [propext, Quot.sound, Classical.choice]
+ℹ [787/789] Built Orders
+info: ././././Orders.lean:181:0: Orders.product {V W : Type} {r s : ℕ} [Fintype V] [Fintype W] {A : V → V → Prop} {B : W → W → Prop} (sa : Symmetric A)
+  (ia : Irreflexive A) (sb : Symmetric B) (ib : Irreflexive B) (hr : 0 < r) (hs : 0 < s) (g : Orders.partition A r)
+  (h : Orders.partition B s) : Orders.partition (fun p q => A p.1 q.1 ∧ p.2 = q.2 ∨ B p.2 q.2 ∧ p.1 = q.1) (r + s)
+info: ././././Orders.lean:182:0: 'Orders.Comparison.equivalent' depends on axioms: [propext, Quot.sound, Classical.choice]
+info: ././././Orders.lean:183:0: 'Orders.product' depends on axioms: [propext, Quot.sound, Classical.choice]
+ℹ [788/789] Built SmallRank
+info: ././././SmallRank.lean:82:0: def SmallRank.cycle : (m : ℕ) → 3 ≤ m → SimpleGraph (Fin m) :=
+fun m hm =>
+  { Adj := fun x y => ↑x + 1 = ↑y ∨ ↑y + 1 = ↑x ∨ ↑x + 1 = m ∧ ↑y = 0 ∨ ↑y + 1 = m ∧ ↑x = 0, symm := ⋯, loopless := ⋯ }
+info: ././././SmallRank.lean:83:0: SmallRank.allRanks {m : ℕ} {W : Type} [Fintype W] {H : SimpleGraph W} {s : ℕ} (hm : 3 ≤ m) (hs : 1 ≤ s)
+  (h : Bermond.HamiltonDecomposition H s) : Bermond.HamiltonDecomposition (SmallRank.cycle m hm □ H) (1 + s)
+info: ././././SmallRank.lean:84:0: SmallRank.rankFour {m : ℕ} {W : Type} [Fintype W] {H : SimpleGraph W} (hm : 3 ≤ m)
+  (h : Bermond.HamiltonDecomposition H 4) : Bermond.HamiltonDecomposition (SmallRank.cycle m hm □ H) 5
+info: ././././SmallRank.lean:85:0: 'SmallRank.rankFour' depends on axioms: [propext, Quot.sound, Classical.choice]
+Build completed successfully.
+lake env lean Check.lean
+def Bermond.HamiltonDecomposition : {V : Type} → SimpleGraph V → ℕ → Prop :=
+fun {V} G r =>
+  ∃ start tour,
+    (∀ (i : Fin r), (tour i).IsCycle ∧ ∀ (x : V), x ∈ (tour i).support) ∧ ∀ e ∈ G.edgeSet, ∃! i, e ∈ (tour i).edges
+def SimpleGraph.boxProd.{u_2, u_1} : {α : Type u_1} →
+  {β : Type u_2} → SimpleGraph α → SimpleGraph β → SimpleGraph (α × β) :=
+fun {α} {β} G H => { Adj := fun x y => G.Adj x.1 y.1 ∧ x.2 = y.2 ∨ H.Adj x.2 y.2 ∧ x.1 = y.1, symm := ⋯, loopless := ⋯ }
+Bermond.hamiltonDecomposition_boxProd {V W : Type} [Fintype V] [Fintype W] {r s : ℕ} {G : SimpleGraph V}
+  {H : SimpleGraph W} (pr : 1 ≤ r) (ps : 1 ≤ s) (g : Bermond.HamiltonDecomposition G r)
+  (h : Bermond.HamiltonDecomposition H s) : Bermond.HamiltonDecomposition (G □ H) (r + s)
+'Bermond.hamiltonDecomposition_boxProd' depends on axioms: [propext, Quot.sound, Classical.choice]
+Review.product_partition {V W : Type} {G : SimpleGraph V} {H : SimpleGraph W} {r s : ℕ} [Fintype V] [Fintype W]
+  (hr : 0 < r) (hs : 0 < s) (g : Review.Partition G r) (h : Review.Partition H s) : Review.Partition (G □ H) (r + s)
+'Review.product_partition' depends on axioms: [propext, Quot.sound, Classical.choice]
+lake env lean --run Replay.lean Bermond
+Kernel replay completed for 1244 logical declarations
+Target Bermond.hamiltonDecomposition_boxProd
+Transitive declaration count 6902
+Axioms [Quot.sound, Classical.choice, propext]
+Kernel replay from the empty environment succeeded
+lake env lean --run Replay.lean Orders
+Kernel replay completed for 22 logical declarations
+Target Orders.product
+Transitive declaration count 6934
+Axioms [Quot.sound, Classical.choice, propext]
+Kernel replay from the empty environment succeeded
+lake env lean --run Replay.lean SmallRank
+Kernel replay completed for 10 logical declarations
+Target SmallRank.rankFour
+Transitive declaration count 6955
+Axioms [Quot.sound, Classical.choice, propext]
+Kernel replay from the empty environment succeeded
