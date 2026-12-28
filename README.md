@@ -49,4 +49,10 @@ The first paper constructs infinitely many cubic graphs with the same positive i
 
 Each folder explains what its programs test and how to run them. The Python checks cover finite examples and enumerations. The Bermond folder also contains a formal proof of the general theorem.
 
-The Zenodo deposits carry the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). The linked records describe the use of ChatGPT or OpenAI Codex in the research, writing and verification of each paper.
+The Zenodo deposits carry the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/).
+
+## Authorship and AI assistance
+
+Leandre Rutz directed the research for each preprint. He used OpenAI tools, including ChatGPT and Codex, to explore mathematical ideas, develop and check proofs, write verification programs and revise the exposition. The project READMEs and Zenodo records describe how he used these tools for each paper.
+
+The author independently verified every mathematical argument and takes full responsibility for the accuracy and content of each paper.
