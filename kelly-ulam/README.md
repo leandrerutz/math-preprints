@@ -2,6 +2,8 @@
 
 [Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · Preprint · 28 December 2026
 
+[Zenodo DOI 10.5281/zenodo.25721868](https://doi.org/10.5281/zenodo.25721868)
+
 [Read the paper](paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.pdf) · [LaTeX source](paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.tex) · [Verification guide](verification/README.md) · [Download the checks](The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences-verification.zip)
 
 If you delete one vertex at a time from a graph, can you recover the original graph from the resulting unlabelled graphs? The Kelly–Ulam reconstruction conjecture asks this for all finite simple graphs on at least three vertices.
