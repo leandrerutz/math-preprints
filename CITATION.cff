@@ -58,7 +58,7 @@ references:
   url: https://zenodo.org/records/25596293
   license: CC-BY-4.0
 - type: generic
-  title: Bermond's conjecture on Hamilton decompositions of Cartesian products
+  title: Bermond's conjecture (1978) on Hamilton decompositions of Cartesian products
   authors:
   - family-names: Rutz
     given-names: Leandre

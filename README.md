@@ -14,7 +14,7 @@ The paper proposes a proof of the Kelly–Ulam reconstruction conjecture for gra
 
 ## Hamilton decompositions of Cartesian products
 
-[**Bermond’s conjecture on Hamilton decompositions of Cartesian products**](bermond/paper/Bermond.pdf) · 27 December 2026
+[**Bermond’s conjecture (1978) on Hamilton decompositions of Cartesian products**](bermond/paper/Bermond.pdf) · 27 December 2026
 
 This preprint presents a complete proof of Jean-Claude Bermond’s 1978 conjecture on Hamilton decompositions of Cartesian products. For finite simple undirected graphs with Hamilton decompositions of positive ranks $r$ and $s$, the Cartesian product has a Hamilton decomposition of rank $r+s$. The theorem is formalized in Lean 4.
 
