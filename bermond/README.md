@@ -23,9 +23,10 @@ The reduction in Section 1 leaves a cycle as the first factor. Sections 3–6 op
 - **Typesetting.** Run `pdflatex -no-shell-escape -halt-on-error Bermond.tex` in the `paper` directory three times. The source includes the figures and bibliography.
 - **Integrity.** Run `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS` from this directory.
 
-## Research and review
+## Authorship and AI assistance
 
-The manuscript is a preprint and has not undergone independent peer review. Leandre Rutz directed the research, specified the initial approach and tests, and reviewed the manuscript. OpenAI Codex developed the proof, wrote the formalization and verification programs, and drafted and revised the text. The manuscript credits the AI tool as OpenAI GPT 6.3 Astra.
+Leandre Rutz directed the research throughout, including the choice of approach and test cases. He used OpenAI Codex (GPT-6.3 Astra) to propose key ideas, develop the proof, check it for gaps and write the Lean 4 formalisation and verification programs. Codex also drafted the manuscript and helped refine its structure and wording.
+
+The author independently verified every mathematical argument and takes full responsibility for the accuracy and content of the paper.
 
 [All preprints](../)
-
