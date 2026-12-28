@@ -1,0 +1,2 @@
+Normalized strings, left pairs, survivors, symmetric comparisons 125462 306298 696 1856
+All sign-template and omission cross-checks passed.

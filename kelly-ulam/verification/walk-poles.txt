@@ -1,0 +1,6 @@
+3 graphs, pole entries, star entries: 4 20 0
+4 graphs, pole entries, star entries: 11 150 11
+5 graphs, pole entries, star entries: 34 1856 68
+6 graphs, pole entries, star entries: 5 1666 15
+7 graphs, pole entries, star entries: 5 8404 20
+Totals 59 12096 114

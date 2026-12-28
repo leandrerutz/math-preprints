@@ -1,0 +1,4 @@
+Truncation derivative and common signs 13950 109
+Exterior and interior size tuples 3161 1384
+Primitive, local, two-level linear numerator 17248 4800 324
+Taylor telescoping checks 6552

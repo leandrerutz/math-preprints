@@ -1,0 +1,8 @@
+'DistinctWalks.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctWalks.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctWalks.indicator' depends on axioms: [propext, Quot.sound]
+'DistinctWalks.dropClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctWalks.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctWalks.threeOrders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctWalks.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DistinctWalks.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
