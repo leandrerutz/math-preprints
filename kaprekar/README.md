@@ -2,9 +2,9 @@
 
 [Paper](Kaprekar-Counterexample.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25596293) · [Original repository and LaTeX source](https://github.com/leandrerutz/kaprekar-counterexample) · [All papers](../)
 
-A Kaprekar step sorts the digits of a number in descending and ascending order and subtracts the smaller arrangement from the larger one. Here three different base-21 numbers return to the starting point after three steps. In one of them, digits 0 through 8 and digits 13 through 20 each account for 18 positions. That equality contradicts the proposed condition.
+Kay and Downes-Ward proposed a digit-count inequality for regular Kaprekar cycles in bases congruent to 1 modulo 4. In base 21, a 45-digit cycle of exact period three violates condition (15). In one member, the digits 0 through 8 and the digits 13 through 20 each account for 18 positions.
 
-The Zenodo record credits David Moore's earlier base-13 fixed-point example. This paper gives a nonconstant cycle and extends the example to every odd width of at least 45.
+A Kaprekar step sorts the digits both ways and subtracts the ascending arrangement from the descending one. The paper verifies the three steps and extends the construction to every odd width of at least 45. David Moore’s earlier base-13 example is a fixed point.
 
 ## Check the three transitions
 
