@@ -24,3 +24,9 @@ python3 verify-balanced-cores.py /path/to/genbg ./cores
 | Lemma 4.4 | Five rows of counts as listed in [README.txt](README.txt), ending with `All bases certified.` |
 
 The deposited programs independently implement the finite steps of Lemmas 4.3 and 4.4. The paper contains the reductions that justify those steps.
+
+## Authorship and AI assistance
+
+Leandre Rutz directed the research throughout. He used ChatGPT to develop the arguments, check the finite cases and draft the paper. He used OpenAI Codex to revise the exposition and to write and run independent implementations of the algorithms in Lemmas 4.3 and 4.4. These implementations replace the original verification programs in the deposit.
+
+The author independently verified every mathematical argument and takes full responsibility for the accuracy and content of the paper.
