@@ -16,4 +16,10 @@ python verify.py
 
 The script checks exact integer differences, the period, regularity and the two counts of 18. Section 4 gives the argument for larger widths.
 
-The PDF matches the Zenodo deposit, which includes the disclosure of computational assistance. The script adds an assertion guard and a success message to the printed certificate.
+The PDF matches the Zenodo deposit. The script adds an assertion guard and a success message to the printed certificate.
+
+## Authorship and AI assistance
+
+Leandre Rutz directed the research throughout. He used OpenAI Codex to write the search program that found the base-21 cycle, check the cycle with separate implementations and draft and revise the paper. Rutz also checked the digit counts in the other two members of the cycle.
+
+The author independently verified every mathematical argument and takes full responsibility for the accuracy and content of the paper.
