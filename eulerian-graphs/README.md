@@ -2,7 +2,9 @@
 
 [Paper](Rutz-Eulerian-Average-Distance.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25596106) · [Python census](verify.py) · [All papers](../)
 
-Take two disjoint five-vertex cliques and join two chosen vertices on each side by all four possible cross edges. Of the 45 unordered pairs, 24 are at distance one, 12 at distance two and nine at distance three. The average is $75/45 = 5/3$, exceeding the proposed bound of $3/2$.
+How large can the average distance be in a connected Eulerian graph with independence number two? The paper determines the maximum Wiener index at each order. The largest average distance tends to $2$ along even orders and to $3/2$ along odd orders.
+
+Joining two disjoint copies of $K_5$ by the four edges of $K_{2,2}$ gives a claw-free graph with average distance $75/45=5/3$. It exceeds the proposed AutoGraphForge bound of $3/2$. A census shows that ten vertices are necessary.
 
 ## Reproduce Table 1
 
