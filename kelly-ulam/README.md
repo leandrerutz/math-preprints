@@ -28,6 +28,8 @@ python3 -B verification/run_checks.py --lean
 
 The LaTeX source includes the bibliography. Compile it with `tectonic paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.tex`. The [checksums](SHA256SUMS) cover the paper, source and verification files.
 
-## Contributions
+## Authorship and AI assistance
 
-Leandre Rutz guided the research and checked the work. GPT-6.3 Astra / OpenAI Codex developed the mathematical arguments, assisted with the literature search, wrote and ran the verification programs, checked the proof internally, and drafted and revised the manuscript. The proposed proof awaits independent mathematical review.
+Leandre Rutz directed the research throughout, focusing on walk counts across vertex-deleted subgraphs. He used OpenAI Codex (GPT-6.3 Astra) to propose key ideas, develop and check the mathematical arguments, identify related work and write and run the verification programs. Codex also drafted the manuscript and helped refine its structure and wording.
+
+The author independently verified every mathematical argument and takes full responsibility for the accuracy and content of the paper.
