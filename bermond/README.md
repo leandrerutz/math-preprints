@@ -1,4 +1,4 @@
-# Bermond's conjecture on Hamilton decompositions of Cartesian products
+# Bermond's conjecture (1978) on Hamilton decompositions of Cartesian products
 
 [Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · Preprint · 27 December 2026
 
