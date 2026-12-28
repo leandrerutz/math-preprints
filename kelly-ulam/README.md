@@ -6,9 +6,9 @@
 
 [Read the paper](paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.pdf) · [LaTeX source](paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.tex) · [Verification guide](verification/README.md) · [Download the checks](The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences-verification.zip)
 
-If you delete one vertex at a time from a graph, can you recover the original graph from the resulting unlabelled graphs? The Kelly–Ulam reconstruction conjecture asks this for all finite simple graphs on at least three vertices.
+The Kelly–Ulam reconstruction conjecture asks whether a finite simple graph on at least three vertices is determined, up to isomorphism, by the multiset of its unlabelled vertex-deleted subgraphs. This multiset is the vertex deck.
 
-Theorem 1.1 proposes an affirmative answer when each pair of vertices can be distinguished by counting walks of some length starting at those vertices. There is no lower bound on the rank of the walk matrix. The case of repeated walk sequences remains open in general.
+The paper proposes a proof when the rows of the walk matrix are pairwise distinct. For each pair of vertices there must be a length for which different numbers of walks start at the two vertices. The proof uses weighted subgraph counts recovered from the deck and imposes no rank condition on the walk matrix. The unrestricted conjecture remains open.
 
 ## Reading the paper
 
