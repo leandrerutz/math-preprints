@@ -44,4 +44,10 @@ tectonic --outdir build Question13.tex
 tectonic --outdir build Question14.tex
 ```
 
-The PDFs match the corresponding Zenodo records. The LaTeX files and finite checks accompany them here. Both papers acknowledge ChatGPT assistance.
+The PDFs match the corresponding Zenodo records. The LaTeX files and finite checks accompany them here.
+
+## Authorship and AI assistance
+
+Leandre Rutz directed every stage of the research for both papers. He used OpenAI’s ChatGPT 6.3 Astra to help develop both constructions. For Question 13, it assisted with the proof relating detour lengths to the two largest gaps in a random composition. For Question 14, it helped check the detour arguments and counting estimates. He used OpenAI Codex to revise both abstracts and introductions for clarity.
+
+The author independently verified every mathematical argument in both papers and takes full responsibility for their accuracy and content.
