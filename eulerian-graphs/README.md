@@ -21,3 +21,9 @@ python verify.py /path/to/census
 ```
 
 At order ten, the script checks 31,026 connected Eulerian graphs, finds 220 claw-free graphs and reports three violations. It also verifies the three graph6 witnesses. The proof for general orders is in the paper.
+
+## Authorship and AI assistance
+
+Leandre Rutz directed the research throughout. He used 6.2 Astra to help develop the proofs, write code and draft the paper. He used OpenAI Codex to revise the exposition and to write and run a separate census check. The program reproduced Table 1 and all three graph6 witnesses. It checks the finite census only.
+
+The author independently verified every mathematical argument and takes full responsibility for the accuracy and content of the paper.
