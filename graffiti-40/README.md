@@ -2,7 +2,9 @@
 
 [Paper](Rutz-Graffiti-40.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25596257) · [Original instructions and counts](README.txt) · [All papers](../)
 
-How small can a path cover be if a graph contains a large induced bipartite subgraph? Conjecture 40 asks whether $2f \ge b+p+1$, where $f$ and $b$ are the largest orders of an induced forest and an induced bipartite subgraph, and $p$ is the minimum number of paths in a vertex-disjoint path cover. The paper gives a relaxation that allows cycles and proves the original inequality for several classes of graphs.
+Graffiti.pc Conjecture 40 asks whether a connected graph on at least two vertices has a vertex-disjoint path cover with at most $2f-b-1$ paths. Here $f$ and $b$ are the largest orders of an induced forest and an induced bipartite subgraph.
+
+Allowing cycles in the cover gives a sharp bound of $2f-b-2$ path components for graphs of order at least three. The paper proves the original inequality in several cases, including four-regular graphs and five-regular bipartite graphs. The general conjecture remains open in this work.
 
 ## Reproduce the finite enumerations
 
