@@ -42,16 +42,16 @@ Hamilton decompositions of Cartesian products}
 
 \begin{document}
 \begin{abstract}
-Let \(G\) and \(H\) be finite simple undirected graphs whose edges
+Bermond's 1978 conjecture asks whether the Cartesian product of two
+graphs with Hamilton decompositions also has a Hamilton decomposition.
+We prove that if the edge sets of two finite simple undirected graphs
 partition into \(r\) and \(s\) Hamilton cycles, respectively, with
-\(r,s\ge1\). We prove that their Cartesian product decomposes into \(r+s\)
-Hamilton cycles, resolving Bermond's 1978 conjecture. After reducing to
-a cycle factor, we construct decompositions on three and four layers
-and insert pairs of layers. On three layers we open Hamilton cycles
-into spanning paths while preserving specified edges. The unused edges
-form a matching on the path endpoints. Allowing this matching to pair
-the endpoints differently from the paths lets us organize the exchanges
-along a spanning tree. A second opening supplies the paths for insertion.
+\(r,s\ge1\), then the product decomposes into \(r+s\) Hamilton cycles.
+We reduce to a product with one cycle factor and construct decompositions
+on three and four layers. On three layers we open cycles into spanning
+paths and use the remaining edges to match the endpoints. The matching
+can pair endpoints of different paths, which lets us organize exchanges
+along a spanning tree. Inserting pairs of layers gives every cycle length.
 The proof is self-contained and has been formalized in Lean~4.
 \end{abstract}
 \maketitle
@@ -59,8 +59,10 @@ The proof is self-contained and has been formalized in Lean~4.
 
 \section{Introduction}\label{sec:intro}
 
-All graphs in the theorem are finite, simple and undirected. A Hamilton
-cycle visits each vertex once before returning to its start. A \emph{Hamilton
+A Hamilton cycle visits each vertex once before returning to its start.
+Can a partition into such cycles be carried from two graphs to their
+Cartesian product? We consider finite simple undirected graphs.
+A \emph{Hamilton
 decomposition of rank \(r\)} partitions the edge set into \(r\ge1\) Hamilton
 cycles. The Cartesian product \(G\cp H\) has vertex set \(V(G)\times V(H)\).
 Its edges change one coordinate along an edge of the corresponding graph
@@ -956,7 +958,7 @@ all the rows and distinct columns. They give the required arcs.
 \end{proof}
 
 \section*{Acknowledgements}
-The author thanks Mika Han. OpenAI Codex, credited here as
+OpenAI Codex, credited here as
 \emph{OpenAI GPT 6.3 Astra}, developed the proof from the proposed
 research plan, wrote the Lean formalization and verification programs,
 and drafted and revised the manuscript.
