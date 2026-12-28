@@ -40,7 +40,7 @@ The source used to build the preprint and the accompanying PDF are identified be
 
 | File | SHA-256 |
 |---|---|
-| main.tex | `f0c94bd048330d1bb9ab694ff4e2bdb5d5bf0c625c698bd262e6459c0b6a2b28` |
-| Distributed PDF | `0a539bb8ebc825c12d7963d11d7cb3cda4ee0e7ae6c9c53686014e025d3c8122` |
+| LaTeX source | `e9fa1b5bb05c192d8beefb1435fdbd2a048e0b1ba917bf48c3b78e73294fb6bb` |
+| Distributed PDF | `39ae27cc044cf19421a662bbb797db316b35187512e9902389c7d2b1c57d8d2c` |
 
 A rebuild may have different PDF metadata. The source hash identifies the precise version.
