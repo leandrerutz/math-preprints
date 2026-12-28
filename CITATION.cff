@@ -67,3 +67,13 @@ references:
   doi: 10.5281/zenodo.25690318
   url: https://zenodo.org/records/25690318
   license: CC-BY-4.0
+- type: generic
+  title: The Kelly–Ulam reconstruction conjecture for graphs with distinct walk sequences
+  authors:
+  - family-names: Rutz
+    given-names: Leandre
+    orcid: https://orcid.org/0009-0003-7637-1553
+  year: 2026
+  doi: 10.5281/zenodo.25721868
+  url: https://zenodo.org/records/25721868
+  license: CC-BY-4.0

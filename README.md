@@ -2,6 +2,16 @@
 
 [Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · Research preprints and verification files
 
+## Vertex reconstruction and distinct walk sequences
+
+[**The Kelly–Ulam reconstruction conjecture for graphs with distinct walk sequences**](kelly-ulam/paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.pdf) · 28 December 2026
+
+The paper proposes a proof of vertex reconstruction for graphs in which every vertex has a distinct sequence of walk counts. It imposes no rank condition on the walk matrix. The unrestricted conjecture remains open.
+
+[Zenodo DOI 10.5281/zenodo.25721868](https://doi.org/10.5281/zenodo.25721868)
+
+[LaTeX](kelly-ulam/paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.tex) · [Proof outline and verification](kelly-ulam/) · [Python and Lean checks](kelly-ulam/verification/)
+
 ## Hamilton decompositions of Cartesian products
 
 [**Bermond’s conjecture on Hamilton decompositions of Cartesian products**](bermond/paper/Bermond.pdf) · 27 December 2026
