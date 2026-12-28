@@ -6,7 +6,7 @@
 
 [**The Kelly–Ulam reconstruction conjecture for graphs with distinct walk sequences**](kelly-ulam/paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.pdf) · 28 December 2026
 
-The paper proposes a proof of vertex reconstruction for graphs in which every vertex has a distinct sequence of walk counts. It imposes no rank condition on the walk matrix. The unrestricted conjecture remains open.
+The paper proposes a proof of the Kelly–Ulam reconstruction conjecture for graphs whose vertices have distinct walk sequences. It uses weighted subgraph counts from the vertex deck and requires no rank bound on the walk matrix. The unrestricted conjecture remains open.
 
 [Zenodo DOI 10.5281/zenodo.25721868](https://doi.org/10.5281/zenodo.25721868)
 
@@ -16,7 +16,7 @@ The paper proposes a proof of vertex reconstruction for graphs in which every ve
 
 [**Bermond’s conjecture on Hamilton decompositions of Cartesian products**](bermond/paper/Bermond.pdf) · 27 December 2026
 
-If the edges of two finite simple graphs split into Hamilton cycles, can the edges of their Cartesian product be split the same way? Leandre Rutz presents a complete, AI-assisted proof of Jean-Claude Bermond’s 1978 conjecture, formalized and checked in Lean 4.
+Bermond’s 1978 conjecture asks whether Hamilton decompositions are preserved under Cartesian products. The paper constructs a decomposition into $r+s$ Hamilton cycles when the finite simple factors have decompositions into $r$ and $s$ cycles, respectively, with $r,s$ positive. The theorem is formalized in Lean 4.
 
 [Zenodo DOI 10.5281/zenodo.25690318](https://doi.org/10.5281/zenodo.25690318) · [Hexagon 2612.09444v1](https://hexagonmath.org/2612.09444v1)
 
@@ -26,7 +26,7 @@ If the edges of two finite simple graphs split into Hamilton cycles, can the edg
 
 Deleting a vertex removes every pair containing it. It can also force longer paths between the vertices that remain. Can those detours increase the sum of all pairwise distances, no matter which vertex is removed?
 
-These two papers address Questions 13 and 14 in Stijn Cambie's [*Towards the essence of Šoltés’ problem*](https://arxiv.org/abs/2406.03451).
+The first paper constructs infinitely many cubic graphs with the same positive increase at every vertex. The second constructs bipartite examples of arbitrarily large minimum degree. They answer Questions 13 and 14 in Stijn Cambie’s [*Towards the essence of Šoltés’ problem*](https://arxiv.org/abs/2406.03451).
 
 | Question | Preprint | Files |
 | --- | --- | --- |
@@ -39,8 +39,8 @@ These two papers address Questions 13 and 14 in Stijn Cambie's [*Towards the ess
 
 | Paper | Main result | Resources |
 | --- | --- | --- |
-| [Average distance in Eulerian graphs with independence number two](eulerian-graphs/Rutz-Eulerian-Average-Distance.pdf) | Two copies of K₅ joined by four edges give a counterexample of minimum order. The paper also determines the maximum Wiener index at independence number two. | [Census](eulerian-graphs/) · [DOI](https://doi.org/10.5281/zenodo.25596106) |
-| [Induced forests, simple 2-matchings, and path covers in Graffiti.pc Conjecture 40](graffiti-40/Rutz-Graffiti-40.pdf) | The paper proves the inequality for several graph classes, including five-regular bipartite graphs. The general case remains open in this work. | [Enumerations](graffiti-40/) · [DOI](https://doi.org/10.5281/zenodo.25596257) |
+| [Average distance in Eulerian graphs with independence number two](eulerian-graphs/Rutz-Eulerian-Average-Distance.pdf) | A ten-vertex claw-free Eulerian graph has average distance 5/3, exceeding the proposed bound of 3/2. The paper determines the maximum Wiener index at independence number two. | [Census](eulerian-graphs/) · [DOI](https://doi.org/10.5281/zenodo.25596106) |
+| [Induced forests, simple 2-matchings, and path covers in Graffiti.pc Conjecture 40](graffiti-40/Rutz-Graffiti-40.pdf) | Simple 2-matchings give a sharp bound for covers that allow cycles. The path cover inequality holds for several graph classes, including five-regular bipartite graphs. The general case remains open in this work. | [Enumerations](graffiti-40/) · [DOI](https://doi.org/10.5281/zenodo.25596257) |
 | [A base-21 counterexample to the inequality condition for regular Kaprekar cycles](kaprekar/Kaprekar-Counterexample.pdf) | A 45-digit cycle of period three violates the proposed condition. An extension gives examples at every odd width from 45 onward. | [Certificate](kaprekar/) · [DOI](https://doi.org/10.5281/zenodo.25596293) |
 
 ## Citation and reproducibility
