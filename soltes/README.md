@@ -2,9 +2,11 @@
 
 [Question 13](Question13.pdf) · [Question 14](Question14.pdf) · [Python checks](checks.py) · [All papers](../)
 
-The Wiener index $W(G)$ sums shortest-path distances over unordered pairs of vertices. Removing $v$ loses the sum of distances from $v$ to every other vertex, called its transmission $T(v)$. If the remaining pairs gain more than $T(v)$ in detours, the Wiener index increases.
+The Wiener index is the sum of shortest-path distances over unordered pairs of vertices. Removing a vertex loses every distance involving it. Can the detours between surviving vertices more than compensate for this loss, whichever vertex is removed?
 
-Both papers arrange words around a cycle. A path must visit certain positions to change symbols. When only one interval can be skipped cheaply, avoiding a vertex on the rest of the route can force a long detour.
+**Question 13.** Infinitely many cubic bipartite vertex-transitive graphs have the same strictly positive increase at every vertex. The proof estimates detours using the two largest parts of a random composition.
+
+**Question 14.** No upper bound on minimum degree follows from an increase at every vertex. The construction uses words on a cycle to produce bipartite examples of arbitrarily large minimum degree, each connected after any one vertex deletion.
 
 | | Question 13 | Question 14 |
 | --- | --- | --- |
@@ -42,4 +44,4 @@ tectonic --outdir build Question13.tex
 tectonic --outdir build Question14.tex
 ```
 
-The two PDFs are the original Zenodo deposits. The LaTeX files and finite checks accompany them here. Both papers acknowledge ChatGPT assistance.
+The PDFs match the corresponding Zenodo records. The LaTeX files and finite checks accompany them here. Both papers acknowledge ChatGPT assistance.

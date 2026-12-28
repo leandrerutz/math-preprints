@@ -3,7 +3,8 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
 \usepackage[margin=1.15in]{geometry}
 \usepackage[pdfencoding=unicode,unicode=true,colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue,
-  pdftitle={Infinitely many negative-Šoltés graphs},pdfsubject={Preprint on Cambie's Question 13},pdfauthor={Leandre Rutz}]{hyperref}
+  pdftitle={Infinitely many negative-Šoltés graphs},pdfsubject={Vertex deletion and the Wiener index in cubic graphs},
+  pdfkeywords={Wiener index, negative-Šoltés graphs, vertex deletion, vertex-transitive graphs, integer compositions},pdfauthor={Leandre Rutz}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\Sol}{\v{S}olt\'es}
@@ -17,19 +18,19 @@
 \maketitle
 
 \begin{abstract}
-We answer Question~13 of Cambie by constructing infinitely many
-cubic bipartite vertex-transitive graphs in which deleting any
-vertex strictly increases the Wiener index. In our graphs of
-order $n=2k\,2^k$ the increase is the same at every vertex and
-is at least $(1/8-o(1))nk$. The proof relates the cost of a
-detour to the difference between the two largest parts of a
-uniform random composition.
+Can deleting any vertex of a graph increase the sum of all pairwise
+distances by the same positive amount? We answer Cambie's Question~13
+by constructing infinitely many such negative-\Sol\ graphs. They are
+cubic, bipartite and vertex-transitive. For our graphs of order
+$n=2k\,2^k$, the increase in the Wiener index is at least
+$(1/8-o(1))nk$ as $k\to\infty$. We estimate the cost of detours
+using the two largest parts of a uniform random composition.
 \end{abstract}
 
 \section{Introduction}
 
-For a finite simple connected graph $G$, its Wiener index is the
-sum of distances over unordered pairs of distinct vertices,
+How does deleting a vertex affect distances in a finite simple connected
+graph $G$? The Wiener index sums distances over unordered pairs,
 \[
  W(G)=\sum_{\{a,b\}\subseteq V(G)} d_G(a,b).
 \]
@@ -382,7 +383,7 @@ Subtracting the bound in \eqref{dist} divided by $k$ in
 \end{proof}
 
 \section*{Acknowledgements}
-The author thanks Mika Han and Basile Rutz, and thanks ChatGPT
+The author thanks ChatGPT
 6.3 Astra for help with the construction and proofs.
 
 \begin{thebibliography}{9}

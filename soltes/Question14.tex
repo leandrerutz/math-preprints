@@ -4,7 +4,8 @@
 \usepackage[margin=1.14in]{geometry}
 \usepackage[colorlinks=true,citecolor=blue,linkcolor=blue,urlcolor=blue,
   pdftitle={Unbounded minimum degree under strict increase of the Wiener index},
-  pdfsubject={Preprint on Cambie's Question 14},pdfauthor={Leandre Rutz}]{hyperref}
+  pdfsubject={Minimum degree and the Wiener index under vertex deletion},
+  pdfkeywords={Wiener index, Šoltés problem, vertex deletion, minimum degree, bipartite graphs},pdfauthor={Leandre Rutz}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\Sol}{\v{S}olt\'es}
@@ -17,33 +18,31 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For every integer $D$ we construct a finite simple bipartite
-graph of minimum degree at least $D$ in which deleting any
-one vertex preserves connectivity and strictly increases the
-Wiener index. This answers Question~14 of Cambie in the negative.
-The construction uses words on a cycle, with certain coordinates
-absent on prescribed intervals. For many pairs a unique longest
-interval can be omitted. This forces a prescribed vertex in
-each of a long sequence of layers, at a cost of at least four
-additional steps to avoid it. A variant with just two degrees
-gives any prescribed relative change between $-1$ and $1/5$ in
-the limit, uniformly at every vertex, where the change is
-measured relative to the lost transmission.
+Cambie's Question~14 asks whether a graph has minimum degree at most
+seven if deleting any vertex preserves connectivity and never decreases
+the Wiener index, the sum of pairwise distances. We construct finite
+simple connected bipartite graphs of arbitrarily large minimum degree
+in which every single vertex deletion strictly increases this sum.
+The vertices encode words on a cycle. By restricting where symbols can
+change, we force detours whose total cost exceeds the sum of distances
+lost at the deleted vertex. A second construction makes the net change,
+divided by the sum of lost distances, converge uniformly over the
+vertices to any prescribed value in $[-1,1/5]$.
 \end{abstract}
 
 \section{Introduction}
 
-For a finite simple connected graph $G$ write
+For a finite simple connected graph $G$, define the Wiener index and vertex transmission by
 \[
  W(G)=\sum_{\{x,y\}\subseteq V(G)}d_G(x,y),\qquad
  T(v)=\sum_{x\in V(G)}d_G(v,x).
 \]
-The first sum is over unordered pairs of distinct vertices.
-The problem of \Sol~\cite{soltes} concerns graphs satisfying
-$W(G-v)=W(G)$ for every vertex $v$, with all the graphs $G-v$
-connected. Cambie~\cite[Question~14]{cambie} asks whether the
-weaker condition $W(G-v)\ge W(G)$ at every vertex implies
-minimum degree at most seven.
+The first sum runs over unordered pairs of distinct vertices.
+Assume that $G-v$ is connected for every vertex $v$.
+The \Sol~problem~\cite{soltes} asks for graphs with $W(G-v)=W(G)$
+for every $v$. Does $W(G-v)\ge W(G)$ for every $v$ force minimum
+degree at most seven, as asked by Cambie~\cite[Question~14]{cambie}?
+We show that no upper bound exists.
 
 \begin{theorem}\label{answer}
 For every integer $q\ge32\,000\,000$ there is a finite simple
@@ -796,8 +795,7 @@ open here.
 
 
 \section*{Acknowledgements}
-The author thanks Mika Han and Basile Rutz. The author also
-thanks ChatGPT 6.3 Astra for assistance with the construction,
+The author thanks ChatGPT 6.3 Astra for assistance with the construction,
 the proofs and their verification.
 
 \begin{thebibliography}{9}
