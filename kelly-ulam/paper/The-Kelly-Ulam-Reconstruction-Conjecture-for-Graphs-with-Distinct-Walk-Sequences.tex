@@ -7,7 +7,8 @@
 \usepackage{hyperref}
 \hypersetup{hidelinks,pdfauthor={Leandre Rutz},
   pdftitle={The Kelly\textendash{}Ulam reconstruction conjecture for graphs with distinct walk sequences},
-  pdfsubject={Graph theory, vertex reconstruction}}
+  pdfsubject={Vertex reconstruction from the deck for graphs with distinct walk sequences},
+  pdfkeywords={Kelly-Ulam reconstruction conjecture, graph reconstruction, vertex deck, walk matrix, walk sequences}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -36,32 +37,34 @@ The acknowledgements describe the use of generative AI.}
 
 \begin{document}
 \begin{abstract}
-The Kelly--Ulam reconstruction conjecture asks whether every finite simple
-graph on $n\ge3$ vertices is determined up to isomorphism by the multiset
-of its unlabelled vertex-deleted subgraphs. We prove this for graphs
-in which every pair of distinct vertices can be distinguished by the
-number of walks of some length starting at them. We impose no rank
-condition on the walk matrix.
-The main counting lemma recovers induced subgraph counts weighted by
-vertex walk series, with arbitrary positive integral exponents of total
-less than $n$. Applied to two candidate reconstructions, these counts
-force a neighbour sum to be a quadratic polynomial in the walk series
-plus a single simple pole. Power sums about the pole and at infinity
-restrict both the changed edges and the degree classes.
-We rule out the remaining cases by examining the first walk count
-that separates vertices within a degree class.
+The Kelly--Ulam reconstruction conjecture asks whether a finite simple graph
+on $n\ge3$ vertices is determined up to isomorphism by its deck, the multiset
+of its unlabelled vertex-deleted subgraphs. We prove reconstruction when
+the vertices have pairwise distinct walk sequences. In other words, for
+each pair of vertices some length gives different numbers of walks starting
+at them. No rank condition on the walk matrix is required.
+Deleting a vertex can change the walk counts at every surviving vertex.
+To compare two reconstructions, we recover counts of induced subgraphs
+weighted by walk series in the full graph. These counts force a neighbour
+sum to be a quadratic polynomial in the walk series plus a single simple
+pole. Power sums restrict the possible edge changes and degree classes.
+We exclude the remaining cases using the first walk count that
+distinguishes vertices of the same degree.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 
-For a finite simple undirected graph $G$, its \emph{vertex deck} is the multiset
+Suppose we are given one unlabelled graph for each way of deleting a
+single vertex from a finite simple undirected graph $G$. These graphs,
+with repetitions retained, form the \emph{vertex deck}
 \[
   \Deck(G)=\{\!\{\,G-v:v\in V(G)\,\}\!\},
 \]
 where each \emph{card} $G-v$ is taken up to isomorphism. The
 Kelly--Ulam reconstruction conjecture asks whether every graph on
 at least three vertices is determined up to isomorphism by this multiset.
+We study the case in which walk counts distinguish the vertices of $G$.
 
 Let $A$ be the adjacency matrix of $G$, and let $\ind$ be the column of ones.
 The $i$th row of
