@@ -6,7 +6,7 @@ This preprint presents a complete proof of Jean-Claude Bermond’s 1978 conjectu
 
 [Zenodo DOI 10.5281/zenodo.25690318](https://doi.org/10.5281/zenodo.25690318) · [Hexagon 2612.09444](https://hexagonmath.org/2612.09444)
 
-[Read the paper](paper/Bermond.pdf) · [LaTeX source](paper/Bermond.tex) · [Lean project](lean/) · [Download Lean files](Bermond-Lean.zip) · [Examples and tests](examples/)
+[Download PDF](https://zenodo.org/records/25690318/files/Bermond.pdf?download=1) · [LaTeX source](paper/Bermond.tex) · [Lean project](lean/) · [Download Lean files](Bermond-Lean.zip) · [Examples and tests](examples/)
 
 A Hamilton cycle visits each vertex once before returning to its start. A Hamilton decomposition uses every edge exactly once across such cycles. [Bermond’s original question](https://hal.science/hal-02321683/document#page=3) concerns the product in which each edge changes exactly one coordinate.
 
