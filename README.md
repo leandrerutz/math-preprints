@@ -2,7 +2,7 @@
 
 [Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · Research preprints and verification files
 
-Each title opens the cited version on Zenodo. The PDF links open the manuscripts on GitHub.
+Each title opens the cited version on Zenodo. Download the PDF from Zenodo or explore the source files and verification code on GitHub.
 
 ## Hamilton decompositions over the infinite square grid
 
@@ -10,7 +10,7 @@ Each title opens the cited version on Zenodo. The PDF links open the manuscripts
 
 If a finite simple graph decomposes into $s$ Hamilton cycles, its Cartesian product with the infinite square grid has continuum many pairwise nonisomorphic decompositions into $s+2$ spanning double rays. This includes all odd cycles. Theorem 1.2 extends the result to two infinite factors with Hamilton decompositions. The proof is formalised in Lean 4.
 
-[PDF](infinite-grid/Rutz-Infinite-Grid.pdf) · [LaTeX](infinite-grid/main.tex) · [Lean sources](infinite-grid/lean/) · [Lean archive](infinite-grid/Rutz-Infinite-Grid-Lean.zip) · [Verification log](infinite-grid/Lean-verification.txt) · [Reproduction instructions](infinite-grid/)
+[Download PDF](https://zenodo.org/records/25871855/files/Rutz-Infinite-Grid.pdf?download=1) · [LaTeX](infinite-grid/main.tex) · [Lean sources](infinite-grid/lean/) · [Lean archive](infinite-grid/Rutz-Infinite-Grid-Lean.zip) · [Verification log](infinite-grid/Lean-verification.txt) · [Reproduction instructions](infinite-grid/)
 
 ## Graffiti.pc Conjecture 40
 
@@ -18,7 +18,7 @@ If a finite simple graph decomposes into $s$ Hamilton cycles, its Cartesian prod
 
 Write $f$ and $b$ for the largest orders of an induced forest and an induced bipartite subgraph. Version 2 proves the path cover inequality whenever $b-f\le9$ or the independence number is at most twelve. It also gives three structural conditions on a maximum induced bipartite subgraph. The general case remains open.
 
-[PDF](graffiti-40/Rutz-Graffiti-40.pdf) · [Version 1](https://doi.org/10.5281/zenodo.25596257)
+[Download PDF](https://zenodo.org/records/25843218/files/Rutz-Graffiti-40.pdf?download=1) · [Version 1](https://doi.org/10.5281/zenodo.25596257)
 
 [LaTeX](graffiti-40/Rutz-Graffiti-40.tex) · [Proofs and reproduction instructions](graffiti-40/) · [Verification program](graffiti-40/verify-v2.py) · [Run log](graffiti-40/verification-v2.txt)
 
@@ -28,7 +28,7 @@ Write $f$ and $b$ for the largest orders of an induced forest and an induced bip
 
 The paper proposes a proof of the Kelly–Ulam reconstruction conjecture for graphs whose vertices have distinct walk sequences. It uses weighted subgraph counts from the vertex deck and requires no rank bound on the walk matrix. The unrestricted conjecture remains open.
 
-[PDF](kelly-ulam/paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.pdf)
+[Download PDF](https://zenodo.org/records/25721868/files/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.pdf?download=1)
 
 [LaTeX](kelly-ulam/paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.tex) · [Proof outline and verification](kelly-ulam/) · [Python and Lean checks](kelly-ulam/verification/)
 
@@ -38,7 +38,7 @@ The paper proposes a proof of the Kelly–Ulam reconstruction conjecture for gra
 
 This preprint presents a complete proof of Jean-Claude Bermond’s 1978 conjecture on Hamilton decompositions of Cartesian products. For finite simple undirected graphs with Hamilton decompositions of positive ranks $r$ and $s$, the Cartesian product has a Hamilton decomposition of rank $r+s$. The theorem is formalized in Lean 4.
 
-[PDF](bermond/paper/Bermond.pdf) · [Hexagon 2612.09444](https://hexagonmath.org/2612.09444)
+[Download PDF](https://zenodo.org/records/25690318/files/Bermond.pdf?download=1) · [Hexagon 2612.09444](https://hexagonmath.org/2612.09444)
 
 [LaTeX](bermond/paper/Bermond.tex) · [Lean proof](bermond/lean/) · [Examples and verification](bermond/)
 
@@ -50,8 +50,8 @@ The first paper constructs infinitely many cubic graphs with the same positive i
 
 | Question | Preprint | Files |
 | --- | --- | --- |
-| 13 · Equal increase at every vertex | [Infinitely many negative-Šoltés graphs](https://doi.org/10.5281/zenodo.25615530) | [LaTeX](soltes/Question13.tex) · [PDF](soltes/Question13.pdf) |
-| 14 · Unbounded minimum degree | [Unbounded minimum degree under strict increase of the Wiener index](https://doi.org/10.5281/zenodo.25615572) | [LaTeX](soltes/Question14.tex) · [PDF](soltes/Question14.pdf) |
+| 13 · Equal increase at every vertex | [Infinitely many negative-Šoltés graphs](https://doi.org/10.5281/zenodo.25615530) | [LaTeX](soltes/Question13.tex) · [Download PDF](https://zenodo.org/records/25615530/files/Question13.pdf?download=1) |
+| 14 · Unbounded minimum degree | [Unbounded minimum degree under strict increase of the Wiener index](https://doi.org/10.5281/zenodo.25615572) | [LaTeX](soltes/Question14.tex) · [Download PDF](https://zenodo.org/records/25615572/files/Question14.pdf?download=1) |
 
 [Compare the constructions, see related work and run the finite checks](soltes/)
 
@@ -59,8 +59,8 @@ The first paper constructs infinitely many cubic graphs with the same positive i
 
 | Paper | Main result | Resources |
 | --- | --- | --- |
-| [Average distance in Eulerian graphs with independence number two](https://doi.org/10.5281/zenodo.25596106) | A ten-vertex claw-free Eulerian graph has average distance 5/3, exceeding the proposed bound of 3/2. The paper determines the maximum Wiener index at independence number two. | [Census](eulerian-graphs/) · [PDF](eulerian-graphs/Rutz-Eulerian-Average-Distance.pdf) |
-| [A base-21 counterexample to the inequality condition for regular Kaprekar cycles](https://doi.org/10.5281/zenodo.25596293) | A 45-digit cycle of period three violates the proposed condition. An extension gives examples at every odd width from 45 onward. | [Certificate](kaprekar/) · [PDF](kaprekar/Kaprekar-Counterexample.pdf) |
+| [Average distance in Eulerian graphs with independence number two](https://doi.org/10.5281/zenodo.25596106) | A ten-vertex claw-free Eulerian graph has average distance 5/3, exceeding the proposed bound of 3/2. The paper determines the maximum Wiener index at independence number two. | [Census](eulerian-graphs/) · [Download PDF](https://zenodo.org/records/25596106/files/Rutz-Eulerian-Average-Distance.pdf?download=1) |
+| [A base-21 counterexample to the inequality condition for regular Kaprekar cycles](https://doi.org/10.5281/zenodo.25596293) | A 45-digit cycle of period three violates the proposed condition. An extension gives examples at every odd width from 45 onward. | [Certificate](kaprekar/) · [Download PDF](https://zenodo.org/records/25596293/files/Kaprekar-Counterexample.pdf?download=1) |
 
 ## Citation and reproducibility
 
