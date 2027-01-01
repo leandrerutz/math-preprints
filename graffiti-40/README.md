@@ -2,7 +2,7 @@
 
 Leandre Rutz · Version 2 · 31 December 2026
 
-[Paper](Rutz-Graffiti-40.pdf) · [LaTeX](Rutz-Graffiti-40.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25843218) · [Verification program](verify-v2.py) · [Run log](verification-v2.txt)
+[Download PDF](https://zenodo.org/records/25843218/files/Rutz-Graffiti-40.pdf?download=1) · [LaTeX](Rutz-Graffiti-40.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25843218) · [Verification program](verify-v2.py) · [Run log](verification-v2.txt)
 
 ## What the paper proves
 
