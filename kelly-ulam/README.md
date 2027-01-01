@@ -4,7 +4,7 @@
 
 [Zenodo DOI 10.5281/zenodo.25721868](https://doi.org/10.5281/zenodo.25721868)
 
-[Read the paper](paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.pdf) · [LaTeX source](paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.tex) · [Verification guide](verification/README.md) · [Download the checks](The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences-verification.zip)
+[Download PDF](https://zenodo.org/records/25721868/files/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.pdf?download=1) · [LaTeX source](paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.tex) · [Verification guide](verification/README.md) · [Download the checks](The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences-verification.zip)
 
 The Kelly–Ulam reconstruction conjecture asks whether a finite simple graph on at least three vertices is determined, up to isomorphism, by the multiset of its unlabelled vertex-deleted subgraphs. This multiset is the vertex deck.
 
