@@ -1,6 +1,6 @@
 # Šoltés’ problem and vertex deletion
 
-[Question 13](Question13.pdf) · [Question 14](Question14.pdf) · [Python checks](checks.py) · [All papers](../)
+[Question 13](https://doi.org/10.5281/zenodo.25615530) · [Question 14](https://doi.org/10.5281/zenodo.25615572) · [Python checks](checks.py) · [All papers](../)
 
 The Wiener index is the sum of shortest-path distances over unordered pairs of vertices. Removing a vertex loses every distance involving it. Can the detours between surviving vertices more than compensate for this loss, whichever vertex is removed?
 
@@ -13,7 +13,7 @@ The Wiener index is the sum of shortest-path distances over unordered pairs of v
 | Degree | Exactly three | Arbitrarily large minimum degree |
 | Symmetry | Vertex-transitive | No transitivity requirement |
 | Effect of deletion | The same positive increase at every vertex for sufficiently large members of the family | A positive increase at every vertex, which can depend on the vertex |
-| Files | [6-page PDF](Question13.pdf) · [Source](Question13.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25615530) | [11-page PDF](Question14.pdf) · [Source](Question14.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25615572) |
+| Files | [Download 6-page PDF](https://zenodo.org/records/25615530/files/Question13.pdf?download=1) · [Source](Question13.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25615530) | [Download 11-page PDF](https://zenodo.org/records/25615572/files/Question14.pdf?download=1) · [Source](Question14.tex) · [Zenodo](https://doi.org/10.5281/zenodo.25615572) |
 
 Both constructions are bipartite and remain connected after any one vertex is deleted. The original Šoltés problem asks for equality after every deletion. These papers study strict increase.
 
