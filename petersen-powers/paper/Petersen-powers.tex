@@ -1,0 +1,137 @@
+% Compile with Tectonic, or run pdflatex twice.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=29mm,top=27mm,bottom=27mm,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks,pdfauthor={Leandre Rutz},pdftitle={Hamilton decompositions of every nontrivial Cartesian power of the Petersen graph}]{hyperref}
+\newcommand{\cp}{\mathbin{\square}}
+\newcommand{\PP}[1]{P^{\cp #1}}
+\newtheorem{theorem}{Theorem}
+\raggedbottom \clubpenalty=10000 \widowpenalty=10000
+\title[Cartesian powers of the Petersen graph]{Hamilton decompositions of every nontrivial\\ Cartesian power of the Petersen graph}
+\author{Leandre Rutz}
+\date{1 January 2027}
+\subjclass[2020]{Primary 05C45, 05C51. Secondary 05C76}
+\keywords{Petersen graph, Hamilton decomposition, Cartesian power}
+\begin{document}
+\begin{abstract}
+Let \(P\) be the Petersen graph. For every integer \(r\ge2\) its \(r\)-fold
+Cartesian power decomposes into \(\lfloor 3r/2\rfloor\) Hamilton cycles
+and, for odd \(r\), one perfect matching. We give explicit decompositions
+in dimensions two and three and derive all other cases by taking products.
+\end{abstract}
+\maketitle
+\markboth{Leandre Rutz}{Cartesian powers of the Petersen graph}
+
+Vine \cite[Corollary~1.4]{V} establishes existence and a logarithmic
+counting estimate for all sufficiently large powers of \(P\). The
+following result determines the exact range of exponents for existence.
+It makes no assertion about the asymptotic number of decompositions.
+
+\begin{theorem}
+For every positive integer \(r\), the graph \(\PP{r}\) admits an edge
+partition into \(\lfloor 3r/2\rfloor\) Hamilton cycles and, if \(r\) is odd,
+one perfect matching, if and only if \(r\ge2\).
+\end{theorem}
+\begin{proof}
+Write \(x_i,y_i\), \(i\in\mathbb Z/5\mathbb Z\), for the vertices of \(P\).
+Its edges are \(x_ix_{i+1},y_iy_{i+2},x_iy_i\). A Hamilton cycle in
+\(P\) would use two or four spokes \(x_iy_i\). With two, their indices
+would be adjacent in both pentagons. With four, assume the omitted
+spoke is \(x_0y_0\). Both edges at \(y_0\) in its pentagon are forced,
+so \(y_2,y_3\) are saturated by these edges and their spokes. Hence
+\(y_1y_4\) is forced, closing the shorter cycle
+\(x_0x_1y_1y_4x_4x_0\), as observed in \cite[p.~2]{V}.
+
+The certificates on page~2 give three edge-disjoint Hamilton cycles
+in \(\PP{2}\) and four in \(\PP{3}\). Since the degrees are six and nine,
+respectively, these cover the square and leave a perfect matching \(M\)
+in the cube. Set \(A=\PP{2}\) and \(B=\PP{3}-M\). These spanning
+graphs decompose into three and four Hamilton cycles respectively.
+
+By the Cartesian product theorem \cite[Theorem~1.1]{R}, the numbers of
+cycles in full decompositions add under Cartesian product. Both factors
+here have even order, so \cite[Theorem~14]{S} also suffices.
+For \(r=2k\), take \(k\) copies of \(A\), giving \(3k\) cycles.
+For \(r=2k+3\), take \(B\) and \(k\) copies of \(A\), giving \(4+3k\)
+cycles. The omitted edges are exactly the copies of \(M\) at each fixed
+tuple of the last \(2k\) coordinates. These cover every vertex once.
+\end{proof}
+
+\noindent\textit{Acknowledgement.} OpenAI Codex constructed the certificates,
+drafted the argument and wrote the checks.
+\begin{thebibliography}{3}
+\bibitem{R} L. Rutz, \href{https://doi.org/10.5281/zenodo.25690318}{\emph{Bermond's conjecture (1978) on Hamilton decompositions of Cartesian products}}, 2026.
+\bibitem{S} R. Stong, \href{https://doi.org/10.1016/0012-365X(91)90354-5}{\emph{Hamilton decompositions of Cartesian products of graphs}}, Discrete Math. \textbf{90} (1991), 169--190.
+\bibitem{V} E. Vine, \href{https://doi.org/10.5281/zenodo.25800203}{\emph{Hamilton decompositions of transposition graphs and Cartesian products}}, 30 December 2026, Corollary~1.4.
+\end{thebibliography}
+\newpage
+\section*{Cycle certificates}
+Start each word at \((x_0,\dots,x_0)\), indexing coordinates from \(0\).
+A digit \(3j+t\) changes coordinate \(j\) alone. For \(t=0,1\), add
+or subtract, respectively, \(1\) on the \(x\)-pentagon and \(2\) on
+the \(y\)-pentagon. For \(t=2\), cross the spoke without changing the
+index. All indices are taken modulo five. Ignore spaces and line breaks.
+Each line contains 100 steps, including the return step on the last line
+of each word.
+
+\smallskip
+\noindent\textit{Verification.} In each dimension start with an empty edge
+set. For each word start a fresh vertex set. Before each step insert the
+current vertex in the latter and the unordered edge in the former,
+rejecting repetitions. Each word returns to its start after \(10^r\)
+steps and visits \(10^r\) distinct vertices. The edge sets have sizes
+\(300\) and \(4\,000\), leaving zero and \(500\) edges respectively.\par
+\medskip\noindent\textsc{Square. One word per line}\par\smallskip
+{\ttfamily\fontsize{7.6}{10.1}\selectfont\parindent=0pt
+\hbox{0330331421 5020424131 1240021511 4532131413 2051454205 2120412040 4111451511 1213053324 0330202520 0351405140}
+\hbox{2500213330 4452150315 1515353133 5121441535 3035024154 2124211324 4202021420 4535153244 5135254524 0404421235}
+\hbox{4405140002 4403241154 2411312123 3304402052 4002054521 5251541502 1412533535 1515423533 2452304544 1413533324}
+}
+\medskip\noindent\textsc{Cube. Four words of ten lines each}\par\smallskip
+{\ttfamily\fontsize{7.6}{10.1}\selectfont\parindent=0pt
+\hbox{4565286178 4456247744 2336614636 3625137582 3648357133 7275358644 1572668733 6373835703 6466841777 2337736838}
+\hbox{2846040375 0353068504 8036460464 1130836512 7530475313 6372865874 4131218458 5173580787 8258454603 1648127166}
+\hbox{4157454428 0587428164 4668636808 3625073814 4561862736 8532784566 1660453871 3778463377 8462687277 2736047321}
+\hbox{6547546521 6461268258 6845314731 6238330713 3025833075 7875635466 0057028580 3623144133 6368171126 6536853548}
+\hbox{6333852486 2775370815 4457806577 4602656836 3326336028 6075058513 5068168423 6848168277 4453724664 7527033536}
+\hbox{6166332646 4636614812 8486850651 2664464537 7728186378 7458128568 1333845264 4264036580 4468448487 8427814732}
+\hbox{7187585251 5873618742 1784071378 7853683005 3208382785 7127386175 4535712657 2485078171 4846164268 7533045753}
+\hbox{8278135035 1573845783 1268427782 5654774815 8324721865 3811608057 8037354666 8246666230 6247151162 1868262415}
+\hbox{1461582623 8627781465 4733577485 2638777742 3640457785 3738705654 4815256637 8471281484 6332471275 7541850264}
+\hbox{8314823274 4138277538 4636613277 8263756686 2424546480 4048546852 8721683546 5145118633 3730775272 7815647087}
+\vskip 6pt
+\hbox{2445113742 4258561406 3380632448 2316504125 4477460305 0848707866 6058517271 1787507152 7380865260 4204837363}
+\hbox{6806832045 7274203723 2787045653 8735135477 5775338442 3846081786 8480478541 4837372618 5656052585 6280363807}
+\hbox{1527377336 4046454716 5063113682 6284854732 1818284784 2756335846 3128684725 7047268744 6077440683 8006848230}
+\hbox{8775066864 2126375202 7404578385 0613032451 2458440637 2145173712 5712623060 8075005415 0353036852 6458087140}
+\hbox{4468135023 3621560542 7413714405 8171666305 3275383751 4086475806 3363264814 6658617745 1383836456 8281575735}
+\hbox{7771516832 5152316263 2075078127 7361580541 7457406527 3214135306 6263646636 5421865468 3853371702 6681772500}
+\hbox{7317507370 8077162477 0537266168 5171804657 3821354651 8506262642 1407756683 6836428366 3237032468 3265773747}
+\hbox{8664161358 6878721630 2685845666 4721154537 3516480311 4414857824 6820500544 0535251871 8254568580 7717032615}
+\hbox{3148053726 8540778316 1203604504 8278327008 4482625852 3726113712 0566421844 8181315473 0474724833 1471180405}
+\hbox{1448141637 3840468065 7877481207 1862536651 4132757445 3145382531 5851813033 7174845878 7531746654 8168465780}
+\vskip 6pt
+\hbox{5180644083 7085752824 2847175728 5872502735 0721857518 7544740581 3087486181 3813358207 1538047854 4513545457}
+\hbox{2714424804 5716603545 0303381404 1171506044 5654461861 6447578745 1408568512 4660328538 7168577863 8137245856}
+\hbox{1160845351 4466562823 0386321502 0050415180 7845453027 3575416627 1184121648 1517164538 6064681480 5647561858}
+\hbox{4820231707 3868784238 7457503505 8485463253 5740538662 7563586053 7047147328 4135071523 8645605486 8713846463}
+\hbox{5354615623 2357752666 0514118651 3378685611 6166447460 3064125156 5356586156 2864120266 6275874653 8624617845}
+\hbox{6846042823 7446514078 1424636627 3331646465 7085364564 0582506080 3681565807 3668171487 5356853061 3687444662}
+\hbox{5237503353 0308403726 4038628583 1563154486 5374480463 1377358460 3281786482 5207512036 5464483374 5636456860}
+\hbox{3824163545 4548335651 5381727733 5633163723 5474717572 5654515281 3283511142 4537532831 4475313644 5638738751}
+\hbox{7136463365 2537384085 8242605448 3372681756 1142044627 0663563350 6572508453 7506385817 8387230585 4841445632}
+\hbox{6633157462 4854837303 5251662538 2772508218 4046847748 7044448666 3818521325 2646324503 0452857486 3537562618}
+\vskip 6pt
+\hbox{3275864486 0278183050 5868740331 6205787456 5171475630 5871425081 5383028364 2866851185 4745358356 0862414426}
+\hbox{4563648652 8468217472 5368318587 2353732533 3186378173 8774618754 0560378784 2573548256 1338087187 3578745716}
+\hbox{1565851468 7168178354 4136032168 3533646147 4666168640 5364173541 8654708373 0035111178 0782878427 8382831446}
+\hbox{6068774086 6377578337 5132703244 2533161385 8466463046 8403740366 5057533048 3066314440 3703803563 8732116248}
+\hbox{7130580427 1125215164 1783030056 3850504778 2563720624 4664658633 7545654117 8524250386 5052830878 5458074273}
+\hbox{8466186313 8215454730 6475440351 4870505028 6546574560 6427485836 4686585373 3035152370 8277703263 1364561461}
+\hbox{8357373726 1330048728 4207303368 2170247332 5072860366 8732306308 6364417732 3333857164 4641135272 1358704630}
+\hbox{7865370357 2336813070 6083527830 8156236365 1578503168 1302126005 6566863325 4407716525 8715623726 3154528377}
+\hbox{8475311811 5060877735 8618457848 6508728464 7836365484 5624527716 8277484415 4784040471 6524470068 6178458547}
+\hbox{8423846368 5703072162 5687368233 2613644250 3736072826 8087335654 6465736578 4463248644 0465463312 8527241406}
+}
+\end{document}
