@@ -1,6 +1,6 @@
 # Mathematics preprints
 
-[Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · Research preprints and verification files
+[Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · [Browse abstracts and full text](https://leandrerutz.github.io/math-preprints/)
 
 Each title opens the cited version on Zenodo. Download the PDF from Zenodo or explore the source files and verification code on GitHub.
 
