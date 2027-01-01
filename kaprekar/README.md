@@ -1,6 +1,6 @@
 # A base-21 Kaprekar cycle
 
-[Paper](Kaprekar-Counterexample.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25596293) · [Original repository and LaTeX source](https://github.com/leandrerutz/kaprekar-counterexample) · [All papers](../)
+[Download PDF](https://zenodo.org/records/25596293/files/Kaprekar-Counterexample.pdf?download=1) · [Zenodo](https://doi.org/10.5281/zenodo.25596293) · [Original repository and LaTeX source](https://github.com/leandrerutz/kaprekar-counterexample) · [All papers](../)
 
 Kay and Downes-Ward proposed a digit-count inequality for regular Kaprekar cycles in bases congruent to 1 modulo 4. In base 21, a 45-digit cycle of exact period three violates condition (15). In one member, the digits 0 through 8 and the digits 13 through 20 each account for 18 positions.
 
