@@ -1,0 +1,174 @@
+Lean (version 4.8.0, aarch64-apple-darwin, commit df668f00e6c0, Release)
+Checked Grid/Core.lean
+Checked Grid/Retention.lean
+Checked Grid/Cut.lean
+Checked Grid/Limit.lean
+Checked Grid/Forest.lean
+Checked Grid/Ordered.lean
+Checked Grid/Lines.lean
+Checked Grid/Switch.lean
+Checked Grid/Counting.lean
+Checked Grid/Factors.lean
+Checked Grid/Order.lean
+Checked Grid/Batch.lean
+Checked Grid/Zig.lean
+Checked Grid/Selection.lean
+Checked Grid/Frame.lean
+Checked Grid/Serpent.lean
+Checked Grid/Window.lean
+Checked Grid/Layout.lean
+Checked Grid/Boundary.lean
+Checked Grid/Network.lean
+Checked Grid/World.lean
+Checked Grid/Product.lean
+Checked Grid/Gates.lean
+Checked Grid/Layer.lean
+Checked Grid/Tree.lean
+Checked Grid/Cover.lean
+Checked Grid/Separator.lean
+Checked Grid/Join.lean
+Checked Grid/Criterion.lean
+Checked Grid/Mixed.lean
+Checked Grid/Transport.lean
+Checked Grid/Connect.lean
+Checked Grid/FiniteProduct.lean
+Checked Grid/Main.lean
+Checked Grid/Consequences.lean
+Checked Grid/Ends.lean
+Checked Grid/Bridge.lean
+Checked Grid/Parity.lean
+Checked Grid/Example.lean
+Checked Grid/Rigidity.lean
+Checked Grid/Cayley.lean
+Checked Grid.lean
+All 42 modules checked from source.
+def Grid.cart : {U V : Type} → Grid.Graph U → Grid.Graph V → Grid.Graph (U × V) :=
+fun {U V} E F x y => E x.1 y.1 ∧ x.2 = y.2 ∨ x.1 = y.1 ∧ F x.2 y.2
+def Grid.P : Grid.Graph ℤ :=
+Grid.Step
+def Grid.L : Grid.Graph (ℤ × ℤ) :=
+Grid.cart Grid.P Grid.P
+structure Grid.FinitePart : {U I : Type} → Grid.Graph U → Grid.Paint U I → Prop
+number of parameters: 4
+constructor:
+Grid.FinitePart.mk : ∀ {U I : Type} {X : Grid.Graph U} {p : Grid.Paint U I},
+  (∀ (x : U), ¬X x x) → Grid.Partition X p → (∀ (i : I), Grid.Connected (p i)) → Grid.FinitePart X p
+fields:
+loop : ∀ (x : U), ¬X x x
+pt : Grid.Partition X p
+conn : ∀ (i : I), Grid.Connected (p i)
+def Grid.Two : {V : Type} → Grid.Graph V → V → Prop :=
+fun {V} E x => ∃ a b, a ≠ b ∧ ∀ (z : V), E x z ↔ z = a ∨ z = b
+def Grid.Connected : {V : Type} → Grid.Graph V → Prop :=
+fun {V} E => ∀ (x y : V), Grid.Reach E x y
+def Grid.Cycles : {U : Type} → Grid.Graph U → ℕ → Prop :=
+fun {U} F s => ∃ c, Grid.FinitePart F c
+structure Grid.Partition : {V I : Type} → Grid.Graph V → Grid.Paint V I → Prop
+number of parameters: 4
+constructor:
+Grid.Partition.mk : ∀ {V I : Type} {X : Grid.Graph V} {c : Grid.Paint V I},
+  (∀ (i : I), Symmetric (c i)) →
+    (∀ (i : I) (x : V), Grid.Two (c i) x) →
+      (∀ (x y : V), X x y ↔ ∃ i, c i x y) → (∀ (i j : I) (x y : V), c i x y → c j x y → i = j) → Grid.Partition X c
+fields:
+sym : ∀ (i : I), Symmetric (c i)
+deg : ∀ (i : I) (x : V), Grid.Two (c i) x
+exactEdges : ∀ (x y : V), X x y ↔ ∃ i, c i x y
+unique : ∀ (i j : I) (x y : V), c i x y → c j x y → i = j
+def Grid.DoubleRay : {V : Type} → Grid.Graph V → Prop :=
+fun {V} E => Nonempty (Grid.Lines E Unit)
+structure Grid.Lines : {V : Type} → Grid.Graph V → Type → Type
+number of parameters: 3
+constructor:
+Grid.Lines.mk : {V : Type} →
+  {E : Grid.Graph V} →
+    {D : Type} →
+      (f : D → ℤ → V) →
+        (∀ {d : D} {x : ℤ} {e : D} {y : ℤ}, f d x = f e y → d = e ∧ x = y) →
+          (∀ (x : V), ∃ d z, x = f d z) →
+            (∀ (d : D) (z : ℤ) (v : V), E (f d z) v ↔ v = f d (z - 1) ∨ v = f d (z + 1)) → Grid.Lines E D
+fields:
+f : D → ℤ → V
+inj : ∀ {d : D} {x : ℤ} {e : D} {y : ℤ}, self.f d x = self.f e y → d = e ∧ x = y
+onto : ∀ (x : V), ∃ d z, x = self.f d z
+adj : ∀ (d : D) (z : ℤ) (v : V), E (self.f d z) v ↔ v = self.f d (z - 1) ∨ v = self.f d (z + 1)
+def Grid.Rays : {V : Type} → Grid.Graph V → ℕ → Prop :=
+fun {V} G p => ∃ c, Grid.Partition G c ∧ ∀ (i : Fin p), Grid.DoubleRay (c i)
+def Grid.Hamilton : {V I : Type} → Grid.Graph V → Grid.Paint V I → Prop :=
+fun {V I} X c => Grid.Partition X c ∧ ∀ (i : I), Grid.Connected (c i)
+def Grid.Continuum : {U : Type} → Grid.Graph U → ℕ → Prop :=
+fun {U} X n => Cardinal.mk (Grid.RayClasses X n) = Cardinal.continuum
+def Grid.RayClasses : {U : Type} → Grid.Graph U → ℕ → Type :=
+fun {U} X n => Grid.Classes X fun c => ∀ (i : Fin n), Grid.DoubleRay (c i)
+@[reducible] def Grid.Classes : {V I : Type} → Grid.Graph V → (Grid.Paint V I → Prop) → Type :=
+fun {V I} X P => Quotient (Grid.isoSetoid X P)
+def Grid.isoSetoid : {V I : Type} →
+  (X : Grid.Graph V) → (P : Grid.Paint V I → Prop) → Setoid { c // Grid.Hamilton X c ∧ P c } :=
+fun {V I} X P => { r := fun c d => Nonempty (Grid.Iso X ↑c ↑d), iseqv := ⋯ }
+structure Grid.Iso : {V I : Type} → Grid.Graph V → Grid.Paint V I → Grid.Paint V I → Type
+number of parameters: 5
+constructor:
+Grid.Iso.mk : {V I : Type} →
+  {X : Grid.Graph V} →
+    {c d : Grid.Paint V I} →
+      (f : V ≃ V) →
+        (j : I ≃ I) →
+          (∀ (x y : V), X x y ↔ X (f x) (f y)) → (∀ (i : I) (x y : V), c i x y ↔ d (j i) (f x) (f y)) → Grid.Iso X c d
+fields:
+f : V ≃ V
+j : I ≃ I
+graph : ∀ (x y : V), X x y ↔ X (self.f x) (self.f y)
+colors : ∀ (i : I) (x y : V), c i x y ↔ d (self.j i) (self.f x) (self.f y)
+def Grid.World.Cover : {V I : Type} → Grid.World V I → I → Prop :=
+fun {V I} w i =>
+  ∀ (p : Grid.Paint V I),
+    w.Ok p →
+      ∀ (S : Set V),
+        S.Finite →
+          ∃ d, w.Ok d ∧ Grid.Reach (Grid.Move S) p d ∧ Grid.Agree p d S ∧ ∀ x ∈ S, ∀ y ∈ S, Grid.Reach (d i) x y
+def Grid.Move : {V I : Type} → Set V → Grid.Paint V I → Grid.Paint V I → Prop :=
+fun {V I} W p d => ∃ q i j, q.Distinct ∧ q.Valid p i j ∧ (∀ x ∈ W, ¬q.touches x) ∧ d = q.swap p i j
+Grid.infinite_product {U V W : Type} {F : Grid.Graph U} {G : Grid.Graph V} {H : Grid.Graph W} {s p q : ℕ} [Finite U]
+  [Nonempty U] (hs : 0 < s) (hp : 0 < p) (hq : 0 < q) (a : Grid.Cycles F s) (b : Grid.Rays G p) (c : Grid.Rays H q) :
+  Grid.Continuum (Grid.cart (Grid.cart F G) H) (s + p + q)
+Grid.infinite_grid {U : Type} {F : Grid.Graph U} {s : ℕ} [Finite U] [Nonempty U] (hs : 0 < s) (a : Grid.Cycles F s) :
+  Grid.Continuum (Grid.cart F Grid.L) (s + 2)
+Grid.three_rays (n : ℕ) (hn : 3 ≤ n) : Grid.Rays (Grid.cart (Grid.C n) Grid.L) 3
+Grid.mixed_product {U V W : Type} {s p q : ℕ} [Fintype U] [Nonempty U] {F : SimpleGraph U} {G : SimpleGraph V}
+  {H : SimpleGraph W} (hs : 0 < s) (hp : 0 < p) (hq : 0 < q) (a : Bermond.HamiltonDecomposition F s)
+  (b : Grid.Rays G.Adj p) (c : Grid.Rays H.Adj q) : Grid.Continuum (F □ G □ H).Adj (s + p + q)
+Grid.square_grid {U : Type} {s : ℕ} [Fintype U] [Nonempty U] {F : SimpleGraph U} (hs : 0 < s)
+  (a : Bermond.HamiltonDecomposition F s) : Grid.Continuum (F □ Grid.squareGrid).Adj (s + 2)
+Grid.lattice_product {U : Type} {F : Grid.Graph U} {s : ℕ} [Finite U] [Nonempty U] (hs : 0 < s) (a : Grid.Cycles F s)
+  (d : ℕ) (hd : 2 ≤ d) : Grid.Continuum (Grid.cart F (Grid.lattice d).snd) (s + d)
+Grid.Example.rigidity {U V : Type} {X : Grid.Graph U} {Y : Grid.Graph V} {s m r : ℕ} [Finite U] [Finite V] (hm : 3 ≤ m)
+  (hr : 0 < r) (le : r ≤ s) (u : Grid.Cycles X r) (v : Grid.Cycles Y s) (e : Fin m × Fin 11 ≃ U × V)
+  (iso : ∀ (x y : Fin m × Fin 11), Grid.cart (Grid.C m) Grid.Example.J x y ↔ Grid.cart X Y (e x) (e y)) :
+  r = 1 ∧ s = 4 ∧ Nat.card U = m ∧ Nat.card V = 11
+'Grid.infinite_product' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Grid.infinite_grid' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Grid.grid_existence' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Grid.cycle_grid' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Grid.three_rays' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Grid.mixed_product' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Grid.square_grid' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Grid.World.product_criterion' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Grid.protected_product' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Grid.Plane.cover' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Grid.Red.cover' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Grid.Layout.cover' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Grid.Frame.cover' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Grid.retain' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Grid.continuum_of_cover' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Grid.connected_ray' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Grid.selection' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Cells.ordered' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Grid.Cuts.criterion' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Grid.lattice_product' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Grid.cayley_application' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Grid.finite_product' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Bermond.hamiltonDecomposition_boxProd' depends on axioms: [propext, Quot.sound, Classical.choice]
+'Grid.Example.seven' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Grid.Example.rigidity' depends on axioms: [Quot.sound, propext, Classical.choice]
+'Grid.Parity.cylinder_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. 26 dependency checks. No extra axioms.
