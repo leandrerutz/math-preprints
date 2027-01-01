@@ -1,6 +1,6 @@
 # Average distance in Eulerian graphs
 
-[Paper](Rutz-Eulerian-Average-Distance.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25596106) · [Python census](verify.py) · [All papers](../)
+[Download PDF](https://zenodo.org/records/25596106/files/Rutz-Eulerian-Average-Distance.pdf?download=1) · [Zenodo](https://doi.org/10.5281/zenodo.25596106) · [Python census](verify.py) · [All papers](../)
 
 How large can the average distance be in a connected Eulerian graph with independence number two? The paper determines the maximum Wiener index at each order. The largest average distance tends to $2$ along even orders and to $3/2$ along odd orders.
 
