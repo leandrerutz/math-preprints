@@ -4,6 +4,14 @@
 
 Each title opens the cited version on Zenodo. The PDF links open the manuscripts on GitHub.
 
+## Hamilton decompositions over the infinite square grid
+
+[**Hamilton decompositions of Cartesian products with the infinite square grid**](https://doi.org/10.5281/zenodo.25871855) · Version 1 · 1 January 2027
+
+If a finite simple graph decomposes into $s$ Hamilton cycles, its Cartesian product with the infinite square grid has continuum many pairwise nonisomorphic decompositions into $s+2$ spanning double rays. This includes all odd cycles. Theorem 1.2 extends the result to two infinite factors with Hamilton decompositions. The proof is formalised in Lean 4.
+
+[PDF](infinite-grid/Rutz-Infinite-Grid.pdf) · [LaTeX](infinite-grid/main.tex) · [Lean sources](infinite-grid/lean/) · [Lean archive](infinite-grid/Rutz-Infinite-Grid-Lean.zip) · [Verification log](infinite-grid/Lean-verification.txt) · [Reproduction instructions](infinite-grid/)
+
 ## Graffiti.pc Conjecture 40
 
 [**Induced forests, simple 2-matchings, and path covers in Graffiti.pc Conjecture 40**](https://doi.org/10.5281/zenodo.25843218) · Version 2 · 31 December 2026
