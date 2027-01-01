@@ -1,0 +1,923 @@
+% Compile with pdflatex -no-shell-escape main.tex (three passes).
+% The figures, proofs and bibliography are contained in this file.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{183B56}
+\definecolor{verm}{HTML}{B43B26}
+\definecolor{sea}{HTML}{006779}
+\definecolor{muted}{HTML}{677784}
+\definecolor{wash}{HTML}{EAF0F2}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdfauthor={Leandre Rutz},
+ pdftitle={Hamilton decompositions of Cartesian products with the infinite square grid},
+ pdfsubject={Hamilton double rays in Cartesian products with finite and infinite factors},
+ pdfkeywords={graph decomposition, Cartesian product, Hamilton double ray, infinite square grid}]{hyperref}
+\newcommand{\cp}{\mathbin{\square}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\cont}{2^{\aleph_0}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\emergencystretch=1em
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\setlength{\textfloatsep}{16pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\setcounter{topnumber}{2}
+\renewcommand{\topfraction}{.87}
+\renewcommand{\bottomfraction}{.76}
+\renewcommand{\textfraction}{.12}
+
+\title[Hamilton decompositions over the square grid]{Hamilton decompositions of Cartesian products\\ with the infinite square grid}
+\author{Leandre Rutz}
+\date{1 January 2027}
+\subjclass[2020]{Primary 05C45, 05C63. Secondary 05C51, 05C76}
+\keywords{Hamilton decomposition, double ray, Cartesian product, infinite square grid}
+\begin{document}
+\begin{abstract}
+Let \(F\) be a nonempty finite simple graph whose edges partition into \(s\ge1\) Hamilton
+cycles. We prove that the Cartesian product of \(F\) with the infinite
+square grid decomposes into \(s+2\) spanning double rays. In particular,
+three such rays suffice when \(F\) is an odd cycle, answering a question
+of Neubecker. More generally, if \(G\) and \(H\) decompose into \(p\)
+and \(q\) spanning double rays, respectively, with \(p,q\ge1\), then \(F\cp G\cp H\) has
+\(\cont\) pairwise nonisomorphic decompositions into \(s+p+q\)
+spanning double rays. We give a criterion for joining the components of
+a spanning \(2\)-factor across copies of a double ray. A preliminary
+switch places two edges of a distinguished colour on different double
+rays, allowing a later merger to preserve the absence of finite cycles
+in that colour. The proof is formalised in Lean~4.
+\end{abstract}
+\maketitle
+\markboth{Leandre Rutz}{Hamilton decompositions over the square grid}
+
+\section{Introduction}\label{sec:intro}
+
+Let \(P\) be the graph on \(\Z\) in which consecutive integers are adjacent,
+and let \(L=P\cp P\) be the infinite square grid. Neubecker \cite{N22}
+asked whether the edges of \(C_m\cp L\) can be partitioned into three
+spanning copies of \(P\) when \(m\) is odd. The analogous construction with only one
+infinite direction runs into a parity obstruction. In \(C_m\cp P\) the
+cut between successive layers has \(m\) edges. Each spanning double ray must cross it an odd number of
+times, since the cut is finite and both sides are infinite. A decomposition
+into two such rays would therefore force \(m\) to be even.
+
+All graphs are nonempty, simple, undirected and locally finite. A \emph{double ray}
+is a copy of \(P\). A Hamilton decomposition is a partition of the edge
+set into Hamilton cycles for a finite graph and into spanning double rays
+for an infinite graph. We consider decompositions with a positive finite
+number of parts. In the Cartesian product \(G\cp H\), an edge changes
+one coordinate along an edge of its factor and fixes the other coordinate.
+
+We call two decompositions \emph{isomorphic} if a graph automorphism
+takes the parts of one to the parts of the other, in any order.
+
+\begin{theorem}\label{th:grid}
+If a finite graph \(F\) decomposes into \(s\) Hamilton cycles, then
+\(F\cp L\) has \(\cont\) pairwise nonisomorphic decompositions into \(s+2\) spanning double rays.
+In particular, \(C_m\cp L\) has \(\cont\) such decompositions into three parts
+for every \(m\ge3\).
+\end{theorem}
+
+The grid is the simplest instance of a more general product theorem.
+
+\begin{theorem}\label{th:main}
+Let \(F\) be finite with a decomposition into \(s\) Hamilton cycles.
+Let \(G,H\) be infinite with decompositions into \(p,q\) spanning
+double rays, respectively.
+Then \(F\cp G\cp H\) has \(\cont\) pairwise nonisomorphic Hamilton
+decompositions, each with \(s+p+q\) parts.
+\end{theorem}
+
+The number of parts is forced by the degree. For \(G=H=P\) this gives
+Theorem~\ref{th:grid} and, in particular, \(\cont\) nonisomorphic
+decompositions even for \(C_3\cp L\).
+
+\subsection{Related work}
+Bermond \cite[Conjecture~1.11]{Bermond} asked whether the Cartesian
+product of two Hamilton-decomposable finite graphs always admits a
+Hamilton decomposition. Stong \cite[Theorem~14]{Stong} gave sufficient
+conditions on the orders and degrees. The finite simple case is treated
+in \cite[Theorem~1.1]{Rutz}.
+
+Erde, Lehner and Pitz \cite[Theorem~1.2]{ELP} proved the product
+theorem for two infinite graphs. In the mixed case discussed by
+Neubecker \cite[\S1.4.1]{N20}, the cut above precludes an unrestricted
+theorem. Theorem~\ref{th:main} applies when the infinite factor splits
+as a product of two infinite graphs with Hamilton decompositions.
+
+\subsection{Outline}
+We first colour \(F\cp G\) so that each colour consists of double rays.
+One distinguished colour \(R\), called red, is already a single spanning double ray.
+For each other colour, alternating squares with \(R\) connect its components
+in an auxiliary graph. Section~\ref{sec:finite} constructs the colouring
+using the ordered selection lemma of \cite{Rutz}, proved again in Appendix~\ref{sec:appendix}.
+
+We adapt the covering method of Erde, Lehner and Pitz
+\cite[\S\S3--4]{ELP}. A switch that joins two cycles of the target
+colour could cut a finite cycle out of the red double ray. We first
+separate the two red edges involved, using an extra level of \(H\).
+Only then do we close the rows into finite cycles, merge them and open
+the resulting cycle into a double ray. Section~\ref{sec:cover} proves
+the covering lemma. Section~\ref{sec:limit} uses distances along the
+rays to distinguish the decompositions.
+
+\subsection{Formal verification and author contribution}
+The accompanying \href{https://github.com/leandrerutz/math-preprints/tree/main/infinite-grid}{Lean~4 formalisation}
+proves both theorems, including the count up to isomorphism.
+Appendix~\ref{sec:lean} records the correspondence between the
+proof and the formal statements. The author directed the research,
+helped develop the proof and checked the arguments.
+
+\section{A criterion for the first factor}\label{sec:criterion}
+
+Let \(K\) be an infinite graph whose edges are partitioned into a finite
+set \(\mathcal T\) of spanning \(2\)-factors. Suppose every component of
+every factor is a double ray, and fix \(R\in\mathcal T\) which is a
+single double ray. We identify a factor with its colour and call \(R\) red.
+A \emph{square} is a cycle of length four, possibly with chords.
+
+For \(T\in\mathcal T\setminus\{R\}\), let \(J_T\) be the graph on the
+components of \(T\) in which distinct \(D,D'\) are adjacent if there are
+infinitely many distinct squares alternating between \(T\) and \(R\)
+with one \(T\)-edge in \(D\) and one in \(D'\). Equivalently, such a
+square can be found disjoint from any prescribed finite vertex set,
+since a vertex lies in only finitely many squares. Set \(J_R\) to be
+the graph on a single vertex.
+
+Equivalently, one can work on \(V(K)\), allowing steps along \(T\)
+and steps between vertices whose components admit such squares.
+For the latter condition it suffices to be able to place one specified
+corner outside any finite set. Indeed, enlarging the set by its
+distance-two neighbourhood excludes all four corners. Contracting the
+\(T\)-components recovers \(J_T\) after loops are discarded.
+
+\begin{proposition}\label{prop:criterion}
+Suppose \(K,\mathcal T,R\) are as above and every \(J_T\) is connected.
+If \(H\) decomposes into \(q\) spanning double rays, then \(K\cp H\)
+has \(\cont\) pairwise nonisomorphic Hamilton decompositions into
+\(|\mathcal T|+q\) parts.
+\end{proposition}
+
+We allow \(T\) to have infinitely many components. If all the factors
+are connected, the hypothesis on \(J_T\) is automatic. This gives
+the same multiplicity for the product of two infinite graphs with
+Hamilton decompositions.
+
+\section{The colouring of the first two factors}\label{sec:finite}
+
+Let \(C_0,\ldots,C_k\) be the supplied Hamilton cycles of \(F\),
+where \(k=s-1\). Put \(n=|V(F)|\) and \(b=n-s\). Simplicity gives
+\(n\ge 2s+1\), whence \(b\ge2\). Write \(C_0\) in the order
+\[
+        (u,x_1,\ldots,x_k,t_b,t_{b-1},\ldots,t_1).
+\]
+
+\begin{lemma}[Ordered selection {\cite[Lemma~2.2]{Rutz}}]\label{lem:select}
+One can orient and select one edge of each of \(C_1,\ldots,C_k\)
+so that the tails exhaust \(x_1,\ldots,x_k\), the heads are distinct,
+and the head at \(x_j\) belongs to
+\[
+        \{x_{j+1},\ldots,x_k\}\ \cup\ \{t_2,\ldots,t_b\}.
+\]
+\end{lemma}
+
+See Appendix~\ref{sec:appendix} for a proof. For \(k=0\) the selection is empty. Add \(u\to t_1\) from \(C_0\). Denote the selected
+arc of \(C_i\) by \(a_i\to b_i\), and put \(P_i=C_i-a_i b_i\).
+The selected arcs form a spanning directed linear forest \(D\), including
+isolated vertices. Indeed, both directed degrees are at most one, and
+an arc between two \(x_j\)'s increases the index. The vertex \(u\) has
+no incoming arc. The paths of \(D\) have precisely \(t_1,\ldots,t_b\)
+as their terminal vertices.
+Here \(t_b,\ldots,t_1\) occur in this order on the path from \(u\)
+to \(t_1\). A singleton is both a source and a terminal.
+
+\begin{lemma}\label{lem:colouring}
+If \(G\) decomposes into \(p\) spanning double rays, then \(K=F\cp G\)
+satisfies the hypotheses of Proposition~\ref{prop:criterion} with
+\(|\mathcal T|=s+p\).
+\end{lemma}
+
+\begin{proof}
+Write \(X_1,\ldots,X_p\) for the double rays of \(G\) and index
+\(V(G)\) by \(\Z\) in the order of \(X_1\). In layer \(z\) give the
+copy of \(P_i\) colour \(A_i\). Between \(z\) and \(z+1\) give \(A_i\)
+the edge in the column
+\[
+      \begin{cases}
+         b_i,&z\text{ even},\\
+         a_i,&z\text{ odd}.
+      \end{cases}
+\]
+The heads are distinct and the tails are distinct, so these edges do
+not conflict. In order of increasing \(z\), colour \(A_i\) traverses
+\(P_i\) from \(a_i\) to \(b_i\) in each even layer and in reverse in
+each odd layer. It is a spanning double ray. Take \(R=A_0\).
+
+Give the remaining edges of \(F\cp X_1\) colour \(B\). These are the
+copies of \(D\), with orientations forgotten, and the edges between \(z\) and \(z+1\)
+at sources of \(D\) for even \(z\) and at terminals for odd \(z\).
+Thus each path of \(D\) gives one component of \(B\), a double ray
+traversing the path from terminal to source at even \(z\) and in
+reverse at odd \(z\). This includes the case of a singleton.
+For \(1\le j<b\) and every odd \(z\), the two \(B\)-edges at
+\(t_j,t_{j+1}\) between layers \(z,z+1\) form a square with the
+two copies of the \(R\)-edge \(t_jt_{j+1}\).
+Consequently \(J_B\) contains a spanning path in terminal order.
+
+For \(2\le i\le p\) give all copies of \(X_i\) a separate colour \(T_i\),
+one colour per index. Its components are the copies indexed by \(v\in V(F)\).
+For each \(vw\in E(P_0)\) and each \(zz'\in E(X_i)\), the four vertices
+in \(\{v,w\}\times\{z,z'\}\) give an alternating \(T_i,R\)-square.
+It follows that \(J_{T_i}\) contains a copy of the spanning path \(P_0\).
+This accounts for all edges in \(s+1+(p-1)=s+p\) colours.
+\end{proof}
+
+\begin{example}[The triangle]\label{ex:triangle}
+For \(C_0=(u,t_2,t_1)\) take \(G=P\). The path of \(R\) inside
+each layer is \(u,t_2,t_1\) or its reverse. The forest \(D\) consists
+of \(u\to t_1\) and the singleton \(t_2\). Thus \(B\) has two components.
+The alternating square between layers \(1\) and \(2\) in
+Figure~\ref{fig:triangle} recurs at every odd layer. This verifies
+the criterion directly. For any \(C_m\) only the edge \(u\to t_1\)
+needs to be selected.
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.88cm,y=.73cm,font=\small,line cap=round,
+ r/.style={draw=verm,line width=1.15pt},
+ b/.style={draw=sea,line width=1.18pt,dash pattern=on 3.4pt off 2pt}]
+\fill[wash,rounded corners=3pt] (1.87,-.24) rectangle (3.13,1.26);
+\foreach \z in {0,...,5}{
+  \draw[r] (\z,0)--(\z,2);
+  \node[below=4pt] at (\z,0){\(\the\numexpr\z-1\relax\)};
+}
+\foreach \z in {0,2,4}{
+  \draw[r] (\z,2)--++(1,0);
+  \draw[b] (\z,0)--++(1,0);
+}
+\foreach \z in {1,3}{
+  \draw[r] (\z,0)--++(1,0);
+  \draw[b] (\z,2)--++(1,0);
+}
+\draw[r] (-.52,0)--(0,0) (5,0)--(5.52,0);
+\draw[b] (-.52,2)--(0,2) (5,2)--(5.52,2);
+\draw[b] (-.52,1)--(5.52,1);
+\foreach \z in {0,...,5}{
+  \draw[b,preaction={draw=white,solid,line width=3.6pt}] (\z,0)
+    .. controls +(-.31,.45) and +(-.31,-.45) .. (\z,2);}
+
+\foreach \z in {0,...,5}{\foreach \v in {0,1,2}{\fill[black] (\z,\v) circle (1.5pt);}}
+\foreach \v/\lab in {0/t_1,1/t_2,2/u}{\node[left] at (-.58,\v){\(\lab\)};}
+\node[left] at (-.58,-.52){\(z\)};
+\end{tikzpicture}
+\caption{The two colours on \(C_3\cp P\). Solid edges form \(R\).
+Dashed edges form the two components of \(B\). The shaded square has
+one dashed edge in each component.}
+\label{fig:triangle}
+\end{figure}
+
+\begin{proof}[Proof of Theorems~\ref{th:grid} and \ref{th:main}]
+Apply Proposition~\ref{prop:criterion} to the colouring of
+Lemma~\ref{lem:colouring} with \(K=F\cp G\). Taking \(p=q=1\)
+gives the square grid.
+\end{proof}
+
+\section{Covering a finite set}\label{sec:cover}
+
+We now work under the hypotheses of Proposition~\ref{prop:criterion}.
+Fix a Hamilton decomposition \(Y_1,\ldots,Y_q\) of \(H\).
+In the \emph{standard colouring} \(c_0\) of \(K\cp H\), every copy
+of \(K\) carries the colours in \(\mathcal T\), and every copy of \(H\)
+carries \(q\) further colours, one for each \(Y_i\). Call the former
+colours horizontal and the latter vertical. Write \(V=Y_1\).
+All monochromatic components are double rays.
+
+Call a colouring \emph{admissible} if it uses this palette, differs
+from \(c_0\) on finitely many edges, and each colour is a spanning
+\(2\)-factor with no finite cycle. For a colouring \(c\), let
+\(S(c)\) consist of the endpoints of edges on which \(c\) differs from
+\(c_0\). A switch exchanges two colours on an alternating square.
+It preserves the degree in every colour.
+
+\begin{lemma}[Covering lemma]\label{lem:cover}
+Let \(c\) be admissible, \(W\) a finite vertex set and \(T\) any
+target colour. Finitely many switches, each disjoint from \(W\), produce
+an admissible colouring in which a single \(T\)-component contains \(W\).
+\end{lemma}
+
+\noindent\textit{Proof of Lemma~\ref{lem:cover}.}
+Intermediate colourings may have finite cycles of colour \(T\).
+We record how a switch affects one of its colours. A set is
+\emph{closed} in that colour if no edge of the colour leaves it.
+A finite set in a \(2\)-factor has an even number of edges leaving it,
+by summing the degrees over the set.
+
+Suppose that the two edges removed from the colour lie in different
+components. Let \(C\) be any old component and \(D\) any new one.
+At most one old edge leaves \(C\cap D\), since such an edge must have
+been removed and at most one was removed in \(C\). If \(C\cap D\)
+is finite, it is therefore closed in the old colour. Thus
+\[
+  C\cap D\ne\varnothing,\quad
+  C\ \text{or}\ D\ \text{finite}
+  \quad\Longrightarrow\quad C\subseteq D.
+\]
+In particular, two double rays yield no finite component. Every old
+cycle stays together. Since each new edge links the two old components,
+two cycles merge into one, and switching a cycle with a double
+ray places the entire cycle on a double ray.
+
+\subsection{Grids and places for switches}\label{sec:places}
+Coordinates always refer to \(c_0\). For a horizontal target \(T\), take one grid \(D\cp Y_1\) for
+each component \(D\) of \(T\) in \(K\). The rows run along copies of
+\(D\), the columns along copies of \(Y_1\). For a vertical target
+\(T=Y_i\), take the single grid \(R\cp Y_i\) with rows along \(Y_i\)
+and columns along \(R\). In either case the rows have colour \(T\)
+and the columns have one auxiliary colour, denoted by \(A\). Thus
+\(A=V\) for horizontal targets and \(A=R\) for vertical targets.
+The grids partition the vertex set, and distinct columns are
+distinct standard double rays of colour \(A\).
+
+Write \((z,y)\in\Z^2\) for the coordinates within a grid in the row
+and column directions, respectively. For horizontal targets use the
+same indexing of \(Y_1\) in all grids. Put \(S=W\cup S(c)\).
+For a horizontal target choose a nonempty finite subtree \(\mathcal D\)
+of \(J_T\) containing all vertices whose grids meet \(S\). This is
+possible by connectedness and finiteness of \(S\). Select the grids
+of this tree. For a vertical target select the unique grid.
+
+\subsection{Separating the red edges}\label{sec:bridge}
+This step is needed only for a tree with at least one edge. Then \(T\)
+is horizontal and \(T\ne R\). For each tree edge \(e=DD'\) we
+reserve an alternating square for a possible merger and immediately
+perform a preliminary switch. These preliminary switches leave \(T\)
+unchanged.
+
+Work through the tree edges in any order. For \(e\), project \(S\) and
+the vertices of all previous preliminary switches onto \(K\). In the
+order of \(R\), enclose the projection in a finite interval and extend
+the interval by two vertices at each end. Choose a witnessing square
+\(Q_e\) in \(K\) avoiding this interval. Write \(f_e,g_e\) for its
+opposite red edges. The other two edges belong to \(D,D'\).
+Since \(f_e,g_e\) are disjoint, there is an edge \(\ell_e\) strictly
+between them in the edge order of \(R\). Take the first such edge
+starting from \(f_e\) towards \(g_e\). Both endpoints of \(\ell_e\)
+avoid the original projection.
+
+Choose two consecutive heights \(y_e,y_e+1\) above all heights in
+\(S\) and all previously chosen heights. Reserve the copy of \(Q_e\)
+at height \(y_e\). Switch the \(R,V\)-square on the two copies of
+\(\ell_e\) at these heights. The red rows were intact by the choice
+of heights, and the two vertical lines were intact by the choice of
+projection. The switch therefore creates no finite component in
+either colour.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.91cm,font=\small,line cap=round,
+ rededge/.style={draw=verm,line width=1.08pt},
+ vedge/.style={draw=ink,line width=1pt,dash pattern=on 2pt off 1.9pt}]
+\foreach \d/\lab in {0/{Before separation},8.4/{After separation}}{
+\begin{scope}[shift={(\d,0)}]
+ \node at (3,1.93) {\lab};
+ \foreach \y in {0,1}{
+   \draw[rededge] (0,\y)--(2.5,\y) (3.5,\y)--(6,\y);
+   \foreach \x in {2.5,3.5}{\fill[ink] (\x,\y) circle (1.35pt);}
+ }
+ \foreach \x/\lab in {1.93/f_e,4.85/g_e}{
+    \draw[verm,line width=2.15pt] (\x-.57,0)--(\x+.57,0);
+    \foreach \a in {-.57,.57}{\fill[ink] (\x+\a,0) circle (1.35pt);}
+    \node[below=1.7pt] at (\x,0) {\(\lab\)};}
+\end{scope}}
+\foreach \x in {2.5,3.5}{\draw[vedge] (\x,0)--(\x,1);}
+\foreach \y in {0,1}{\draw[rededge] (2.5,\y)--(3.5,\y);}
+\node[below=1.7pt] at (3,0) {\(\ell_e\)};
+\foreach \x in {10.9,11.9}{\draw[rededge] (\x,0)--(\x,1);}
+\foreach \y in {0,1}{\draw[vedge] (10.9,\y)--(11.9,\y);}
+\draw[-{Stealth[length=2.4mm]},ink,semithick] (6.6,.5)--(7.8,.5);
+\node[left] at (0,0){\(y_e\)};\node[left] at (0,1){\(y_e+1\)};
+\end{tikzpicture}
+\caption{Two copies of the distinguished double ray in their linear
+order. Solid edges have colour \(R\), dashed edges colour \(V\).
+After switching at \(\ell_e\), the highlighted edges belong to different
+red double rays. The horizontal distances are schematic.}
+\label{fig:separate}
+\end{figure}
+
+In the two red rows, the two half-lines on the \(f_e\) side of the
+cut are now joined to one another and form a closed set in red. The
+other two half-lines form a second red double ray
+(Figure~\ref{fig:separate}). Thus the reserved red edges lie on
+different double rays. Even when \(\ell_e\) shares an endpoint with
+\(f_e\) or \(g_e\), no edge of the reserved square was switched.
+Later preliminary switches use disjoint pairs of heights. The two
+red double rays therefore stay separate until we consider \(Q_e\).
+
+\subsection{Closing the rows}\label{sec:rows}
+Let \(c_1\) be the colouring after all preliminary switches. Choose
+integers \(M\ge0\), \(h\ge1\) so large that every vertex of
+\(S\cup S(c_1)\) and of the reserved squares satisfies
+\begin{equation}\label{eq:box}
+       |z|\le M,\qquad -2h<y<2h-1
+\end{equation}
+in its own grid. Vertices of preliminary switches may lie in unselected
+grids. All vertices of \(S\) and of the reserved squares lie in selected
+grids. In each selected grid use the \(4h\) rows from \(-2h\) to \(2h-1\).
+Both boundary rows are unchanged.
+
+The following coordinates make the disjointness of all column pairs
+explicit. For a row \(y\) put
+\[
+ \rho(y)=M+20h+2+4\lfloor y/2\rfloor,\qquad
+ \sigma(y)=M+6h+1+2y .
+\]
+For each even \(y\) in the range, pair row \(y\) with row \(y+1\).
+On each side \(\varepsilon\in\{-1,1\}\) switch the \(T,A\)-square
+on these rows in columns \(\varepsilon\rho(y)\) and
+\(\varepsilon(\rho(y)+1)\). Call this a \emph{cut}. It replaces the
+two horizontal target edges by two vertical ones, one joining the
+inner endpoints and one joining the outer endpoints.
+
+On each side the columns with \(M+2h+1\le |z|\le M+10h\) form a
+strip. For each row \(y\) we set aside the pair of columns
+\(\varepsilon\sigma(y),\varepsilon(\sigma(y)+1)\) in this strip.
+These pairs are disjoint. The cut pairs are also disjoint and lie
+farther out, since \(\rho(y)\ge M+16h+2\). Thus every switch using
+columns in this construction takes its auxiliary edges from two
+distinct untouched \(A\)-lines. The switches at the reserved \(Q_e\)
+use only \(T,R\) with \(A=V\), so they do not affect these lines.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.365cm,y=.58cm,font=\small,line cap=round,
+ target/.style={draw=sea,line width=1.16pt},
+ site/.style={draw=muted,line width=.66pt,dash pattern=on 2pt off 1.6pt}]
+\fill[wash] (-3.5,.65) rectangle (3.5,2.35);
+\foreach \s in {-1,1}{
+ \begin{scope}[xscale=\s]
+ \draw[muted,thin] (3.7,-.58)--(11.3,-.58);
+ \foreach \x in {3.7,11.3}{\draw[muted,thin] (\x,-.44)--(\x,-.72);}
+ \foreach \y/\z in {0/13,2/15}{
+   \draw[target] (3.5,\y)--(\z,\y)--(\z,\y+1)--(3.5,\y+1);
+   \draw[target] (17,\y)--(\z+1,\y)--(\z+1,\y+1)--(17,\y+1);
+   \foreach \t in {0,1}{\foreach \d in {0,1}{\fill[ink] (\z+\d,\y+\t) circle (1.45pt);}}
+ }
+ \foreach \x/\y in {4/0,6/1,8/2}{
+    \foreach \d in {0,1}{\draw[site] (\x+\d,\y)--(\x+\d,\y+1);
+      \foreach \t in {0,1}{\fill[ink] (\x+\d,\y+\t) circle (1.22pt);}}
+ }
+ \end{scope}
+ \node at (7.5*\s,-1.13) {strip};
+}
+\draw[target] (-3.5,3)--(3.5,3) (-3.5,0)--(3.5,0);
+\draw[target] (-17,4)--(17,4);
+\foreach \x in {10,11}{\draw[verm,densely dashed,thick] (\x,3)--(\x,4);
+ \foreach \y in {3,4}{\fill[ink] (\x,\y) circle (1.45pt);}}
+\node[above,verm] at (10.5,4.15) {reopen};
+\foreach \y in {1,2}{
+  \draw[target] (-3.5,\y)--(-2.5,\y) (2.5,\y)--(3.5,\y);
+  \draw[sea,thick,dotted] (-2.5,\y)--(-1.6,\y) (1.6,\y)--(2.5,\y);}
+\node[ink] at (0,1.5){\(S\)};
+\node[above] at (-14.4,4.15) {outside row};
+\end{tikzpicture}
+\caption{A selected grid with \(h=1\), drawn with compressed spacing. Solid lines
+show target edges after the cuts. The shaded region may contain old
+changes and reserved squares. Dashed segments mark the available squares for joining rows
+and for the final switch. Each square uses its own pair of columns.}
+\label{fig:caps}
+\end{figure}
+
+Let \(U\) consist of all vertices in the selected grids with
+\(-2h\le y\le 2h-1\) and \(|z|\le\rho(y)\). This finite set contains
+\(W\). All earlier target changes have both ends in \(U\), since the
+preliminary switches left \(T\) unchanged. No target edge leaves \(U\)
+after the cuts, as \(\rho(y)=\rho(y+1)\) for even \(y\).
+Outside \(U\) the paired half-lines are joined in twos and all remaining
+target lines are intact. Inside \(U\) every target component is a
+cycle. Every such cycle uses an inner joining edge, for otherwise it
+was already present in \(c_1\). Following the row inwards from this
+edge shows that the cycle meets a strip (Figure~\ref{fig:caps}).
+
+\subsection{Merging the cycles}
+We now consider the reserved squares \(Q_e\) at heights \(y_e\),
+together with the following squares in each selected grid. For each
+\(-2h\le y<2h-1\) take the square on rows \(y,y+1\) in the pair of
+columns set aside for \(y\) in each strip. The pair for the top row
+is left free.
+
+Visit this finite collection in any order. Each square is still
+alternating when visited. Indeed, the strip squares use separate
+columns outside the central interval, while the reserved squares
+lie inside it at distinct heights. For a reserved square the red
+separation persists, since the cuts and strip switches use \(T,V\)
+and other reserved squares avoid its two heights.
+
+If the two target edges of a square are in distinct cycles, switch
+it. Otherwise skip it, leaving any preliminary switch in place.
+The observation at the start of the proof shows that no finite cycle
+is created in the other colour. All the target vertices in either
+cycle now lie on a common cycle and stay together through every
+later merger.
+
+Immediately after the cuts, each row segment in a strip was connected.
+The strip squares therefore put all segments on a given side of a
+grid in one cycle. The intact top row connects the two sides.
+Likewise, each row at a reserved height \(y_e\) was intact between
+its cuts, so the two target edges of \(Q_e\) were connected to the
+strips of their respective grids. Processing \(Q_e\) puts these strips
+in a common cycle. Connectedness of \(\mathcal D\) now puts every
+strip in one cycle. In the single-grid case the strip argument alone
+suffices. Since every cycle met a strip just after the cuts, this
+cycle contains all of \(U\).
+
+\subsection{Reopening the cycle}
+In one selected grid use the unused pair for \(y=2h-1\) in the
+positive strip. Switch the \(T,A\)-square on rows \(2h-1,2h\) in that
+pair. Its target edges lie on the cycle and on the intact exterior
+row \(2h\), respectively. Thus the new target double ray contains
+\(U\). The auxiliary lines were again distinct and untouched.
+All switches avoided \(W\), only finitely many edges changed and all
+colours are free of finite cycles. This proves Lemma~\ref{lem:cover}.
+\hfill\(\square\)
+
+\section{Limits and nonisomorphic decompositions}\label{sec:limit}
+
+Put \(X=K\cp H\). To \emph{protect} a finite vertex set is to require all subsequent
+switches to avoid it. We may enlarge the set at any finite stage.
+
+Fix a root \(o\) of \(X\) and write \(B_r\) for the ball of radius
+\(r\) about \(o\) in the ambient graph. These balls are finite and
+exhaust \(X\), since \(X\) is locally finite and connected.
+
+\begin{lemma}\label{lem:retain}
+Given an admissible colouring, a finite protected set and \(r\ge0\),
+one can perform finitely many switches outside that set and enlarge it
+to a finite protected set so that the resulting colouring is admissible
+and the following holds for some \(N\). In every colouring agreeing
+with it on the edges incident with the enlarged set, every pair of
+vertices of \(B_r\) is joined in each colour by a walk of length at
+most \(N\).
+\end{lemma}
+\begin{proof}
+Visit the colours once each. For colour \(i\) apply
+Lemma~\ref{lem:cover} with \(W\) the union of \(B_r\) and the currently
+protected set. All pairs in \(B_r\) can now be joined in colour \(i\).
+There are finitely many pairs, so their walks have a common length
+bound \(N_i\). Every such walk lies in \(B_{r+N_i}\), by the triangle
+inequality in \(X\). Add that entire ball to the protected set before
+moving to the next colour. The earlier walks persist. Finally take
+\(N=\max_i N_i\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:criterion}]
+Starting at \(c_0\), apply Lemma~\ref{lem:retain} successively to
+\(B_0,B_1,\ldots\), keeping all previously protected vertices.
+We allow further finite enlargements and applications of the lemma
+between stages.
+
+Every edge has a unique eventual colour, since all incident edges of
+a vertex stabilise together when it is protected. The limiting colour
+classes therefore form an edge partition into spanning \(2\)-factors.
+Any two vertices lie in some \(B_m\) and the retained walks join them
+in each colour. Every limiting colour class is thus connected, and an
+infinite connected \(2\)-regular graph is a double ray.
+
+\step{Distinguishing rooted decompositions}
+For a Hamilton decomposition \(\mathcal H\) of \(X\), define
+\begin{equation}\label{eq:profile}
+ d_{\mathcal H,o}(r)=
+ \max\bigl\{\dist_Q(v,w):Q\in\mathcal H,\ v,w\in B_r\bigr\},
+\end{equation}
+where distance is measured along \(Q\). This is finite and invariant
+under rooted isomorphisms, including permutations of the parts.
+The inequality \(d_{\mathcal H,o}(r)\le N\) is equivalent to the
+bounded-walk condition of Lemma~\ref{lem:retain}.
+
+After the step for \(B_m\), let \(c\) be the current admissible colouring.
+Some two vertices \(v,w\) lie in distinct components of colour \(V\)
+in \(c\). Indeed, infinitely many standard \(V\)-lines avoid \(S(c)\)
+and remain entire components. Choose \(r\ge m\) with \(v,w\in B_r\).
+There are two possible continuations.
+\begin{enumerate}
+\item Apply Lemma~\ref{lem:retain} to \(B_r\). Let \(N\) be the bound
+it supplies. Every limit along this continuation satisfies
+\(d_{\mathcal H,o}(r)\le N\).
+\item Keep \(c\) and protect the whole ball \(B_{r+N}\), using the
+number \(N\) from the first continuation. Every path of length at
+most \(N\) starting at \(v\in B_r\) stays in this ball. No such path of
+colour \(V\) can reach \(w\), since there is none in \(c\).
+Every limit along this continuation satisfies \(d_{\mathcal H,o}(r)>N\).
+\end{enumerate}
+Repeat this branching after the next ball on both sides. Every infinite
+binary sequence gives a Hamilton decomposition by the same protection
+argument. Two sequences first differing at a given node give distinct
+values of~\eqref{eq:profile} at the radius chosen there. This yields
+\(\cont\) rooted isomorphism classes.
+
+For each unrooted class choose a representative. For each binary
+sequence choose an isomorphism from its decomposition to that
+representative and record the class and the image of \(o\). This
+map is injective, since two equal records would give a rooted
+isomorphism by composition. If there are \(\kappa\) unrooted classes,
+then \(\cont\le\kappa\cdot\aleph_0\), whence \(\kappa\ge\cont\).
+The countable edge set and finite palette give the reverse inequality.
+\end{proof}
+
+\begin{remark}\label{rem:local}
+The proof may start at any admissible colouring \(c\) with any finite
+set \(W\) already protected. Thus \(\cont\) pairwise nonisomorphic
+decompositions can be coloured to agree with \(c\) on every edge
+incident with \(W\).
+\end{remark}
+
+\section{Consequences}\label{sec:consequences}
+
+\subsection{Integer lattices and finite-order generators}
+Write \(L_d=P^{\cp d}\) for the standard lattice on \(\Z^d\).
+It has a decomposition into \(d\) spanning double rays by
+\cite[Theorem~1.2]{ELP}, or by induction using Proposition~\ref{prop:criterion}
+with all horizontal colours connected.
+
+\begin{corollary}\label{cor:grid}
+If \(F\) decomposes into \(s\) Hamilton cycles and \(d\ge2\), then
+\(F\cp L_d\) has \(\cont\) pairwise nonisomorphic decompositions into
+\(s+d\) spanning double rays.
+\end{corollary}
+\begin{proof}
+In Theorem~\ref{th:main} take \(G=P\) and \(H=L_{d-1}\).
+\end{proof}
+
+For instance, let \(A\) be a finite abelian group and let
+\(S\subseteq A\setminus\{0\}\). Use the simple undirected Cayley
+graph \(F\) with edges \(\{a,a+t\}\) for \(a\in A\), \(t\in S\).
+Including both signs of a step has no effect on this edge set.
+If \(F\) has a Hamilton decomposition, the steps
+\[
+      (S\times\{0\})\ \cup\ \{(0,e_i):1\le i\le d\}
+                   \quad\text{on } A\oplus\Z^d
+\]
+give \(F\cp L_d\), where \(e_1,\ldots,e_d\) are the coordinate vectors.
+For \(d\ge2\) this gives a case of \cite[\S6, Problem~1]{ELP} with
+finite-order generators.
+
+Indeed, the product is one-ended. Enclose the projection of a finite
+vertex deletion in a box \([-n,n]^d\). From a point outside the box,
+hold one coordinate outside while moving a second to \(n+1\).
+Holding the second fixed, move all the others to \(n+1\), and change
+the finite coordinate as needed. This joins all vertices outside the
+box to a common vertex without meeting the deletion. Only finitely
+many vertices remain inside. The application requires the displayed
+product form of the steps and a Hamilton decomposition of \(F\).
+
+\subsection{Several finite factors}
+If finite graphs \(F_1,\ldots,F_a\) decompose into \(s_1,\ldots,s_a\)
+Hamilton cycles, the finite product theorem \cite[Theorem~1.1]{Rutz}
+gives a decomposition of \(F_1\cp\cdots\cp F_a\) into \(\sum_i s_i\)
+Hamilton cycles. Thus Theorem~\ref{th:main} applies with this whole
+product as \(F\). Only this consequence uses the finite product theorem
+itself.
+
+\begin{example}\label{ex:stong}
+On the vertex set \(\{0,\ldots,10\}\), let \(J\) be the complement
+of the disjoint cycles \((0,1,2)\) and \((3,4,5,6,7,8,9,10)\). The rows below, read cyclically,
+give four edge-disjoint Hamilton cycles in \(J\). Their \(44\) edges
+exhaust \(E(J)\).
+\[
+\begin{array}{rrrrrrrrrrr}
+0&6&9&4&2&3&8&10&1&5&7\\
+0&3&7&9&1&6&4&10&5&2&8\\
+0&9&5&8&4&7&1&3&6&2&10\\
+0&5&3&9&2&7&10&6&8&1&4
+\end{array}
+\]
+For every odd \(m\ge3\), the finite product theorem gives five
+Hamilton cycles in \(C_m\cp J\). Hence \(C_m\cp J\cp L\) has
+\(\cont\) nonisomorphic decompositions into seven spanning double rays.
+
+To see where the finite input is used, write \(r\le s\) for the
+numbers of cycles in two finite factors and \(m,n\) for their respective
+orders. Stong's four sufficient conditions \cite[Theorem~14]{Stong} are
+\[
+  s\le3r,\qquad r\ge3,\qquad m\text{ even},\qquad
+  n\ge6\lceil s/r\rceil-3.
+\]
+Here \(r=1,\ s=4\), \(m\) is odd and \(n=11<21\).
+The same parameters occur in every factorization of \(C_m\cp J\)
+into two graphs each decomposable into a positive number of Hamilton
+cycles. Indeed, at each vertex the eight neighbours in its \(J\)-layer
+induce a graph of minimum degree at least five. Any two of these
+eight vertices therefore have a common neighbour among the eight.
+Neighbours in different Cartesian directions are never adjacent.
+All eight neighbours must therefore lie in one direction. The factor
+degrees are positive and even and sum to ten, so they must be eight
+and two. The edges in the degree-eight direction are exactly the edges
+of the \(J\)-layers, whose components have order eleven. This forces
+the factor orders to be \(11\) and \(m\) as claimed.
+\end{example}
+
+\appendix
+\section{Proof of the ordered selection lemma}\label{sec:appendix}
+
+We include the argument of \cite[Appendix~A]{Rutz} in the notation
+of Section~\ref{sec:finite}. The method uses independent sets of cells
+and is based on the matching complex argument of Aharoni, Berger,
+Kotlar and Ziv \cite{ABKZ}.
+
+For a finite graph \(D\), write \(C_j(D)\) for the vector space over
+\(\Ftwo\) with basis the independent sets of size \(j\). In particular,
+\(C_0(D)\) has the single basis vector \(\varnothing\).
+Define \(\partial\) by summing the sets obtained by one deletion,
+with \(\partial\varnothing=0\). Since each double deletion occurs
+twice, \(\partial^2=0\). Say that \(D\) has property \(\mathcal P_h\)
+if, for \(0\le j<h\), every \(z\in C_j(D)\) with \(\partial z=0\)
+can be written as \(\partial c\) for some \(c\in C_{j+1}(D)\).
+
+Every graph has \(\mathcal P_0\). If a vertex is isolated, adjoining
+it to sets that omit it and sending all other sets to zero defines a
+linear map \(T\) with \(\partial T+T\partial=1\). This gives
+\(\mathcal P_h\) for every \(h\).
+
+\begin{lemma}\label{lem:del}
+Let \(xy\) be an edge of \(D\), let \(D'=D-xy\), and obtain \(D''\)
+by deleting both endpoints and all their neighbours from \(D\).
+For \(h\ge1\), if \(D'\) has \(\mathcal P_h\) and \(D''\) has
+\(\mathcal P_{h-1}\), then \(D\) has \(\mathcal P_h\).
+\end{lemma}
+\begin{proof}
+Given \(z\) as above, choose \(c\) in \(D'\) with \(\partial c=z\).
+A term of \(c\) fails to be independent in \(D\) precisely if it
+contains \(x\) and \(y\). If such terms occur then \(j\ge1\), and
+their sum is \(\{x,y\}*a\), where \(*\) denotes adjoining the indicated
+vertices and \(a\in C_{j-1}(D'')\). The terms of \(\partial c\)
+still containing both vertices sum to \(\{x,y\}*\partial a\). Since
+\(z\) has none, \(\partial a=0\), also for \(j=1\) by convention.
+Write \(a=\partial b\) in \(D''\), using \(j-1<h-1\).
+Then \(c+\partial(\{x,y\}*b)\) has boundary \(z\) and all its terms
+are independent in \(D\).
+\end{proof}
+
+\begin{lemma}\label{lem:array}
+Let the vertices of a graph \(D\) be occupied cells of a finite array,
+with edges allowed only within a row or a column. If rows
+\(i=1,\ldots,h\) have at least \(2h-i\) occupied cells each, then
+\(D\) has \(\mathcal P_h\). Additional rows are allowed.
+\end{lemma}
+\begin{proof}
+Induct on \(h\). There is nothing to show for \(h=0\).
+Use Lemma~\ref{lem:del} on edges within row \(h\), one at a time.
+In the branch deleting endpoints and their neighbours, an earlier
+row loses at most two cells, in the two affected columns. Row \(i<h\)
+retains at least \(2(h-1)-i\) cells, so induction applies. Follow the
+edge-deletion branch until row \(h\) is independent.
+
+At this point it contains at least \(h\) cells. Choose one and apply
+Lemma~\ref{lem:del} to its incident edges until it becomes isolated or
+a deletion of endpoints and neighbours occurs. Such a deletion costs
+just that cell of row \(h\). Indeed, its neighbour is in the same column
+in a different row, and cannot be adjacent to another cell of row \(h\).
+Each such deletion reduces the required index by one. Continue with
+a surviving cell. Every branch reaches an isolated vertex or index
+zero, since each application removes at least one edge.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:select}]
+Suppose \(k>0\). Use tails \(x_1,\ldots,x_k\) as rows and \(V(F)\)
+as columns. For \(i>0\) put colour \(i\) in cell \((x_j,z)\) if
+\(x_jz\in E(C_i)\) and \(z\) is allowed by the lemma. Each cell has
+at most one colour. Join distinct occupied cells in the same row or
+column.
+
+For a nonempty set \(I\) of \(h\) colours, let \(D_I\) be the induced
+graph on their cells. Of the \(2h\) neighbours of \(x_j\) on the
+chosen cycles, at most \(j\) are lost. The forbidden vertices other
+than \(x_j\) are \(x_1,\ldots,x_{j-1},u,t_1\), and one of these is
+adjacent to \(x_j\) on \(C_0\), namely \(u\) if \(j=1\) and \(x_{j-1}\)
+otherwise. The first \(h\) rows therefore give \(\mathcal P_h\) for
+\(D_I\) by Lemma~\ref{lem:array}.
+
+Start with \(c_\varnothing=\varnothing\), the empty-set basis vector.
+In increasing order of \(|I|\), choose \(c_I\in C_{|I|}(D_I)\) with
+\[
+             \partial c_I=\sum_{i\in I}c_{I\setminus\{i\}}.
+\]
+We regard chains for subsets of \(I\) as chains in \(D_I\). The right
+side has zero boundary by double cancellation, so the required chain
+exists by \(\mathcal P_{|I|}\). Map each basis set to
+its set of colours if these are distinct and to zero otherwise, in
+the chains of the edgeless graph on the colours. This linear map
+commutes with \(\partial\). In the repeated-colour case the only
+possible nonzero contributions come from deleting either member of
+a unique repeated pair, and they cancel.
+
+Inductively \(c_I\) maps to the basis vector \(I\). This holds for
+the empty set, and for \(I\ne\varnothing\) the image has the nonzero
+boundary \(\sum_{i\in I}(I\setminus\{i\})\), with \(I\) the only
+possible basis set in that degree. For the full set of colours some
+term uses every colour once. Its \(k\) independent cells use every
+row and have distinct columns, as required.
+\end{proof}
+
+\newpage
+\section{The Lean formalisation}\label{sec:lean}
+
+The formal proof uses Lean~4.8.0 and mathlib v4.8.0.
+A colour class is a symmetric adjacency relation.
+The predicate \texttt{Grid.Partition} requires two distinct neighbours
+of each colour at every vertex and a unique colour for every edge.
+A double ray is specified by a bijection from \(\Z\) under which
+adjacency is exactly the relation of differing by one.
+The main statements are also given for mathlib's \texttt{SimpleGraph}
+and its Cartesian product, with the finite decomposition specified by
+Hamilton tours as in~\cite{Rutz}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}ll@{}}
+\hline
+Statement & Declaration in the namespace \texttt{Grid}\\
+\hline
+Theorem~\ref{th:grid} & \texttt{infinite\_grid}, \texttt{square\_grid}\\
+Theorem~\ref{th:main} & \texttt{infinite\_product}, \texttt{mixed\_product}\\
+Proposition~\ref{prop:criterion} & \texttt{World.product\_criterion}\\
+Lemmas~\ref{lem:select} and~\ref{lem:colouring} & \texttt{selection}, \texttt{Cuts.criterion}\\
+Lemma~\ref{lem:cover} & \texttt{Plane.cover}, \texttt{Red.cover}\\
+Lemma~\ref{lem:retain} & \texttt{retain}\\
+Limit and multiplicity & \texttt{limHamilton}, \texttt{limRooted}, \texttt{continuum\_of\_cover}\\
+Remark~\ref{rem:local} & \texttt{protected\_product}\\
+Corollary~\ref{cor:grid} & \texttt{lattice\_product}\\
+Example~\ref{ex:stong} & \texttt{Example.seven}, \texttt{Example.rigidity}\\
+\hline
+\end{tabular}
+\end{center}
+\smallskip
+
+In Section~\ref{sec:limit} a walk of length at most \(N\) is represented
+by \(N\) steps in which waiting is allowed. The binary construction
+distinguishes the truth values of the corresponding bounds.
+The quotient in \texttt{Grid.Continuum} permits both a vertex
+automorphism and a permutation of the colours. The quotient omits the root used
+in the counting argument.
+
+The file \texttt{Audit.lean} prints the definitions and the axiom
+dependencies of the principal results. The only dependencies reported
+are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The source archive includes the dependency manifest, the verification
+script and its output.
+
+\section*{Acknowledgements}
+The author used OpenAI Codex to help develop the switching and counting
+arguments, draft and revise the manuscript, write the programs for
+finite tests and formalise the proof in Lean~4.
+
+\begin{thebibliography}{7}
+\bibitem{ABKZ} R. Aharoni, E. Berger, D. Kotlar and R. Ziv,
+\href{https://doi.org/10.1002/jgt.22140}{Degree conditions for matchability in
+3-partite hypergraphs}, \emph{J. Graph Theory} \textbf{87} (2018), 61--71.
+
+\bibitem{Bermond} J.-C. Bermond,
+\href{https://doi.org/10.1016/S0167-5060(08)70494-1}{Hamiltonian
+decompositions of graphs, directed graphs and hypergraphs}, in
+B.~Bollob\'as (ed.), \emph{Advances in Graph Theory},
+Ann. Discrete Math. \textbf{3}, North-Holland, Amsterdam, 1978, 21--28.
+
+\bibitem{ELP} J. Erde, F. Lehner and M. Pitz,
+\href{https://doi.org/10.1016/j.jctb.2019.05.005}{Hamilton decompositions
+of one-ended Cayley graphs}, \emph{J. Combin. Theory Ser.~B} \textbf{140}
+(2020), 171--191. \href{https://arxiv.org/abs/1709.09463}{arXiv:1709.09463}.
+
+\bibitem{N20} J. Neubecker,
+\href{https://jneu.blog/wp-content/uploads/2020/11/jack_neubecker_thesis_nov_2020.pdf}{\emph{Hamilton decompositions of two-ended infinite graphs}},
+honours thesis, University of Queensland, 2020.
+
+\bibitem{N22} J. Neubecker,
+\href{https://jneu.blog/2022/04/05/does-this-graph-have-a-hamilton-decomposition/}{\emph{Does this graph have a Hamilton decomposition?}},
+5 April 2022, section \emph{The big questions},
+\url{https://jneu.blog/2022/04/05/does-this-graph-have-a-hamilton-decomposition/}.
+
+\bibitem{Rutz} L. Rutz,
+\href{https://github.com/leandrerutz/math-preprints/tree/main/bermond}{\emph{Bermond's conjecture (1978) on Hamilton decompositions of Cartesian products}},
+2026. \href{https://doi.org/10.5281/zenodo.25690318}{doi:10.5281/zenodo.25690318}.
+
+\bibitem{Stong} R. Stong,
+\href{https://doi.org/10.1016/0012-365X(91)90354-5}{Hamilton decompositions
+of Cartesian products of graphs}, \emph{Discrete Math.} \textbf{90}
+(1991), 169--190.
+\end{thebibliography}
+\end{document}
