@@ -88,3 +88,14 @@ references:
   doi: 10.5281/zenodo.25871855
   url: https://zenodo.org/records/25871855
   license: CC-BY-4.0
+- type: generic
+  title: Hamilton decompositions of every nontrivial Cartesian power of the Petersen graph
+  authors:
+  - family-names: Rutz
+    given-names: Leandre
+    orcid: https://orcid.org/0009-0003-7637-1553
+  year: 2027
+  version: "1"
+  doi: 10.5281/zenodo.25877280
+  url: https://zenodo.org/records/25877280
+  license: CC-BY-4.0

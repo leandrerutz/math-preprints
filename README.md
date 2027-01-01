@@ -4,6 +4,14 @@
 
 Each title opens the cited version on Zenodo. Download the PDF from Zenodo or explore the source files and verification code on GitHub.
 
+## Cartesian powers of the Petersen graph
+
+[**Hamilton decompositions of every nontrivial Cartesian power of the Petersen graph**](https://doi.org/10.5281/zenodo.25877280) · Version 1 · 1 January 2027
+
+The Petersen graph has no Hamilton cycle. For every $r\ge 2$, its $r$-fold Cartesian power decomposes into $\lfloor 3r/2\rfloor$ Hamilton cycles and, for odd $r$, one perfect matching. Explicit decompositions of the square and cube give all higher powers by taking Cartesian products.
+
+[Download PDF](https://zenodo.org/records/25877280/files/Rutz-Petersen-powers.pdf?download=1) · [LaTeX](petersen-powers/paper/Petersen-powers.tex) · [Certificate checker](petersen-powers/verify.py) · [Verification log](petersen-powers/verification.txt) · [Reproduction instructions](petersen-powers/)
+
 ## Hamilton decompositions over the infinite square grid
 
 [**Hamilton decompositions of Cartesian products with the infinite square grid**](https://doi.org/10.5281/zenodo.25871855) · Version 1 · 1 January 2027
