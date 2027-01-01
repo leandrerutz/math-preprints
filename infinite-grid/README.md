@@ -2,7 +2,7 @@
 
 [Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · Version 1 · 1 January 2027
 
-[Paper](Rutz-Infinite-Grid.pdf) · [LaTeX source](main.tex) · [Lean 4 project](Rutz-Infinite-Grid-Lean.zip) · [Verification log](Lean-verification.txt)
+[Zenodo](https://doi.org/10.5281/zenodo.25871855) · [Download PDF](https://zenodo.org/records/25871855/files/Rutz-Infinite-Grid.pdf?download=1) · [LaTeX source](main.tex) · [Lean 4 project](Rutz-Infinite-Grid-Lean.zip) · [Verification log](Lean-verification.txt)
 
 ## The result
 
