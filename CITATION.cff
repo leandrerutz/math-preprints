@@ -74,9 +74,10 @@ references:
   - family-names: Rutz
     given-names: Leandre
     orcid: https://orcid.org/0009-0003-7637-1553
-  year: 2026
-  doi: 10.5281/zenodo.25721868
-  url: https://zenodo.org/records/25721868
+  year: 2027
+  version: "2"
+  doi: 10.5281/zenodo.25904337
+  url: https://zenodo.org/records/25904337
   license: CC-BY-4.0
 - type: generic
   title: Hamilton decompositions of Cartesian products with the infinite square grid

@@ -32,13 +32,13 @@ Write $f$ and $b$ for the largest orders of an induced forest and an induced bip
 
 ## Vertex reconstruction and distinct walk sequences
 
-[**The Kelly–Ulam reconstruction conjecture for graphs with distinct walk sequences**](https://doi.org/10.5281/zenodo.25721868) · 28 December 2026
+[**The Kelly–Ulam reconstruction conjecture for graphs with distinct walk sequences**](https://doi.org/10.5281/zenodo.25904337) · Version 2 · 2 January 2027
 
 The paper proposes a proof of the Kelly–Ulam reconstruction conjecture for graphs whose vertices have distinct walk sequences. It uses weighted subgraph counts from the vertex deck and requires no rank bound on the walk matrix. The unrestricted conjecture remains open.
 
-[Download PDF](https://zenodo.org/records/25721868/files/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.pdf?download=1)
+[Download PDF](https://zenodo.org/records/25904337/files/Kelly-Ulam.pdf?download=1)
 
-[LaTeX](kelly-ulam/paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.tex) · [Proof outline and verification](kelly-ulam/) · [Python and Lean checks](kelly-ulam/verification/)
+[LaTeX](kelly-ulam/Kelly-Ulam.tex) · [Proof outline and verification](kelly-ulam/) · [Lean proof](kelly-ulam/KellyLean.zip) · [Numerical supplement](kelly-ulam/Numerical-supplement.zip)
 
 ## Hamilton decompositions of Cartesian products
 
