@@ -1,0 +1,1135 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[margin=28mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdfauthor={Leandre Rutz},
+  pdftitle={The Kelly\textendash{}Ulam reconstruction conjecture for graphs with distinct walk sequences},
+  pdfsubject={Vertex reconstruction from the deck for graphs with distinct walk sequences},
+  pdfkeywords={Kelly-Ulam reconstruction conjecture, graph reconstruction, vertex deck, walk matrix, walk sequences}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Deck}{\mathcal{D}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1}\enspace\ignorespaces}
+\renewcommand{\phi}{\varphi}
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.6em}
+\setlength{\emergencystretch}{1.7em}
+\allowdisplaybreaks[1]
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+
+\title[Vertex reconstruction and distinct walk sequences]{The Kelly--Ulam reconstruction conjecture\\for graphs with distinct walk sequences}
+\author{Leandre Rutz}
+\date{28 December 2026. Verification note updated 2 January 2027}
+\subjclass[2020]{Primary 05C60, Secondary 05C50}
+\keywords{Kelly--Ulam reconstruction conjecture, vertex deck, walk matrix, graph resolvent}
+\thanks{Working preprint. The proposed proof awaits independent mathematical review.
+The acknowledgements describe the use of generative AI.}
+
+\begin{document}
+\begin{abstract}
+The Kelly--Ulam reconstruction conjecture asks whether a finite simple graph
+on $n\ge3$ vertices is determined up to isomorphism by its deck, the multiset
+of its unlabelled vertex-deleted subgraphs. We prove reconstruction when
+the vertices have pairwise distinct walk sequences. In other words, for
+each pair of vertices some length gives different numbers of walks starting
+at them. No rank condition on the walk matrix is required.
+Deleting a vertex can change the walk counts at every surviving vertex.
+To compare two reconstructions, we recover counts of induced subgraphs
+weighted by walk series in the full graph. These counts force a neighbour
+sum to be a quadratic polynomial in the walk series plus a single simple
+pole. Power sums restrict the possible edge changes and degree classes.
+We exclude the remaining cases using the first walk count that
+distinguishes vertices of the same degree.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Suppose we are given one unlabelled graph for each way of deleting a
+single vertex from a finite simple undirected graph $G$. These graphs,
+with repetitions retained, form the \emph{vertex deck}
+\[
+  \Deck(G)=\{\!\{\,G-v:v\in V(G)\,\}\!\},
+\]
+where each \emph{card} $G-v$ is taken up to isomorphism. The
+Kelly--Ulam reconstruction conjecture asks whether every graph on
+at least three vertices is determined up to isomorphism by this multiset.
+We study the case in which walk counts distinguish the vertices of $G$.
+
+Let $A$ be the adjacency matrix of $G$, and let $\ind$ be the column of ones.
+The $i$th row of
+\[
+        \mathcal W(G)=[\,\ind,\ A\ind,\ A^2\ind,\ldots,A^{n-1}\ind\,]
+\]
+records the numbers of walks of successive lengths beginning at vertex $i$.
+The walks can repeat edges and vertices. By Cayley--Hamilton, equality of
+two rows is equivalent to agreement at every length. Following Verbitsky
+and Zhukovskii~\cite{vz}, call $G$ \emph{WM-discrete} if the rows are
+pairwise distinct.
+
+\begin{theorem}\label{t:main}
+Let $G$ have $n\ge3$ vertices and pairwise distinct rows of $\mathcal W(G)$.
+If $\Deck(G')=\Deck(G)$, then $G'\cong G$.
+\end{theorem}
+
+A vertex can be identified by its row in the full graph. The difficulty
+is that deleting a vertex changes the walk counts of the surviving vertices.
+Consequently the row labelling of $G$ gives no immediate alignment of the
+survivors across different cards. The proof instead counts small patterns
+with weights from the \emph{full} graph.
+
+\subsection{Comparison with earlier work}
+Godsil and McKay~\cite[Theorem 2.4]{gm} recovered walk information at
+an omitted vertex from the deck. Hagos~\cite{hag} recovered the characteristic
+polynomial from the paired card and complementary card polynomials.
+We include a direct argument in Lemma~\ref{l:input}. Liu and Siemons~\cite[Theorems 1.2 and 1.3]{ls}
+showed that the walk matrix determines the graph when the matrix has rank
+at least $n-1$. There are also sufficient conditions on a \emph{card} of high
+walk rank, including the result of Wang, Wen and Guo~\cite{wwg}
+for certain cards of corank one.
+
+Distinctness of the rows alone does not ensure uniqueness from the walk
+matrix. Consider the ten-vertex pair of Lv, Liu, Wang and Wang~\cite[Fig.~4]{lv},
+in the labelling of Zhu and Yue~\cite[Proposition 4.3]{zy}. The two graphs
+share a walk matrix of rank eight. In that labelling the numbers of walks
+of length four are
+\[
+             266,\ 138,\ 184,\ 220,\ 228,\ 108,\ 169,\ 167,\ 225,\ 233 .
+\]
+They are all different. Yet the unique vertex of degree two has neighbours
+of degrees $3,5$ in one graph and $4,4$ in the other. The deck detects
+this difference by the degree calculation in Section~\ref{s:counts}.
+See also Farrugia~\cite[Theorem 7.1]{far} for the role of repeated rows
+at corank two.
+
+A different sufficient condition is given by Bartha and Shuva~\cite[Definition 5.1 and Theorem 5.2]{bs}.
+Their theorem assumes connectedness, distinct cards, and the absence of
+disjoint vertex pairs whose deletions yield isomorphic graphs. Its authors
+discuss lifting the last restriction after Theorem~5.2 but omit that argument.
+Distinct walk rows imply distinct cards by Lemma~\ref{l:input}. The following
+example separates the other condition, as well as the rank conditions,
+from the hypothesis of Theorem~\ref{t:main}.
+
+\begin{example}\label{ex:separate}
+For each $k\ge4$, take a bipartite graph with parts $[k]=\{1,\ldots,k\}$ and
+\[
+      \mathcal S=\{S:\varnothing\ne S\subseteq [k]\}
+           \setminus\{[1],[2],\ldots,[k-1]\},
+\]
+with adjacency given by membership. This graph has $2^k$ vertices. It is
+connected since $[k]$ itself occurs on the subset side. Its adjacency
+matrix has rank at most $2k$, as does each principal submatrix. Thus the
+graph and every card have walk rank at most $2k+1$, since all columns
+after the first lie in the image of the corresponding adjacency matrix.
+
+Write $B$ for the incidence matrix with rows indexed by $\mathcal S$.
+The degrees on the point side are $2^{k-1}-(k-i)$ for $i\in[k]$,
+all distinct and greater than $k$. They distinguish the points from
+one another and from the subsets. To distinguish the subsets, put
+\[
+  H=B^\top B=2^{k-2}(I+\ind\ind^\top)-C,\qquad
+  C=\sum_{i=1}^{k-1}\ind_{[i]}\ind_{[i]}^\top .
+\]
+The powers $H^r\ind$, $r\ge0$, span $\mathbb R^k$. Otherwise their
+orthogonal complement, invariant under $H$, contains a nonzero eigenvector
+$w$ of $H$ orthogonal to $\ind$. Then $Cw=\lambda w$ for some $\lambda$.
+If $\lambda=0$, all initial partial sums of $w$ vanish by the expression
+for $w^\top Cw$ and the zero total. If $\lambda\ne0$, the zero last row
+of $C$ gives $w_k=0$. Descend from $i=k-1$ to $1$. When
+$w_{i+1}=\cdots=w_k=0$, every initial sum of length at least $i$ is zero,
+so $(Cw)_i=0$ and $w_i=0$. Both cases contradict the choice of $w$.
+The odd walk counts on the subset side are the entries of $BH^r\ind$,
+so the distinct rows of $B$ are separated. By Cayley--Hamilton for
+$H$, lengths up to $2k-1$ suffice.
+
+Finally the cycle $(1\,2\,3)$ on the point side, acting also on subsets,
+gives an isomorphism between the graphs obtained by deleting respectively the two pairs of subset vertices
+\[
+         \big\{\{3\},\{1,3\}\big\}
+                 \quad\text{and}\quad
+         \big\{\{2\},\{2,3\}\big\}.
+\]
+Indeed only the first two excluded initial segments move. Their preimages
+form the first pair and their images form the second. These pairs are
+disjoint. This example compares hypotheses only.
+\end{example}
+
+\subsection{Plan of the proof}
+Match omissions according to the multiset of cards. Denote the two
+adjacency matrices in these coordinates by $A,A'$, put $M=A-A'$, and
+write $S$ for the indices of its nonzero rows, $m=|S|$, $e=n-m$.
+For the common vector of walk series $x=(tI-A)^{-1}\ind$, the first
+objective is to prove that a nonzero discrepancy would force
+\[
+  Ax^2=A'x^2,\qquad
+  (Ax^2)_i=F(x_i)+\frac{c}{x_i-\rho}\quad(i\in S),
+  \qquad\deg F\le2,\quad c\ne0 .
+\]
+All powers of vectors and products of vectors without a transpose are
+coordinatewise. In particular $(Ax^2)_i$ sums the squares of the walk
+series of the neighbours of $i$.
+
+The weighted counting lemma in Section~\ref{s:counts} turns an edge
+between two rooted patterns into a bilinear identity involving $M$.
+We use its low-degree cases and the rigidity lemma of Section~\ref{s:rigid}
+to prove the equality above. Section~\ref{s:second} also bounds the
+size of $S$. This bound makes interpolation strong enough to force
+the displayed rational form in Section~\ref{s:pole}.
+
+Sections~\ref{s:twoends} and~\ref{s:limit} compare the first ordinary
+and reciprocal powers on which the two graphs disagree. They force
+$S=V(G)$ and at most five unchanged off-diagonal entries per row.
+An auxiliary integer $q$ then leaves just the three orders
+$3q-1,3q,3q+1$. Section~\ref{s:limitdegree} locates the limiting pole
+after rescaling. Sections~\ref{s:mono} and~\ref{s:last} exclude the three
+orders by studying successive coefficients of the walk series.
+
+Throughout, identities in the variable $t$ are rational identities.
+When ordering real values we specialize at sufficiently large positive
+$t$. Each of the finitely many nonzero rational functions in a given
+step has constant strict sign there. A prime on a second adjacency matrix
+denotes the other graph. On scalar functions it denotes differentiation.
+
+\section{Counts from the ordinary deck}\label{s:counts}
+Throughout $n\ge3$. The first two lemmas hold without any assumption on the walk rows.
+For a set $C$ of vertices write $\ind_C$ for its indicator column and
+$e_i$ for the unit vector at $i$. For a graph $F$ let $|F|$ denote its order.
+
+
+Write $\mathcal I(F,G)$ for the induced injections from a fixed labelling of $F$ to $G$. Specifying a labelled copy counts each image set $|\Aut(F)|$ times. When $k=|F|<n$, the count $|\mathcal I(F,G)|$ is determined by summing the counts in all cards and dividing by $n-k$. This is the induced version of Kelly's counting lemma~\cite{kelly}. The sum of the numbers of edges in the cards divided by $n-2$ is the number of edges of $G$. Subtraction gives the degree at each omission.
+
+For an indeterminate $t$ define, over $\mathbb Q(t)$,
+\[
+           x=(tI-A)^{-1}\ind,\qquad z_i=1/x_i.
+\]
+We call the equivalence classes of equal functions $x_i$ the \emph{walk classes}. Indeed $x_i=\sum_{a\ge0}(A^a\ind)_i t^{-a-1}$.
+
+\begin{lemma}\label{l:input}
+The card at each omission, together with the deck, determines the corresponding walk function $x_i$. In particular two isomorphic cards have equal walk functions at their omissions.
+\end{lemma}
+\begin{proof}
+Put $p=\det(tI-A)$, $q=\det(tI-A+\ind\ind^\top)$ and $f_i=p x_i$. Use the subscript $i$ on a determinant for its counterpart on $G-i$. The determinant lemma and the diagonal of the inverse under the rank-one update give
+\[
+                  q-p=\sum_i f_i,\qquad
+                  f_i^2=p_i q-q_i p.
+\]
+In fact the updated inverse has $i$th diagonal entry $p_i/p-f_i^2/(pq)=q_i/q$. Each $f_i$ is monic of degree $n-1$.
+
+Compare two graphs whose omissions are matched card by card. The derivatives of $p$ and $q$ are the respective sums of the corresponding card determinants, by differentiation in the diagonal entries. The changes in $p,q$ are therefore constants $a,b$. The change $b p_i-a q_i$ in $f_i^2$ has degree at most $n-1$. Factoring the difference of the squares and comparing the leading coefficients shows that the change in each $f_i$ equals the constant $(b-a)/2$. Summing the changes and using $q-p=\sum_i f_i$ gives $n(b-a)/2=b-a$, forcing $a=b$. Now $a(p_i-q_i)=0$, and $q_i-p_i$ has coefficient $n-1$ at $t^{n-2}$. Hence $a=b=0$, so the matched walk functions agree.
+\end{proof}
+
+\begin{lemma}[Weighted counts]\label{l:weighted}
+For any nonempty graph $F$ and positive integral exponents $e_a$ with $\sum_a e_a<n$, the deck determines
+\[
+ W(F,e)=\sum_{\phi\in\mathcal I(F,G)}\prod_{a\in F}x_{\phi(a)}^{e_a}.
+\]
+For every nonempty $F$ of order less than $n$, the deck also determines, with $c$ a second indeterminate,
+\[
+ U_F(t,c)=\sum_{\phi\in\mathcal I(F,G)}
+                             \prod_{a\in F}\frac1{z_{\phi(a)}+c}.
+\]
+\end{lemma}
+\begin{proof}
+Use $W(F)=W(F,\ind)$ and $\Gamma_F=\ind^\top x^F$ where $x^F=(tI-A_F)^{-1}\ind$. At order $n-1$ add the contributions $|\Aut(F)|(\prod_i x_i)/x_v$ from the omissions $v$ with $G-v\simeq F$.
+
+For an induced injection with image $S$ and exterior $T$, the walk equation restricted to the image is
+\[
+           x_S=x^{G[S]}+(tI-A_{G[S]})^{-1}A_{S,T}x_T .
+\]
+Sum the entries and add those on $T$. By symmetry, $\Gamma_G-\Gamma_F$ is the sum over $i\in T$ of $x_i$ times $1+\sum_{a:\phi(a)\sim i}x_a^F$. Multiply by the product of the walk values on $S$ and sum over injections. Writing $F_J$ for $F$ with a new vertex adjacent precisely to $J\subseteq V(F)$, we get
+\begin{equation}\label{e:desc}
+       (\Gamma_G-\Gamma_F)W(F)=
+       \sum_{J\subseteq V(F)}\left(1+\sum_{a\in J}x_a^F\right)W(F_J).
+\end{equation}
+The leading term of the factor on the left is $(n-|F|)/t$. This proves the claim with unit exponents by descent.
+
+Now induct over the excess $\sum_a(e_a-1)$ simultaneously at all orders. If $\sum_a e_a\le n-2$, let $Y_a=W(F,e+\delta_a)$ where $\delta_a$ is the unit vector at $a$. The equation $t x_{\phi(a)}=1+\sum_{j\sim\phi(a)}x_j$ gives
+\[
+             (tI-A_F)Y\big|_a=W(F,e)+\sum_{J\ni a} W(F_J,(e,1)).
+\]
+An exterior neighbour is counted by extending the injection to $F_J$. Adding the last unit exponent leaves the excess unchanged, and the total exponent is still at most $n-1$. Thus the right side is known. Inverting the matrix gives the next excess.
+
+Finally $U_F(t,c)\prod_i(1+c x_i)$ is a polynomial in $c$. The coefficient of $c^j$ counts the same injections with an unordered set of $j$ extra vertices chosen outside the image, all chosen vertices carrying one factor of $x$. If $|F|+j<n$, sum $W$ over all labelled induced extensions of $F$ by $j$ new positions and divide by $j!$. If $|F|+j=n$ the coefficient is $|\mathcal I(F,G)|\prod_i x_i$. All coefficients are therefore known.
+\end{proof}
+
+
+It follows also that weighted \emph{homomorphism} counts are available with the same bound on the total exponent. Partition the pattern by equal images, disallow an edge inside a block, add weights within each block and discard duplicate edges. Sum over all choices of remaining adjacencies in the quotient. This counts every homomorphism once by its equality partition.
+
+\subsection{The alignment}
+
+Suppose, towards a contradiction, that $G$ is WM-discrete and $G'$ is a nonisomorphic graph with the same deck. At order three the edge count determines the graph. McKay~\cite[Theorem 3.1(a)]{mckay} verified reconstruction for orders four through thirteen, even from the reduced deck. Consequently $n\ge14$. In the omission coordinates the walk vectors are equal by Lemma~\ref{l:input}. Thus $M A^r\ind=0$ for every $r\ge0$. We say that $M$ annihilates a vector if that vector belongs to its kernel. In addition
+\begin{equation}\label{e:degker}
+                      M\ind_{\{d=b\}}=0
+                       \quad\text{for every degree }b,\qquad d=A\ind .
+\end{equation}
+Indeed, for each omission $i$, if $a_b$ is the number of degree-$b$ vertices in the full graph and $u_b$ the number of these adjacent to $i$, the card count at $b$ is $a_b-[d_i=b]-u_b+u_{b+1}$. Descending from $u_n=0$ determines every $u_b$. We use square brackets for indicators.
+
+Applying Lemma~\ref{l:weighted} on an edge gives
+\begin{equation}\label{e:edge}
+       (x^a)^\top M x^b=0\quad(a,b\ge0,\ a+b<n),\qquad
+       \sum_{j\ne i} \frac{M_{ij}}{x_i-x_j}=0\quad(i\in S).
+\end{equation}
+The zero powers use $M\ind=0$. For the second assertion take the residue at $c=-1/x_i$ in the difference of the edge sums $U_F$ and use
+\[
+          \frac{1}{1/x_j-1/x_i}=\frac{x_i^2}{x_i-x_j}-x_i .
+\]
+Indeed the residue is $2\sum_{j\ne i}M_{ij}/(1/x_j-1/x_i)$, as the two orientations contribute equally. Distinctness separates the poles, the diagonal of $M$ is zero, and $M\ind=0$ cancels the last term.
+
+Put
+\[
+  p=\min\{a\ge0:Mx^a\ne0\},\qquad D=|\{d_i:i\in S\}|.
+\]
+The minimum exists and satisfies $2\le p\le m-1$. Indeed $M\ind=Mx=0$, whereas the powers through $m-1$ span all vectors on $S$ by Vandermonde interpolation and $M$ vanishes outside $S\times S$. We use the following elementary test. For distinct increasing real nodes $u_1<\cdots<u_b$ and a nonzero vector $w$ (individual entries may vanish) with zero sum and vanishing power sums through degree $a$, the partial sums $c_i=\sum_{h\le i}w_h$ have at least $a$ sign changes after zeros are discarded. Indeed
+\[
+              \sum_{i<b}c_i\int_{u_i}^{u_{i+1}} f(s)\,\dd s=0
+\]
+for polynomials of degree at most $a-1$ by summation by parts. With fewer changes choose one root between consecutive nonzero intervals of opposite sign, allowing a shared endpoint. A polynomial with precisely these simple roots can be oriented so every nonzero term is positive.
+
+Apply this to $w=Mx^p$ on $S$, ordering by $x$ at sufficiently large $t$. Degrees form consecutive groups since $x_i=t^{-1}+d_i t^{-2}+O(t^{-3})$. By \eqref{e:degker} the partial sums can be nonzero in at most $m-D$ gaps, giving at most $m-D-1$ sign changes, whereas \eqref{e:edge} requires $n-1-p$ changes. Consequently
+\begin{equation}\label{e:plower}
+                                  p\ge e+D .
+\end{equation}
+
+\subsection{Rooted counts and interpolation}
+
+A \emph{rooted profile} of cost $d_0$ is obtained by fixing the image of the root of a graph, counting homomorphisms weighted by powers of $x$ and summing over the other images. Give every non-root position a positive integral exponent, allow zero at the root and let $d_0$ be the sum of exponents. We include linear combinations over $\mathbb Q(t)$ of cost at most the indicated bound. Here and below the cost of a linear combination is bounded by the maximum cost of its terms. The same coefficients are used on both graphs. They may depend on the pair of graphs under comparison, since we are taking linear combinations of identities already valid for that pair. A profile is \emph{common} if its resulting vectors in the alignment agree. Profiles multiply at additive cost by identifying roots. Adjoining a new unweighted root by a single edge and giving the old root one more unit acts by $A\operatorname{diag}(x)$ at cost one more.
+
+For common profiles $U,V$ of costs $d_U,d_V$ we have
+\begin{equation}\label{e:join}
+        (xU)^\top M(xV)=0\qquad (d_U+d_V+2<n).
+\end{equation}
+Join the two roots by an edge and give one extra unit to each, then apply Lemma~\ref{l:weighted} for homomorphisms. No disjoint-image condition is needed. Explicitly, with one endpoint fixed at $i$ and the other at $j$, the two weighted counts contribute $x_iU_i$ and $x_jV_j$ independently. Subtracting the sums for the two graphs leaves only the edge factor $M_{ij}$. This observation will be used with profiles given by powers of $x$ and by indicators derived from other common profiles.
+
+For any set of $b$ distinct nodes $u_i$ put $P(z)=\prod_i(z-u_i)$. A vector $w$ with $\sum_i w_i u_i^j=0$ for $0\le j\le a$ satisfies
+\begin{equation}\label{e:num}
+ L(z)=P(z)\sum_i\frac{w_i}{z-u_i},\quad
+ \deg L\le b-a-2,\qquad L(u_i)=P'(u_i)w_i .
+\end{equation}
+Indeed the sum of fractions is $O(z^{-a-2})$ at infinity. A negative degree bound means the polynomial is zero. We use $\deg 0=-\infty$.
+
+\section{A rigidity property of one graph}\label{s:rigid}
+
+\begin{lemma}\label{l:rigid}
+For any finite simple graph of order at least three with distinct walk rows, let $x(t)=(tI-A)^{-1}\ind$. If a constant real matrix $B$ satisfies $(tI-B)x(t)=\ind$ identically, then
+\[
+          Bx^2\notin\operatorname{span}_{\mathbb R(t)}
+                        \{\ind,x,x^2\}.
+\]
+\end{lemma}
+\begin{proof}
+The walk columns for $B$ and $A$ agree by expansion, including $d=A\ind$ and $\ell=A d$. With $\epsilon=1/t$ set
+\[
+ X(\epsilon)=t^2x-t\ind=d+\epsilon\ell+O(\epsilon^2),\qquad
+ Y=t^2 Bx^2=2X-d+\epsilon^2 B X^2,
+\]
+where $BX=t(X-d)$. Assume $Bx^2=\alpha x^2+\beta x+\gamma\ind$ over the rational function field. Then $Y=F_\epsilon(X)$ for a polynomial of degree at most two with quadratic coefficient $\epsilon^2\alpha$. There are at least two degrees. Some degree repeats, since a simple graph cannot contain both degree zero and degree $n-1$.
+
+\step{Changing the parameter.}
+We first show $\alpha\ne t$. Otherwise $(B-tI)x^2=\beta x+\gamma\ind$. Differentiating $(B-tI)x=-\ind$ gives $(B-tI)x'=x$. Inverting $B-tI$ therefore yields $x^2=\beta x'-\gamma x$. Necessarily $\beta\ne0$, so $z_i=1/x_i$ satisfies $z_i'=-(1+\gamma z_i)/\beta$. The ratio of any two nonzero differences of the $z_i$ would be constant. Take a pair of the same degree in the numerator and a pair of different degrees in the denominator. The ratio tends to zero and is nonzero, a contradiction.
+
+Whenever $\alpha$ is unbounded at infinity, it is nonconstant and
+\[
+  (t-\alpha)x(t)^2-\beta x(t)
+                =-\bigl((t-\alpha)\gamma+\beta\bigr)x(\alpha(t)).
+\]
+Indeed applying $B-\alpha I$ to the left gives $((t-\alpha)\gamma+\beta)\ind$. The matrix $B-\alpha I$ is invertible over $\mathbb R(t)$ because $\alpha$ is nonconstant. The scalar on the right is nonzero since $\alpha\ne t$ and $x^2$ is not proportional to $x$. Consequently, for $\psi(\epsilon)=1/\alpha(1/\epsilon)$ there is a polynomial $U_\epsilon$ of degree at most two with rational function coefficients such that
+\begin{equation}\label{e:change}
+                      X(\psi(\epsilon))=U_\epsilon(X(\epsilon)).
+\end{equation}
+
+\step{At least three degrees.}
+Interpolate $F_\epsilon$ using three positions with different limiting degrees. The limiting Vandermonde determinant is nonzero. Since $Y-X=\epsilon\ell+O(\epsilon^2)$, this gives coefficientwise
+\[
+  F_\epsilon(z)=z+\epsilon L(z)+O(\epsilon^2),\qquad \ell_i=L(d_i).
+\]
+If $L$ were affine, $\ind,d$ would span an $A$-invariant space, contrary to distinctness at a repeated degree. Its quadratic coefficient $a$ is therefore nonzero, and $\alpha=at+O(1)$. Now $\psi(\epsilon)=\epsilon/a+O(\epsilon^2)$ and the same three interpolation nodes in \eqref{e:change} give $U_\epsilon(z)=z+O(\epsilon)$. Choose a pair in a repeated degree with difference $\Delta(\epsilon)=X_i-X_j=c\epsilon^r+O(\epsilon^{r+1})$, $r\ge1$, $c\ne0$. Then $\Delta(\psi)/\Delta$ is a secant slope of $U_\epsilon$ tending to one. Hence $a^{-r}=1$ and $a=1$ or $-1$.
+
+If $a=1$, write $\psi(\epsilon)=\epsilon+k\epsilon^h+O(\epsilon^{h+1})$ with $h\ge2$ and $k\ne0$, possible since $\alpha\ne t$. Interpolation gives $U_\epsilon(z)=z+O(\epsilon^h)$ as the corresponding change in $X$ is $O(\epsilon^h)$. Yet
+\[
+           \Delta(\psi)/\Delta=1+rk\epsilon^{h-1}+O(\epsilon^h),
+\]
+by factoring out $\epsilon^r$. This contradicts the secant estimate.
+
+For $a=-1$, write $\psi=-\epsilon+b\epsilon^2+O(\epsilon^3)$, so $\psi(\psi(\epsilon))=\epsilon+k\epsilon^3+O(\epsilon^4)$ for some $k$. Interpolation in \eqref{e:change} gives
+\[
+ U_\epsilon(z)=z+\epsilon V(z)+\epsilon^2 W(z)+O(\epsilon^3),
+ \qquad V=-2L.
+\]
+On iterating,
+\[
+ U_{\psi(\epsilon)}(U_\epsilon(z))=z+\epsilon^2 R(z)+O(\epsilon^3),
+ \qquad R=2W+bV-V'V .
+\]
+This cubic has leading coefficient $-8$ since $V$ has leading coefficient two. The change in $X$ after two iterations is $O(\epsilon^3)$, so $R$ vanishes at every degree. Exactly three degrees occur. For a same-degree pair at $D_0$ whose difference has order $r$, the secant slope of the composite polynomial satisfies
+\[
+  1+R'(D_0)\epsilon^2+O(\epsilon^3)
+       =\frac{\Delta(\psi(\psi(\epsilon)))}{\Delta(\epsilon)}
+       =1+rk\epsilon^2+O(\epsilon^3).
+\]
+Here the coefficientwise polynomial error stays $O(\epsilon^3)$ after taking a secant at bounded nodes, even when the nodes coalesce. Hence $rk=R'(D_0)$. Thus the derivatives at all repeated degrees have the same strict sign.
+
+Write the degrees as $D_1<D_2<D_3$. Either the middle class is a singleton or both outer classes are singletons, since the derivative at the middle root has the opposite sign. For two vertices of equal degree write $\delta_j$ for the differences in neighbour counts in the three classes. Then $\sum\delta_j=\sum D_j\delta_j=0$, since $\ell$ is constant on each class. In the first case
+\[
+           (D_3-D_1)\delta_3=-(D_2-D_1)\delta_2,\qquad |\delta_2|\le1
+\]
+forces all differences to vanish. In the second, $(D_2-D_1)\delta_1=(D_3-D_2)\delta_3$. If the binary incidences of middle vertices with the two outer vertices vary, they must vary together. Every middle vertex would then see both or neither, making the two outer degrees equal. Thus again all differences vanish. In either case class-constant vectors form an invariant space and walks coincide on repeated degrees, a contradiction.
+
+\step{Two degrees.}
+On at least one degree $u$ the vector $\ell$ varies, by invariance otherwise. Let $w$ be the other degree. Between two positions of degree $u$ with different $\ell$, the secant slope of $Y$ against $X$ tends to two. Across degrees the slope tends to one. Subtract the slopes with one common position. Since $F_\epsilon$ is quadratic or lower, $\epsilon^2\alpha\to1/(u-w)$ and $\psi(\epsilon)\sim(u-w)\epsilon^2$. The slope of $U_\epsilon$ across degrees tends to one, and on any same-degree pair with difference of order $r$ the slope is $O(\epsilon^r)$ by \eqref{e:change}. The same subtraction shows that the quadratic coefficient of $U_\epsilon$ tends to $1/(w-u)$. Its limiting derivative at $u$ is zero and at $w$ it is two. Thus $w$ is a singleton.
+
+Two groups each of size at least two cannot have common expansions of $X$ through order $j-1$ and different groupwise constant coefficients at order $j\ge1$. Otherwise a pair from each group gives two secant slopes both $O(\epsilon^{j+1})$, while their difference has order exactly $j$ by the nonzero limiting quadratic coefficient and the difference of the pair sums.
+
+Let $v$ be the exceptional vertex of degree $w$. The others split by adjacency to $v$ at order one, since $\ell_i=u^2+(w-u)A_{iv}$. Both parts occur and hence one is a singleton. This gives $w=1$ or $n-2$. We may take $w=1$ by complementation. Indeed at $s=-1-t$ the complementary walk vector is $-x(t)/(1+\ind^\top x(t))$, by direct substitution. Replacing $B$ by $\ind\ind^\top-I-B$ and scaling the vector preserves the quadratic relation, so the same reasoning applies to the complement.
+
+The degree sum $(n-1)u+1$ is even. Hence $n$ is even, $u$ is odd, and $u\ge3$ because $u\ne1$. Let $v'$ be the sole neighbour of $v$. The remaining $n-2$ vertices have degree $u$, second count $u^2$, and coefficients at order two
+\[
+                        (A\ell)_i=u^3+(1-u)A_{iv'} .
+\]
+The two groups have sizes $u-1\ge2$ and $n-1-u\ge1$ since a vertex missing $v$ cannot be universal. The preceding secant argument at $j=2$ forces $u=n-2$. This makes $u$ even, a contradiction.
+\end{proof}
+
+\section{The second power and the size of the change}\label{s:second}
+We return to the nonisomorphic pair of Section~\ref{s:counts}.
+We first show that the weighted stars of orders three through five
+force agreement on the second power. We then need five positions beyond
+the elementary bound $m\ge 2p$. These extra positions make the polynomial
+identities of Section~\ref{s:pole} exact.
+
+\begin{lemma}\label{l:second}
+The aligned matrices have $Mx^2=0$. Thus $p\ge3$.
+\end{lemma}
+\begin{proof}
+Suppose $p=2$. By \eqref{e:plower}, $e+D\le2$. If $D=1$, the graph is regular or all but one vertex have a common degree. In the latter case the card omitting the exceptional vertex determines its neighbours by the common degree of the others. Both alternatives contradict nonisomorphism. Hence $m=n$ and there are two degrees $u<w$, each occurring at least twice by \eqref{e:degker}.
+
+Put $X=t^2x-t\ind$, $Y=t^2 A x^2$, $\widetilde Y=t^2 A'x^2$, $v=Y-\widetilde Y$. Let $P(z)=\prod_i(z-X_i)$. Equations \eqref{e:edge} and \eqref{e:num} give
+\[
+                        P'(X_i)v_i=L(X_i),\qquad \deg L\le1,\quad L\ne0 .
+\]
+The root of $L$ is strictly between the two clusters for large $t$. To see this, for $f=1,z$ put $B_f=\sum_{i:d_i=u} f(X_i)/P'(X_i)$. These sums tend to the residues of $f(z)/(z-u)^a(z-w)^b$ at $u$ where $a,b$ are the respective multiplicities. Indeed the integrands converge uniformly on a small circle around $u$. The limit of $B_1$ is nonzero and
+\[
+                   B_z/B_1\longrightarrow u+\frac{a-1}{a+b-2}(w-u)
+\]
+by the binomial expansion. Indeed the coefficient of $(z-u)^{a-1}$ in $(z-w)^{-b}$ is
+$(-1)^b\binom{a+b-2}{a-1}(w-u)^{-a-b+1}$. The ratio of the preceding coefficient to this one gives the increment above $u$. Since $v$ sums to zero over the lower class, $L$ is linear with root $B_z/B_1$. Thus $H(z)=(t+z)L(z)$ has two simple roots and no zero at the nodes.
+
+For $j=2,3,4$ use the star with $j$ leaves of weight two and a positive weight at the centre. For a fixed centre $i$ the leaves contribute $(Ax^2)_i^j$ because their images can be chosen independently. Allowing collisions and expanding the affine change of variable gives
+\[
+  \sum_i X_i^a(t+X_i)(Y_i^j-\widetilde Y_i^j)=0,\qquad
+                                 0\le a\le n-2-2j .
+\]
+By \eqref{e:num}, writing $U=Y+\widetilde Y$ and $V=Y\widetilde Y$, polynomials $Q,R,T$ of degrees at most $4,6,8$ take the respective node values $HU,H(U^2-V),H(U^3-2UV)$, with $H$ evaluated at each node. For instance, the numerator for $j=3$ takes the value
+$P'(X_i)(t+X_i)v_i(U_i^2-V_i)=H(X_i)(U_i^2-V_i)$.
+Since $U^3-2UV=2U(U^2-V)-U^3$, we get $TH^2=2QRH-Q^3$ at every node. The two sides have degree at most twelve, less than $n$, hence agree identically. Every root of $H$ is a root of $Q$. Therefore $Q/H$ is a polynomial of degree at most two and $U=Q(X)/H(X)$. This contradicts Lemma~\ref{l:rigid} for $B=(A+A')/2$, upon undoing the affine scaling.
+\end{proof}
+
+\subsection{The four end positions}
+
+\begin{lemma}\label{l:msize}
+The changed set has size $m\ge2p+5$.
+\end{lemma}
+\begin{proof}
+\step{The basic lower bound.}
+Order the $m$ distinct nodes $x_i$ on $S$ increasingly at a sufficiently large real $t$. All rows discussed here are restricted to $S$. A row has $l$ entries of each sign and is zero at its own position $i$. Its partial sums have at least $p-1$ sign changes by the test following \eqref{e:edge}. Discard zero entries of the row and divide the remaining signs into successive blocks, ending one at each return of the running sum to zero. Each block has a fixed nonzero partial-sum sign up to its last entry, since each step has size one. At least $p$ blocks are required, each of even length at least two. Thus $l\ge p$.
+
+Call the first two and last two positions the end positions. With $P_\pm(z)=\prod_{M_{ij}=\pm1}(z-x_j)$ let $L=P_+-P_-$. By Newton's identities $\deg L\le l-p$ because the first $p-1$ power sums agree. At $x_i$ the two logarithmic derivatives agree by \eqref{e:edge}. If $l=p$, $L$ is a nonzero constant and both derivatives must vanish at $x_i$, requiring nodes of each sign on both sides. Thus $l\ge p+1$ at the end positions, giving $m\ge2p+3$.
+
+\step{The possible sign patterns.}
+Consider a left end position with $l=p+1$. One sign has all its nodes above $x_i$, so the common logarithmic derivative $c$ is negative. Since $L'(x_i)=cL(x_i)$, $L$ must be linear, and its root $\lambda=x_i-1/c$ lies strictly between $x_i$ and the smallest node of that sign. This follows by writing $-c$ as a sum of more than one positive reciprocal distance.
+
+Index only the support in increasing order from one. At the support nodes $L$ is nonzero, since the two polynomials have disjoint roots. Its sign flips between consecutive support nodes $j,j+1$ exactly when $j$ is even and the two signs differ. With equal signs the opposite polynomial has no root in the closed interval. For opposite signs, say $+,-$, evaluate $-P_-$ at the first and $P_+$ at the second. Counting roots to the right of the second gives relative sign $(-1)^{2l-j-1}$. Interchanging the signs gives the same rule.
+
+Write $\tau(j)=(-1)^{\lfloor j/2\rfloor}$, beginning $+--++--+$. Since $l=p+1$, either all blocks have length two or just one has length four and the block signs alternate. A length-four block is $++--$ or $--++$.
+If $x_i$ is below the support, the root bound applies to both signs and $\lambda$ is below the support as well. There is no flip of $L$, excluding a length-four block by its middle boundary. Positions $2a,2a+1$ have equal signs, so the row can be oriented as $\tau$. If there is one smaller support node, the first two support signs must coincide. Otherwise $\lambda$ would be in the first gap, giving a flip at an odd boundary. With the first two signs equal, a length-two first block is impossible. Thus the first block has length four. With its initial signs chosen negative, it is $--{+}{+}$. Every subsequent block has length two with alternating block signs, beginning $+{-}$. This gives $\tau$ with just entries one and three negated, beginning $--{+}{+}{+}{-}$.
+
+The right ends obey the reversed rule, by negating the nodes. Still assuming $l=p+1$ for each row, we claim that two end rows cannot have the same support if both are exterior to it. Indeed their signs would be proportional since $\tau(2l+1-j)=(-1)^l\tau(j)$. The root $\lambda$ of $L$ would be common, impossible for opposite sides of the support. On one exterior interval the formula
+\[
+                  \lambda=z-\left(\sum_{M_{ij}=+1}\frac1{z-x_j}\right)^{-1}
+\]
+cannot hold at two points. The derivative of the right side is $1-\sum q_j^2/(\sum q_j)^2>0$ with $q_j=1/(z-x_j)$ all of one sign.
+
+\step{The two smallest orders.}
+If $m=2p+3$, the end rows have full support except at their own positions. With the indicated orientations the first two rows have difference $(1,1,0,-2,0,\ldots,0)$, whose partial sums have no sign change. This contradicts the test, which applies to any linear combination of rows giving a nonzero vector.
+
+Suppose $m=2p+4$. Every end row misses just one other position. By symmetry, two such rows missing one another have the same support. In particular positions $1,2$ cannot miss one another, nor can $1,m$ or $m-1,m$, by the external-support argument. Write $a,b$ for the omissions of rows $1,2$ respectively, with $3\le a\le m-1,\ 3\le b\le m$. Let $R,S_0$ denote these rows with the left orientations. The partial sums of $R-S_0$ through position four are nonnegative, beginning $1,2$. Indeed those of $R$ at positions three and four are in $\{0,1\},\{-1,0\}$, and those of $S_0$ are both in $\{-2,-1\}$.
+
+For $k\ge5$ both sign exceptions in $S_0$ have cancelled. With $T(j)=\sum_{h=1}^j\tau(h)$, the partial sums of $R,S_0$ are
+\[
+            T(k-1-[k\ge a]),\qquad T(k-1-[k\ge b]).
+\]
+Their difference vanishes except on $\min(a,b)\le k<\max(a,b)$, where it is $\tau(k-1)$ for $b<a$ and $-\tau(k-1)$ for $a<b$. For $k=5,6$ through $k=2p+1,2p+2$, the signs of $\tau(k-1)$ give $p-1$ alternating pairs beginning positive. For $b<a$ the last possible nonzero index is at most $2p+2$, so including the initial positive sign gives at most $p-2$ changes. Equality $a=b$ gives none. Hence $a<b$.
+
+Now the initial positive sign is followed by pairs beginning negative. We must reach the last of the $p-1$ pairs. Nor can we miss the first pair, since even allowing the extra index $2p+3$ for $b=m$, the list starting at seven begins positive and gives at most $p-2$ changes. Consequently $3\le a\le6$ and $m-2\le b\le m$. Reflecting, the omission at $m$ lies between $m-5$ and $m-2$, excluding 2 since $m\ge10$. Thus $b\ne m$. By reflection the omission at $m-1$ belongs to $\{1,2,3\}$. It cannot be 1 since $a\le6<m-1$. By symmetry it is 2 precisely when $b=m-1$, and otherwise it is 3 with $b=m-2$.
+
+\step{The last comparison.}
+Compare $S_0$ with row $V$ at $m-1$, oriented by the reversed rule to agree on $5\le j\le m-4$. In that range both have forward support index $j-1$ and no exceptions. On the first four positions $S_0=(-,0,-,+)$ while $V=(+,0,-,-)$ or $(+,-,0,-)$ according as its omission is 2 or 3. Thus $S_0-V$ starts with $(-2,0,0,2)$ or $(-2,1,-1,2)$. The partial sums of these four entries are all nonpositive and end at zero. At the other end the same computation applies in reverse up to sign, since the omissions mirror each other. The middle entries vanish. The partial sums change sign at most once, contrary to $p-1\ge2$.
+\end{proof}
+
+\section{A single pole in the neighbour sum}\label{s:pole}
+
+\begin{proposition}\label{p:recip}
+For $Y=A x^2=A'x^2$ there exist $F\in\mathbb Q(t)[z]$ of degree at most two and $c,\rho\in\mathbb Q(t)$ with $c\ne0$ such that
+\[
+           Y_i=F(x_i)+\frac{c}{x_i-\rho},\qquad x_i\ne\rho\quad(i\in S).
+\]
+In particular $U=(Y-F(x))/c$ is a common profile of cost at most two, equal to $1/(x-\rho)$ on $S$.
+\end{proposition}
+
+\begin{proof}
+Set $r=p-e\ge1$, $v=Mx^p$, $P(z)=\prod_{i\in S}(z-x_i)$. Equations \eqref{e:edge} and \eqref{e:num} give a nonzero polynomial $L$ of degree at most $r-1$ with $P'(x_i)v_i=L(x_i)$ on $S$. Write $H=zL$, $h=\deg H$, $Z=\{i\in S:H(x_i)=0\}$. Thus $1\le h\le r$ and $|Z|\le r-1$.
+
+For every common profile $W$ of cost $d_0$ there is a polynomial $Q_W$ satisfying
+\[
+        Q_W(x_i)=H(x_i)W_i\quad(i\in S),\qquad \deg Q_W\le r+d_0 .
+\]
+Indeed $\sum_i x_i^{a+1} W_i v_i=0$ for $0\le a\le n-2-p-d_0$ by \eqref{e:join}, taking $x^a W$ and $x^{p-1}$ at the two roots. Apply \eqref{e:num}, using ordinary interpolation when the bound is at least $m-1$.
+
+\step{Rational form.}
+Write $Q_j=Q_{Y^j}$ of degree at most $r+2j$ and take $Q_0=H$. This uses the profile of a single leaf of weight two and Lemma~\ref{l:second}. Reduce $Q_1/H=B/C$ with coprime polynomials and put $k=\max(\deg C,\deg B-2)$. We have $0\le k\le r$. The equalities $C Q_j=B Q_{j-1}$ hold at all nodes on $S$, including $Z$. They hold identically for
+\[
+       1\le j\le b=\left\lfloor\frac{m-r-k-1}{2}\right\rfloor,
+\]
+because the degrees are at most $r+2j+k<m$. Here $b\ge2$ by $m\ge2p+5$ and $k\le r\le p$. Iteration gives $Q_b=H(B/C)^b$, so $C^b$ divides $H$. For $B\ne0$ we have
+\[
+           b\deg C\le h,\quad h+b(\deg B-\deg C)\le r+2b,
+           \quad bk\le r .
+\]
+For $k\ge2$ Lemma~\ref{l:msize} gives $bk\ge k(r+3-k)/2>r$, since $(k-2)r+3k-k^2\ge k$. Hence $k\le1$. In the zero numerator case we take $C=1$ and $k=0$ directly.
+
+\step{Removing exceptional nodes.}
+Suppose a common profile $W$ of cost at most $\max(e+2,3)$ vanishes on $S\setminus Z$. For $i\in Z$ multiply by a polynomial in $x$ of degree at most $|Z|-1\le r-2$ separating $i$ from the other positions of $Z$ and taking value one at $i$. The resulting profile $\widehat W$ has cost at most $p+1$, and $M(x\widehat W)=x_iW_i M e_i$. For $1\le a\le n-p-3$, joining to $x^{a-1}$ in \eqref{e:join} gives zero at cost at most $p+a+2$. Thus if $W_i\ne0$, the signed column $M e_i$ has zero power sums through degree $n-p-3$, including the zero power by balance. Since
+\[
+             n-p-3\ge m-p-3\ge\lfloor(m-1)/2\rfloor ,
+\]
+Newton's identities give identical positive and negative node multisets, impossible for a nonzero column. Thus $W$ vanishes on all of $S$. Apply this to $C(x)Y-B(x)$ of cost at most three. It follows that $Y_i=B(x_i)/C(x_i)$ on all of $S$, with nonzero denominator by coprimality.
+
+Also, any common profile $W$ of cost at most $e+2$ with binary values on $S$ is constant there. Indeed $Q_W(Q_W-H)$ vanishes at all $m$ nodes and has degree at most $2p+4<m$. Therefore $Q_W=0$ or $H$, giving constancy on $S\setminus Z$. The preceding paragraph extends it to all $S$ by subtracting that constant.
+
+\step{Excluding a quadratic.}
+Suppose $Y=F(x)$ on $S$ with $\deg F\le2$. Begin with $R=\supp(Y-F(x))$ outside $S$. The unit vectors on $R$ are common profiles of cost at most $1+|R|$, by multiplying the difference by separating polynomials of degree at most $|R|-1$. Maintain this property while enlarging $R$ as follows.
+
+For $i\in R$, adjoining a root and dividing by $x_i$ gives the common binary profile $Ae_i=A'e_i$ of cost at most $2+|R|$. It is constant on $S$, say equal to $\eta_i$. Subtract this constant everywhere and clear the entries on $R$ with the available unit vectors. If the remaining support $T$ is nonempty, use separating polynomials again to obtain the unit vectors on $T$ at cost at most $1+|R|+|T|$. Enlarge $R$ by $T$ and repeat. All new indices remain outside $S$.
+
+At termination, each $i\in R$ is joined to all or none of $K=V(G)\setminus R$ according to $\eta_i$. For $B_0=A[K]$ and $g=(tI-B_0)^{-1}\ind$ the walk equation now gives
+\[
+      x|_K=\lambda g,\qquad \lambda=1+\sum_{i\in R}\eta_i x_i,\qquad
+      \lambda^2 B_0g^2=F(\lambda g)-\Big(\sum_{i\in R}\eta_i x_i^2\Big)\ind .
+\]
+The scalar $\lambda$ tends to one, so $g$ has distinct entries. This contradicts Lemma~\ref{l:rigid} on the induced graph of order at least $m$.
+
+\step{Excluding a cubic.}
+If $Y$ is cubic in $x$ on $S$ with nonzero leading coefficient, $x^a$ there is the restriction of a common profile of cost at most $\lceil 2a/3\rceil$. For $a=3j+b$ with $0\le b<3$, use $x^bY^j$ and subtract lower powers by induction. Take such profiles for $x^{a-1}$ and $x^{p-1}$, $1\le a\le m-1$. The cost including the joining edge in \eqref{e:join} is at most
+\[
+  \left\lceil\frac{2(m-2)}3\right\rceil+
+  \left\lceil\frac{2(p-1)}3\right\rceil+2
+                      \le\frac{2m+2p+4}3<m\le n .
+\]
+Thus $(x^a)^\top Mx^p=0$ throughout that range, as $M$ ignores all coordinates outside $S$. Together with balance this forces $v=0$. Hence $C$ is linear, and polynomial division proves the proposition.
+\end{proof}
+
+\section{Positive and reciprocal moments}\label{s:twoends}
+
+Keep the profile $U$ from Proposition~\ref{p:recip}. Define
+\[
+  s=\min\{a\ge1:MU^a\ne0\},\qquad \delta=[\rho=0],\qquad
+  q=\min(p,2s+1+2\delta).
+\]
+Here $s$ exists by distinctness on $S$, and the equality defining $\delta$ is in the rational function field.
+
+\subsection{Bounds in a single row}
+
+In a changed row $i$ let $l_i$ denote the number of entries of each sign and let $P_+,P_-$ be the monic polynomials on the respective nodes. We may use $x$ or any variable obtained by a common invertible affine change, transforming $\rho$ accordingly. With $l=l_i$,
+\begin{equation}\label{e:reverse}
+ \deg(P_+-P_-)\le l-p,\qquad
+ (z-\rho)^s\mid P_+-\lambda P_-,\qquad
+ \lambda=P_+(\rho)/P_-(\rho).
+\end{equation}
+The first bound uses ordinary powers. The second follows by writing $P_\pm(\rho+z)/P_\pm(\rho)$ as a product of factors $1-z/(x_j-\rho)$ and using the first $s-1$ reciprocal powers. In particular $s\le l$ by Newton's identities. Recall also that $(P_+/P_-)'(x_i)=0$ by \eqref{e:edge}.
+
+For $\lambda=1$ the two bounds imply $l\ge p+s$. For $\lambda\ne1$, if $l-p\le s-3$, the consecutive derivatives of orders $l-p+1$ and $l-p+2$ of $P_-$ vanish at $\rho$. This contradicts strict interlacing for a real polynomial with distinct real roots, so in all cases
+\begin{equation}\label{e:rowbound}
+                          l_i\ge p+s-2 .
+\end{equation}
+If $\rho$ is exterior to the entire interval of nodes then $l_i\ge p+s-1$ since even one such derivative cannot vanish there.
+
+\begin{lemma}\label{l:exterior}
+For an exterior pole, the rows at the minimum and maximum nodes each satisfy $l_i\ge p+s$. Thus $m\ge2p+2s+1$.
+\end{lemma}
+\begin{proof}
+Fix either extreme row $i$ and use $l=l_i$. Translate and if necessary reflect so that the pole becomes zero and the nodes $y_j$ are positive. If $l=p+s-1$, then $\lambda\ne1$ and \eqref{e:reverse} forces $P_+-Q=(\lambda-1)C_s$, where $Q=P_-$ and $C_s$ is its Taylor polynomial at zero through degree $s-1$. Write $b_a$ for the roots of $Q$, let $Q_a(z)=Q(z)/(z-b_a)$ and denote Taylor truncation through degree $k$ at zero by $T_k$, with $T_{-1}=0$. Since $Q'=\sum_a Q_a$, we have
+\[
+  C_s'=\sum_a T_{s-2}Q_a,\qquad
+  C_s=(z-b_a)T_{s-2}Q_a-b_a z^{s-1}[w^{s-1}]Q_a(w)
+\]
+for each $a$, where $[w^h]$ extracts a coefficient. Consequently
+\begin{equation}\label{e:taylor}
+  (C_s/Q)'(z)=\frac{z^{s-1}}{Q(z)}
+             \sum_a \frac{b_a [w^{s-1}]Q_a(w)}{z-b_a}.
+\end{equation}
+All $b_a$ are positive. As $s\le l$, each coefficient in the sum is nonzero and has sign $(-1)^{l-s}$. At $z=y_i$ the denominators have a common strict sign. This contradicts $(P_+/Q)'(y_i)=0$. This proof only used the moment identities of the chosen row. In particular we may increase $p$ for that row whenever its ordinary powers agree further.
+\end{proof}
+
+\subsection{A numerator with a high multiplicity root}
+
+Choose a common profile $W$ of cost at most $q-1$ with $v=M(xW)\ne0$. Use $W=x^{p-1}$ whenever $p=q$. Otherwise take $W=U^s$ for $\rho\ne0$, since $xU^s=U^{s-1}+\rho U^s$ on $S$, and take $W=U^{s+1}$ for $\rho=0$. Define
+\[
+  N=n-1-q,\quad J=\lfloor(n-q-2)/2\rfloor,\quad
+  P(z)=\prod_{i\in S}(z-x_i),\quad L(z)=P(z)\sum_{i\in S}\frac{v_i}{z-x_i}.
+\]
+Equation \eqref{e:join} gives
+\begin{equation}\label{e:laurent}
+   \sum_{i\in S}v_ix_i^a=0\quad(0\le a\le N),\qquad
+   \sum_{i\in S}\frac{x_i v_i}{(x_i-\rho)^j}=0\quad(1\le j\le J).
+\end{equation}
+The latter uses $U^j$ at the other end, at total cost at most $q+1+2j$. Since $v$ sums to zero, $zL=P\sum_i x_i v_i/(z-x_i)$. Thus
+\begin{equation}\label{e:factor}
+  L\ne0,\qquad \deg L\le q-e-1,\qquad (z-\rho)^J\mid zL .
+\end{equation}
+The quotient $(zL)/P$ has vanishing derivatives of orders zero through $J-1$ at the pole. In particular for $\rho\ne0$ we have $J\le q-e-1$, or $m\le3q-3e+1$.
+
+\subsection{Ruling out an exterior pole}
+
+\begin{lemma}\label{l:internal}
+For sufficiently large real $t$, $\min_{i\in S}x_i<\rho<\max_{i\in S}x_i$. In particular $\rho\ne0$.
+\end{lemma}
+\begin{proof}
+Suppose all nodes lie strictly on one side. Write $y_i=\sigma(x_i-\rho)>0$ with $\sigma=\pm1$ and put $K=J-\delta$. This is nonnegative since $n\ge2p+5$ and $q\le p$. From \eqref{e:laurent}, $v$ is orthogonal to the powers of $y$ with exponents $-K,\ldots,N$. Indeed for $\rho\ne0$ use $x_i=(x_i-\rho)+\rho$ successively, while $\rho=0$ loses one reciprocal power. In the case $j=1$ the ordinary zero moment is available by balance.
+
+We have
+\begin{equation}\label{e:laurentbound}
+                          N+K\le m-D-1 .
+\end{equation}
+As before, at most $m-D$ gaps can have nonzero partial sum because the sums vanish on every degree. The derivatives of Laurent polynomials in the allowed range span $N+K$ distinct powers on the positive half-line. Any nonzero combination of $b+1$ distinct powers has at most $b$ positive zeros with multiplicity, by dividing by the smallest power and using Rolle's theorem inductively. If the partial sums have only $b<N+K$ sign changes, choose a nonzero combination of $b+1$ derivative powers vanishing at $b$ separating points as in the proof of \eqref{e:plower}. There are $b$ homogeneous equations in $b+1$ coefficients, so a nonzero combination exists. Its prescribed roots must be simple with no further positive root. Orienting the signs and summing the integrals by parts gives a contradiction as before.
+
+Hence $q-e\ge J+D-\delta$. Substitution of $N=n-1-q$, $n=m+e$ and $2J\ge n-q-3$ yields $m\le3q-3e-2D+2\delta+3$. By Lemma~\ref{l:exterior},
+\begin{equation}\label{e:exterior}
+             2(p-q)+(2s+1+2\delta-q)+3e+2D\le4\delta+3 .
+\end{equation}
+This excludes $\delta=0$. Indeed $3e+2D\ge5$ for $e\ge1$, and $e=0$ requires at least two degrees. For $\delta=1$ the only possibilities are $(e,D)=(0,2),(0,3),(1,2)$. Here $D=1$ with $e\le1$ was excluded in the proof of Lemma~\ref{l:second} independently of $p$.
+
+\step{Recovering degree profiles.}
+Now $U=1/x$ on $S$. For $e=0$, $A(xU)=d$ is a common profile of cost three. For $e=1$, $xU-\ind$ is a common profile of cost three supported on the unique unchanged label. In either case $M(xU)=0$ because $xU=\ind$ on $S$, so $A(xU)$ is common. For $e=1$ write $xU-\ind=\xi e_r$ at the unique unchanged label $r$. If $\xi\ne0$, adjoining a root gives $\xi x_r A e_r$ at cost four. Dividing by $x_r$ gives $A(xU-\ind)$ at the same cost. Subtract this correction, or zero when $\xi=0$, from $A(xU)$ to obtain $d$ at cost at most four.
+
+Choose a smallest degree class $C$ on $S$ of size $b$. We have $2\le b\le\lfloor m/D\rfloor$ by \eqref{e:degker}. Interpolate its indicator on $S$ in $d$, at cost $d_*=(3+e)(D-1)$. Joining to $W$ and using degree balance gives
+\[
+             \sum_{i\in C} v_i x_i^a=0\qquad (0\le a\le n-1-q-d_*).
+\]
+In all three cases $n-q-d_*\ge b$.
+\begin{itemize}
+\item For $(0,2)$ use $m\ge2q+5$, so $m-q-3\ge\lfloor m/2\rfloor$.
+\item For $(0,3)$, $2q+5\le m\le3q-1$, hence $q\ge6$ and $m-q-6\ge q-1\ge\lfloor m/3\rfloor$.
+\item For $(1,2)$, \eqref{e:exterior} forces $p=q=2s+3$ and the two size bounds give $m=3q-2$. Thus $q\ge7$ and $n-q-4=2q-5\ge\lfloor m/2\rfloor$.
+\end{itemize}
+Consequently $v$ vanishes on $C$ by interpolation. Apply \eqref{e:laurentbound} after dropping that entire class, with $m-b$ positions and $D-1$ degrees. We obtain $b\le q-e-J+2-D$. Since $m\ge2p+2s+1\ge3q-2$, we have $J\ge q-2$. This leaves only $e=0$, $D=b=2$ and $J=q-2$. Thus $m=3q-2$ or $3q-1$, forcing $p=q$ by the same lower bound.
+
+In this case $v=Mx^p$. Class $C$ includes an end node where the positive power identities now hold through $p$. Lemma~\ref{l:exterior} applied to this row with $p+1$ gives $m\ge2p+2s+3\ge3q$, a contradiction.
+\end{proof}
+
+\section{A narrow range of orders and degrees}\label{s:limit}
+
+We now have $\rho\ne0$, $m\le3q-3e+1$ and $q=\min(p,2s+1)$. Since $n\ge14$, it follows that $q\ge5$, $p\ge5$ and $s\ge2$.
+
+\begin{lemma}\label{l:endrows}
+At each of the first two and last two positions in increasing order on $S$, the number of entries of each sign satisfies $l_i\ge p+s-1$.
+\end{lemma}
+\begin{proof}
+We first record a derivative fact. Let $Q$ be monic of degree $l$ with distinct real roots $b_a$ and set $Q_a(z)=Q(z)/(z-b_a)$. If $Q^{(k)}(0)=0$ for $1\le k<l$, all $Q_a^{(k)}(0)$ are nonzero and of the same sign. Indeed set $T=Q_a^{(k-1)}$. Then $Q^{(k)}=(z-b_a)T'+kT$. At the extrema of $T$, and near the two infinities, this has the sign of $T$. Since $T$ has only simple real roots, the zeros of $Q^{(k)}$ alternate strictly with those of $T'$, beginning and ending with zeros of $Q^{(k)}$. Thus the sign of $T'$ at the given root depends only on its index among the roots of $Q^{(k)}$. This includes the case of constant $T'$.
+
+Use the shifted coordinates $y_j=x_j-\rho$. The node $z=y_i$ at any of the four positions lies outside the range of at least one sign group, whose polynomial we name $Q$. Denote the other polynomial by $B$. Suppose $l_i=p+s-2$, the minimum in \eqref{e:rowbound}. Equation \eqref{e:reverse} forces
+\[
+  \lambda=B(0)/Q(0)\ne1,\qquad Q^{(s-1)}(0)=0,\qquad
+  B-Q=(\lambda-1)C_s ,
+\]
+where $C_s$ is the Taylor polynomial of $Q$ through degree $s-1$. Equation~\eqref{e:taylor}, valid for roots of either sign, and \eqref{e:edge} give
+\[
+     0=\sum_a\frac{b_a Q_a^{(s-1)}(0)}{b_a-z} .
+\]
+Here $[w^{s-1}]Q_a(w)=Q_a^{(s-1)}(0)/(s-1)!$ and $z\ne0$. But $\sum_a b_a Q_a(w)=wQ'(w)-l_i Q(w)$ implies $\sum_a b_a Q_a^{(s-1)}(0)=0$. Adding this to $z$ times the last displayed sum gives
+\[
+               \sum_a \frac{b_a^2 Q_a^{(s-1)}(0)}{b_a-z}=0 .
+\]
+All terms have one strict sign by the derivative fact and the choice of group. This proves the lemma.
+\end{proof}
+
+It follows that $m\ge2p+2s-1$. Together with $m\le3q-3e+1$ this gives $e\le1$ and hence $D\ge2$. Equality in the lower bound on $m$ would make both end rows change at every other position of $S$. For such a row its own degree class on $S$ must have odd size and every other class even size by \eqref{e:degker}. The two end degrees differ, ruling this out. Comparing the strengthened bound to the upper bound gives $2(p-q)+(2s+1-q)+3e\le2$. Thus
+\begin{equation}\label{e:sizes}
+ \begin{gathered}
+     e=0,\quad n=m=2p+2s+j,\quad
+     j\ge0,\quad 2(p-q)+(2s+1-q)+j\le2,\\
+     3q-1\le n\le3q+1,\qquad
+     p+s-1\le d_i\le n-p-s,\qquad 2\le D\le j+2.
+ \end{gathered}
+\end{equation}
+To obtain the order interval use $p\ge q$ and $2s\ge q-1$ for the lower bound. The degree bounds use the two extreme rows of $M$, since each has at least $p+s-1$ neighbours and at least that many non-neighbours in the original graph.
+
+\step{Counting unchanged pairs.}
+Set
+\[
+           E=A+A'-(\ind\ind^\top-I),\qquad \eta_i=2d_i-(n-1).
+\]
+Then $E$ has entries $\pm1$ on unchanged off-diagonal pairs and zero elsewhere. Each row has sum $\eta_i$ and at most $k=j+3\le5$ nonzeros by \eqref{e:rowbound}. For $C$ with $M\ind_C=0$, put $z_i=(E\ind_C)_i$. We have
+\begin{equation}\label{e:spread}
+       |z_i|+|\eta_i-z_i|\le k,\qquad
+       2(A\ind_C)_i=|C|-[i\in C]+z_i .
+\end{equation}
+At fixed degree and fixed membership of $C$, the possible $z_i$ occupy an interval of length at most $k$ with fixed parity. Thus the spread of the neighbour count in $C$ is at most $\lfloor k/2\rfloor\le2$.
+
+\step{Rescaling.}
+From now on $S$ is the entire vertex set. We use the rescaled coordinates
+\[
+  \epsilon=1/t,\qquad R=t^2\rho-t,\qquad
+  X=t^2 x-t\ind=d+\epsilon\ell+\epsilon^2 f+\epsilon^3 h+\cdots ,
+\]
+where $\ell=A d$, $f=A\ell$ and $h=A f$. Since $R$ is rational and lies between the extreme $X_i$, its limit $R_0$ exists and is finite. We now rescale $Y$ by $t^2$, so that
+\begin{equation}\label{e:scaleY}
+    Y=t^2 A x^2=2X-d+\epsilon^2 A X^2,\qquad
+    Y_i=\alpha X_i^2+\beta X_i+\gamma+\frac{\tau}{X_i-R}
+\end{equation}
+with rational function coefficients, by Proposition~\ref{p:recip}. Furthermore $M$ annihilates all walk columns, each degree indicator, $X^a$ for $0\le a\le p-1$ and $(X-R)^{-1}$ by $s\ge2$.
+
+Let $\Pi(z)=\prod_i(z-X_i)$. By \eqref{e:factor} and the affine change of variable there is a nonzero vector in the image of $M$ of the form
+\begin{equation}\label{e:scaledv}
+        v_i=\frac{(X_i-R)^J\Lambda(X_i)}{\Pi'(X_i)},\qquad
+        \deg\Lambda\le q-1-J,\qquad
+        J=\begin{cases}
+           q-1,& n=3q,3q+1,\\
+           q-2,& n=3q-1 .
+        \end{cases}
+\end{equation}
+In fact each $X_i-R=t^2(x_i-\rho)$ and $\Pi'(X_i)=t^{2(n-1)}P'(x_i)$ for the $P$ of Section~\ref{s:twoends}. We can freely rescale $v$ by a common nonzero rational function. In particular take $\Lambda=1$ whenever constant. The exceptional order $3q-1$ requires $p=q=2s+1$, $j=0$ and $D=2$. Whenever $M$ annihilates a vector, $v$ is orthogonal to it by symmetry. In particular $v$ sums to zero over each degree, and every nonempty set whose indicator lies in $\ker M$ has size at least two since no column of $M$ vanishes.
+
+\section{The limit of the pole}\label{s:limitdegree}
+
+The variables $X_i$ tend to the integer degrees. Our objective is to show that $R$ approaches one of the same integers. We use residues only for rational functions. In \eqref{e:scaledv} each $v_i$ is the residue of
+\begin{equation}\label{e:differential}
+               \omega_\epsilon=\frac{(z-R)^J\Lambda(z)}{\Pi(z)}\,\dd z
+\end{equation}
+at $X_i$. If nodes coalesce, sums of residues can be passed to the limit by integrating on small fixed circles separating their limits. We also do this after affine changes of variable in the differential and multiplication by common nonzero scalars. In each application rational functions converge uniformly on the circles because the limiting denominators are nonzero there. We give the following two useful tests.
+
+\begin{lemma}\label{l:prim}
+Let $a_1<\cdots<a_r$ be real with $r\ge2$, and let $m_i$ be positive integers of sum $B$. Fix an integer $0\le K\le B-2$. Let $u$ be real and different from all $a_i$. If
+\[
+                        \frac{(z-u)^K\,\dd z}{\prod_i(z-a_i)^{m_i}}
+\]
+has zero residue at every $a_i$, then $K>0$, $r=2$ and $a_1<u<a_2$.
+\end{lemma}
+\begin{proof}
+With $K=0$, the residue at $a_1$ is nonzero. After removing $(z-a_1)^{-m_1}$ every Taylor coefficient at $a_1$ has one strict sign. This works also for $u<a_1$, and reflection excludes $u>a_r$.
+
+Zero residues give a rational primitive vanishing at infinity by partial fractions, with denominator $T(z)=\prod_i(z-a_i)^{m_i-1}$ and numerator $N$ of degree at most $K-r+1$ by decay at infinity. If $r\ge3$, then $\deg N\le K-2$. Let $c$ be the value of the primitive at $u$. The polynomial $N-cT$ vanishes there to order $K+1$, so $c\ne0$. Thus $T^{(K-1)}$ has a multiple root at $u$ and is not the zero polynomial since $N-cT$ has degree at least $K+1$. Every multiple root of a derivative of a real-rooted polynomial is inherited from the original polynomial by iterating Rolle's theorem with multiplicities. This contradicts $T(u)\ne0$.
+\end{proof}
+
+\begin{lemma}\label{l:local}
+Let $a_1<\cdots<a_r$ be real with $r=2$ or $3$, and let $m_i$ be positive integers of sum $B$. For any real $u$ and integer $K\ge B$, the differential
+\[
+                      \frac{(z-u)^K\,\dd z}{\prod_i(z-a_i)^{m_i}}
+\]
+has a nonzero residue at some $a_i$.
+\end{lemma}
+\begin{proof}
+The same Taylor argument works for $u<a_1$. For $u=a_1$, cancel the factor there and use $a_2$, noting that $K-m_1\ge m_2$ even if no higher level remains. Reflect for $u\ge a_r$. Otherwise, after a possible reflection we may assume $a=a_1<u\le c=a_2$. Substitute $y=(z-a)/(z-c)$. Up to a nonzero constant the differential becomes
+\[
+ \frac{((a-u)+(u-c)y)^K}
+      {y^{m_1}(1-y)^{K-B+2}}
+ \prod_{i>2}\left(1-\frac{a_i-c}{a_i-a}\,y\right)^{-m_i}\dd y .
+\]
+Here $a-u<0$, $u-c\le0$, and $0<(a_i-c)/(a_i-a)<1$ for every $i>2$. The factor $(1-y)^{-(K-B+2)}$ has strictly positive Taylor coefficients at all orders. After removal of $y^{-m_1}$ the Taylor coefficients at zero therefore have a common strict sign. This proves the claim at $a$.
+\end{proof}
+
+\step{How to test successive walk counts.}
+Consider a degree class $C$ which splits for the first time at the coefficient of $\epsilon^k$ in $X$. Write $X_i=L_\epsilon+\epsilon^k Z_i$ on $C$, where $L_\epsilon$ is the common truncation and the $Z_i$ tend to $r\ge2$ levels $a_h$ of multiplicities $m_h$. Suppose $M$ annihilates the indicator of each level within $C$. Substitute $z=L_\epsilon+\epsilon^k w$ in \eqref{e:differential}. The denominator from outside $C$ tends to a nonzero constant. The factors from $C$ contribute $\epsilon^{k|C|}\prod_{i\in C}(w-Z_i)$, and $\dd z=\epsilon^k\dd w$. If $\Lambda=1$, the limiting differential after a common rescaling is
+\begin{equation}\label{e:zoom}
+          \frac{B_0(w)\,\dd w}{\prod_h (w-a_h)^{m_h}},
+          \qquad
+          B_0(w)=
+          \begin{cases}
+           (w-u)^J,&(R-L_\epsilon)/\epsilon^k\longrightarrow u\text{ finite},\\
+           1,&|(R-L_\epsilon)/\epsilon^k|\longrightarrow\infty .
+          \end{cases}
+\end{equation}
+All limiting residues must vanish. With constant numerator this is impossible at the lowest level. In particular such a split is impossible away from degree $R_0$. With the other numerator it is impossible if $|C|\le J$ and $r\le3$ by Lemma~\ref{l:local}. The constant-numerator argument also works when $\Lambda$ is linear and the entire numerator has a nonzero constant limit in $w$ after rescaling.
+
+\begin{proposition}\label{p:atdegree}
+The limit $R_0$ is one of the degrees.
+\end{proposition}
+\begin{proof}
+Suppose otherwise. For $D\ge3$, $\Lambda=1$. The residue sums over each degree vanish, so
+\[
+           \frac{(z-R_0)^J\,\dd z}{\prod_a(z-a)^{m_a}},
+                 \qquad m_a=|\{i:d_i=a\}|
+\]
+has zero residues at all degrees, contradicting Lemma~\ref{l:prim}. We may assume precisely two degrees $u,w$.
+
+\step{The first split.}
+We have $M\ell=0$ because $\ell$ is a walk column, and $M(d\ell)=0$ by the coefficient of $\epsilon$ in $MX^2=0$. Thus $M$ annihilates $\ell$ restricted to each degree. Polynomial division gives
+\[
+           M\left(\frac{(X-u)^2(X-w)^3}{X-R}\right)=0
+\]
+since $p\ge5$ and $s\ge2$. The coefficient of $\epsilon^2$ shows that $M$ annihilates $\ell^2$ restricted to degree $u$, as $R_0\ne u$. Interchange $u$ and $w$ for the other restriction. By \eqref{e:spread} the neighbour count in either degree class takes at most three values on a fixed degree. Hence so does $\ell$, and interpolation shows $M$ annihilates each joint $(d,\ell)$ class indicator.
+
+Some degree, say $u$, must split according to $\ell$, since otherwise $\ind,d$ span an $A$-invariant space and all equally degreed vertices have identical walk rows. By \eqref{e:zoom} we need a linear $\Lambda$, so $n=3q-1$, $j=0$ and we may take $\Lambda(z)=z-\lambda$. Now \eqref{e:spread} allows only two levels $l_1<l_2$ on the splitting class $C$, of respective sizes $a,b\ge2$. Set $\mu=(\lambda-u)/\epsilon$. On substituting $z=u+\epsilon y$ in \eqref{e:differential}, the rescaled numerator from $\Lambda$ is $y-\mu$. If $|\mu|\to\infty$, dividing by $\mu$ would give a nonzero constant limiting numerator and a contradiction. Since $\mu$ is rational, it has a finite limit. Vanishing of the residue at $l_1$ gives
+\[
+        \lim\mu=l_1+\frac{a-1}{a+b-2}(l_2-l_1)
+\]
+by expanding $(y-\lim\mu)/(y-l_2)^b$ through order $a-1$ there. This is strictly between the two levels. Since $\lambda\to u$, degree $w$ cannot split by the same reasoning.
+
+\step{The next walk count.}
+There are now three classes $C_1,C_2,C_3$ for $(d,\ell)$ with $C_3$ of degree $w$. The vector $\ell$ lies in the span of $\ind,d,\ind_{C_1}$. On each class $f=A\ell$ has at most two values by \eqref{e:spread}. We claim $M$ annihilates $f$ restricted to each class.
+
+Indeed $Mf=0$ because $f$ is a walk column, and $M(df)=0$ by order two in $X^2$, using $M\ell^2=0$. Thus $M$ annihilates $f$ restricted to each degree. Order three in $X^2,X^3$ gives
+\[
+             M(dh+\ell f)=0,\qquad M(d^2 h+2d\ell f)=0,
+\]
+as $M\ell^3=0$. Use $d^2=(u+w)d-uw\ind$, $Mh=0$ and $M(d\ell f)=uM(\ell f)$ by constancy of $\ell$ on degree $w$. We obtain $(u-w)M(\ell f)=0$. This separates the two levels on degree $u$ and proves the claim. It follows that $M$ annihilates the indicators of any further split by $f$.
+
+If $f$ varies on a class of degree $a_0$ and second count $l_0$, use $z=a_0+\epsilon l_0+\epsilon^2 y$ in \eqref{e:differential}. The factor $(z-R)^J$ tends to a nonzero constant. The same holds for $z-\lambda$ at $a_0=w$, and after division by $\epsilon$ at $a_0=u$ by the strict interior limit of $\mu$. Denominator factors outside the class tend to nonzero constants after division by $\epsilon$ for those of the same degree, and directly for the others. The limiting numerator is therefore constant and nonzero up to scaling, impossible at the lowest $f$ level. Thus $f$ is constant on the three classes. Their indicator space, spanned by $\ind,d,\ell$, is $A$-invariant. This contradicts distinct walk rows and proves the proposition.
+\end{proof}
+
+\section{Orders \texorpdfstring{$3q$ and $3q+1$}{3q and 3q+1}}\label{s:mono}
+
+In this section $n\ge3q$, so $\Lambda=1$ and $J=q-1$. Write $u=R_0$, a degree by Proposition~\ref{p:atdegree}, and $b=m_u$. The limiting differential
+\[
+                 \frac{(z-u)^J\,\dd z}{\prod_a (z-a)^{m_a}}
+\]
+has zero residues at every degree. If $b>J$, cancellation leaves constant numerator over at least two distinct poles, impossible at the lowest. Thus $b\le J$. When $D\ge3$ equality is likewise impossible, and Lemma~\ref{l:prim} applied to the $D-1$ remaining poles and $K=J-b$ gives $D=3$ with $u$ the middle degree. In every case the test \eqref{e:zoom} excludes a first split into two or three levels on any degree if their indicators are annihilated by $M$.
+
+\subsection{Two degrees}
+
+Let $W$ be the class of the other degree $w$, of size $a$, and let $C$ denote the class of $u$. By \eqref{e:spread}, $\ell$ takes at most three values on each. As before $M$ annihilates $\ell$ restricted to each degree. It annihilates $\ell^2$ globally by taking order two in $(X-u)^2(X-w)^2$, whose coefficient is $(u-w)^2\ell^2$, since $p\ge5$.
+
+For each value $c$ of $\ell$ on $W$ write $V_c=\sum_{i\in W,\ell_i=c}v_i$ and define $U_c$ similarly on $C$. Substituting $z=w+\epsilon y$ into \eqref{e:differential} gives
+\[
+ \lim_{\epsilon\to0}\epsilon^{a-1} V_c
+   =(w-u)^{J-b}\mathop{\rm Res}_{y=c}
+            \frac{\dd y}{\prod_{i\in W}(y-\ell_i)} .
+\]
+On $C$ use $z=u+\epsilon y$ to see $U_c=O(\epsilon^{J-b+1})$ since $R-u=O(\epsilon)$, with the estimates obtained on circles about each level. The sums of $v$ against $\ind_W,\ind_W\ell,\ell^2$ vanish. Thus the limits on $W$ have zero moments of orders zero, one and two, since the $\ell^2$ contribution from $C$ tends to zero after scaling. All these residues vanish by interpolation on at most three values. A split on $W$ is impossible at its lowest level, so $\ell$ is constant on $W$.
+
+Consequently $M$ annihilates $\ell^2$ restricted to $C$. Interpolating on $C$ gives the level indicators in the kernel of $M$. By \eqref{e:zoom} there is no split there either. Now $\ind,d$ span an invariant space, contradicting distinctness.
+
+\subsection{Three degrees}
+
+Let $L<u<H$ be the degrees and put $\Delta=H-L\in\{2,3\}$ by \eqref{e:sizes}. Define $B=A d^2$. By \eqref{e:scaleY}, $Y=2X-d+\epsilon^2 A X^2$ and
+\[
+             P_\epsilon(X_i)=(X_i-R)Y_i
+\]
+for a polynomial of degree at most three over the rational function field.
+
+\step{At most one degree can split at the second walk count.}
+Suppose $\ell$ varies on degree $v_0$. Choose three nodes with distinct degrees and a fourth at $v_0$ with different $\ell$ from the node already there. On this pair the secant slope of $Y$ as a function of $X$ tends to two, since the difference in $X$ has order exactly one in $\epsilon$. The corresponding secant for $P_\epsilon$ has slope tending to $v_0+2(v_0-u)$. The three value conditions and the secant condition give a linear system with nonsingular limit. Its homogeneous limit would require a cubic vanishing at all three degrees and doubly at $v_0$. Thus the coefficients are analytic at zero. From the three values,
+\[
+           P_0(z)=(z-u)(z+\alpha_0(z-L)(z-H)).
+\]
+Equating $P'_0(v_0)$ to the limiting slope gives $\alpha_0=0$ if $v_0=u$ and $\alpha_0=1/(v_0-w)$ if $v_0$ is outer and $w$ the other outer degree. These three possibilities are mutually exclusive. In particular $M$ annihilates $\ell$ restricted to $v_0$, since $\ell$ is constant on the other two degrees.
+
+If $v_0=u$, expand
+\[
+ P_\epsilon(z)-z(z-R)=\epsilon N_1(z)+\epsilon^2N_2(z)+\cdots,\qquad
+ R=u+\epsilon r_1+\cdots .
+\]
+On degree $u$ the left side at $X_i$ equals $(X_i-R)(Y_i-X_i)$ of order at least two. Thus $N_1(u)=0$ and
+\[
+              (\ell_i-r_1)\ell_i=N'_1(u)\ell_i+N_2(u).
+\]
+There are at most two levels. Interpolation gives their indicators in the kernel of $M$, so \eqref{e:zoom} excludes this split.
+
+\step{An outer degree cannot split at the second walk count.}
+Suppose $v_0$ is outer. The quotient $F_\epsilon(z)=P_\epsilon(z)/(z-R)$ is analytic near $v_0$ at $\epsilon=0$ and $F'_0(v_0)=2$, $F''_0(v_0)/2=\alpha_0=1/(v_0-w)$. Comparing order two in $Y_i=F_\epsilon(X_i)$ on degree $v_0$ cancels $2f_i$ on both sides, giving
+\begin{equation}\label{e:outerquad}
+                B_i=\alpha_0\ell_i^2+\beta_0\ell_i+\gamma_0
+\end{equation}
+for constants $\beta_0,\gamma_0$.
+
+For $0\le a\le2$, $M$ annihilates $X^aY$ by polynomial division into a polynomial of degree at most four and a multiple of $(X-R)^{-1}$. Thus $\epsilon^2 M(X^a A X^2)=M(X^a d)$. For $a=1,2$, order two in $M X^{a+1}=0$ gives
+$M(d^a f)=-\frac{a}{2}M(d^{a-1}\ell^2)$. Equating coefficients at the same order in the preceding identity yields
+\[
+   M(d^a B)=M\left(a d^a f+\binom{a}{2}d^{a-1}\ell^2\right)
+             =-\tfrac a2 M(d^{a-1}\ell^2).
+\]
+Also $MB=0$. Hence $M(g(d)B)=-\tfrac12 M(g'(d)\ell^2)$ for every polynomial $g$ of degree at most two. Choose $g$ with value one at $v_0$ and zero at the other two degrees. By \eqref{e:outerquad} and the restricted first moment,
+\[
+      \left(\alpha_0+\tfrac12 g'(v_0)\right)
+                   M(\ind_{\{d=v_0\}}\ell^2)=0 .
+\]
+This scalar is nonzero since $g'(v_0)=1/(v_0-u)+1/(v_0-w)$ has the sign of $\alpha_0$.
+
+Write $n_C(i)=(A\ind_C)_i$ and use a degree or degree range to denote the corresponding set. On degree $v_0$,
+\[
+ \begin{aligned}
+     \ell_i&=L v_0+(u-L)n_{\ge u}(i)+(H-u)n_H(i),\\
+     B_i-v_0^3-(u+v_0)(\ell_i-v_0^2)&=(w-v_0)(w-u)n_w(i).
+ \end{aligned}
+\]
+The spread of $\ell$ is at most $2\Delta$ by \eqref{e:spread}. Also $n_w$ is a quadratic in $\ell$ with leading coefficient $-1/(\Delta^2(w-u))$. Interpolating on any three distinct integer levels, the product of their three pairwise differences must be divisible by $\Delta^2$, since multiplication by that product makes the leading coefficient integral.
+
+For $\Delta=2$, any four integers in an interval of length four contain three consecutive values or are a translate of $\{0,1,3,4\}$. In the first case a triple has difference product of absolute value two, and in the second a triple gives six. Neither is divisible by four. For $\Delta=3$, the differences have magnitude at most six, so divisibility by nine requires two of the differences to be divisible by three. Thus the three numbers agree modulo three. If there are at least three levels they must all agree modulo three, permitting at most three in the interval.
+
+There are therefore at most three levels in either case. The restricted moments of orders zero, one and two show that $M$ annihilates all their indicators. Again \eqref{e:zoom} excludes the split.
+
+\step{The third walk count.}
+We have proved $\ell$ constant on each of the three degrees. If $\ell$ is affine in $d$, the space spanned by $\ind,d$ is invariant and gives a contradiction. Otherwise $\ind,d,\ell$ span the degree indicator space.
+
+On a fixed degree the differences between any two neighbourhood count vectors satisfy
+\[
+             (u-L)\,\delta n_u+(H-L)\,\delta n_H=0,
+\]
+where $\delta n$ denotes the difference of the two counts. The coefficients are relatively prime since $0<u-L<H-L\in\{2,3\}$. Hence $\delta n_u$ is divisible by $H-L$. By \eqref{e:spread} there are at most two values of $n_u$, so at most two neighbourhood count vectors and at most two values of $f=A\ell$ on the degree. Now $M$ annihilates $f$ and also $df,d^2f$ by order two in $X^2,X^3$, since $\ell^2$ is constant on each degree. Interpolation gives all restricted first moments of $f$, then all its level indicators within each degree. Applying \eqref{e:zoom} at order two forces $f$ constant on each degree. Thus the degree indicator space is invariant under $A$, again impossible.
+
+\section{The exceptional order \texorpdfstring{$3q-1$}{3q-1}}\label{s:last}
+
+It remains to exclude $n=3q-1$. By \eqref{e:sizes} and \eqref{e:scaledv},
+\[
+    p=q=2s+1,\qquad J=2s-1,\qquad j=0,\qquad
+    n=2p+2s,\qquad \deg\Lambda\le1 .
+\]
+There are exactly two degrees, $p+s-1$ and $p+s$. Write $a=R_0$ for
+the degree given by Proposition~\ref{p:atdegree}, and $b$ for the other
+one. Their multiplicities $m_a,m_b$ are at least two.
+We need the extra unit in the following bound because the factor
+$\Lambda$ in \eqref{e:scaledv} may now be linear.
+
+\begin{lemma}\label{l:many}
+The degree at the limiting pole occurs at least $J+1=2s$ times.
+\end{lemma}
+\begin{proof}
+Choose the extreme node $X_i$ at the end of degree $b$. Its row has
+$l=p+s-1$ entries of each sign by Lemma~\ref{l:endrows} and $2l\le n-1$.
+Form the two monic sign polynomials $P,Q$ on the $X$-coordinates.
+By degree balance, each sign occurs $u$ times at degree $a$ for some
+integer $u$. In particular
+\[
+             Q(z)\ \longrightarrow\ Q_0(z)=(z-a)^u(z-b)^{l-u}
+\]
+coefficientwise. By \eqref{e:reverse}, $\deg(P-Q)\le s-1$ and
+$(z-R)^s$ divides $P-\lambda Q$, where $\lambda=P(R)/Q(R)$.
+Since $P\ne Q$, we have $\lambda\ne1$, and therefore
+\[
+ P-Q=(\lambda-1)C,\qquad
+ C(z)=\sum_{\nu=0}^{s-1}\frac{Q^{(\nu)}(R)}{\nu!}(z-R)^\nu .
+\]
+
+Suppose $u\le s-1$. Then $l-u\ge p$, so $Q$ has roots tending to $b$.
+Write $Q_0=(z-b)H$ with $H=(z-a)^u(z-b)^{l-u-1}$. On truncating
+$(z-a)H-(b-a)H$ at order $s-1$ about $a$ and evaluating at $b$, all
+terms except the last cancel. Thus
+\[
+             \lim_{\epsilon\to0} C(X_i)
+       =-(b-a)^s\frac{H^{(s-1)}(a)}{(s-1)!}\ne0.
+\]
+The coefficient is nonzero by the binomial theorem, since
+$u\le s-1\le l-1$. In particular $C'(X_i)/C(X_i)$ stays bounded.
+By \eqref{e:edge} the derivative of $P/Q$ at $X_i$ is zero, so
+\[
+       \frac{C'(X_i)}{C(X_i)}=\frac{Q'(X_i)}{Q(X_i)}
+                        =\sum_{Q(y)=0}\frac{1}{X_i-y}.
+\]
+All summands have the same strict sign and some are unbounded.
+This contradiction gives $u\ge s$, whence $m_a\ge2s$.
+\end{proof}
+
+\begin{lemma}\label{l:leaves}
+The second walk count $\ell$ is constant on the class of degree $a$.
+\end{lemma}
+\begin{proof}
+At the first two and last two nodes, Lemma~\ref{l:endrows} gives
+exactly $p+s-1$ entries of each sign in $M$. Hence each such row of
+$E$ has a single nonzero entry, at a position denoted by $r(i)$, of
+sign $\eta_i=2d_i-(n-1)\in\{-1,1\}$. Call these four positions leaves
+of the graph of unchanged pairs.
+
+The two leaves at either end have the same second walk count.
+Indeed $m_a,m_b$ have the same parity. In each degree class a row of $M$
+has an even number of nonzero entries by \eqref{e:degker}. After excluding
+the diagonal and the one unchanged neighbour, the two remaining class
+sizes must therefore both be even. Thus $r(i)$ has degree $d_i$ when
+both multiplicities are even, and the other degree when both are odd.
+By \eqref{e:spread}, the two leaves of the same degree have equal
+neighbour counts in each class, as required.
+
+For distinct $i,k$ let $S(i,k)=(Y_i-Y_k)/(X_i-X_k)$, using
+\eqref{e:scaleY}. Since $Ax=A'x$ and $Ax^2=A'x^2$,
+\begin{align*}
+ E x&=(2t+1)x-(2+\ind^\top x)\ind,\\
+ 2 A x^2&=E x^2+(\ind^\top x^2)\ind-x^2 .
+\end{align*}
+For two leaves of equal degree, subtracting their first equations gives
+$\eta_i(x_{r(i)}-x_{r(k)})=(2t+1)(x_i-x_k)$.
+Factoring the difference of squares in the second equations now yields
+\[
+ S(i,k)=\tfrac12\big[(2t+1)(x_{r(i)}+x_{r(k)})-(x_i+x_k)\big]
+                 \longrightarrow 2 .
+\]
+This holds even when $X_i-X_k$ tends to zero to high order.
+Across degrees the slope tends to one by \eqref{e:scaleY}.
+
+Let $i,k$ be the leaves of degree $a$ and $u,w$ those of degree $b$.
+Put $D_h=X_h-R$. The rational expression in \eqref{e:scaleY} gives
+\[
+      S(i,k)=\alpha(X_i+X_k)+\beta-\frac{\tau}{D_iD_k}.
+\]
+Combining four slopes eliminates the polynomial terms and gives
+\[
+  S(i,k)+S(u,w)-S(i,u)-S(k,w)
+           =-\frac{\tau}{D_iD_k}\,
+              \frac{(D_u-D_k)(D_w-D_i)}{D_uD_w}
+           \longrightarrow 2 .
+\]
+Since $D_u,D_w\to b-a\ne0$ and $D_i,D_k\to0$, we have
+$\tau/(D_iD_k)\to-2$. In particular $\tau/(D_iD_u)$ and
+$\tau/(D_uD_w)$ tend to zero. Subtracting $S(i,u)$ from $S(u,w)$
+then gives $\alpha\to1/(b-a)$.
+
+If some $h$ of degree $a$ had $\ell_h\ne\ell_i$, then $X_h-X_i$ would
+have order exactly one in $\epsilon$. This would give $S(i,h)\to2$
+by the first expression for $Y$ in \eqref{e:scaleY}. On the other hand
+\[
+  S(i,h)-S(i,k)=\alpha(X_h-X_k)
+                     -\frac{\tau}{D_iD_k}\left(\frac{D_k}{D_h}-1\right).
+\]
+Thus $D_k/D_h\to1$. Since $D_h=O(\epsilon)$ this implies
+$X_k-X_h=o(\epsilon)$, contradicting $\ell_k=\ell_i\ne\ell_h$.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{t:main}]
+If $\ell$ is also constant at degree $b$, the space spanned by $\ind,d$
+is $A$-invariant, impossible since both degrees repeat. Thus degree $b$
+splits according to $\ell$. By \eqref{e:spread} with $j=0$ the number of
+neighbours in the class of $a$ takes at most two values on degree $b$.
+As $\ell_i=b d_i+(a-b)(A\ind_{\{d=a\}})_i$, there are exactly two
+levels, $c_1<c_2$, of multiplicities $b_1,b_2$. Since $M\ell=0$ and
+$M$ annihilates both degree indicators, Lemma~\ref{l:leaves} implies
+that $M$ annihilates the indicators of both levels. The residues
+in \eqref{e:differential} sum to zero on each level.
+
+By multiplying $\Lambda$ by an integral power of $\epsilon$, we may assume
+it has a finite nonzero polynomial limit $\Lambda_0$ of degree at most one.
+If $\Lambda_0(b)\ne0$, substitute $z=b+\epsilon y$ in
+\eqref{e:differential}. Multiplying the resulting differential by
+$\epsilon^{m_b-1}$, with $\dd z=\epsilon\,\dd y$, gives the limit
+\[
+        \frac{(b-a)^{J-m_a}\Lambda_0(b)\,\dd y}
+                    {(y-c_1)^{b_1}(y-c_2)^{b_2}}
+\]
+on small circles about the two levels. Its residue at $c_1$ is nonzero
+by the binomial expansion, a contradiction. Hence $\Lambda_0(z)$ is a
+nonzero multiple of $z-b$.
+
+Return to the original variable $z$. Up to a nonzero constant the limit
+of \eqref{e:differential} on circles about $a$ and $b$ is now
+\[
+              \frac{\dd z}{(z-a)^{m_a-J}(z-b)^{m_b-1}} .
+\]
+Both exponents are positive by Lemma~\ref{l:many} and $m_b\ge2$.
+The residue at the smaller degree is nonzero, contradicting degree
+balance. This excludes $n=3q-1$. Section~\ref{s:mono} excluded the other
+two orders allowed by \eqref{e:sizes}, completing the proof.
+\end{proof}
+
+\section{Scope and verification}\label{s:scope}
+
+Two uses of distinctness in the counting argument are worth isolating.
+In \eqref{e:edge} distinct walk rows separate the poles contributed by
+different vertices. In Section~\ref{s:pole} they allow interpolation at
+individual vertices, even outside the changed set $S$.
+Lemma~\ref{l:weighted} itself allows arbitrary repetitions. It would be
+useful to know whether a single duplicated row can be handled by
+distinguishing its two occurrences using counts of larger rooted
+patterns. The proof here gives no general deduction for repeated rows.
+
+The printed proof uses McKay's census~\cite{mckay}. The Lean~4.8.0
+formalization proves Theorem~\ref{t:main} for all $n\ge3$ independently
+of that census. It uses exact power series and treats small orders
+directly. See \texttt{Kelly.kelly\_ulam} in \texttt{KellyUlam.lean}
+and the proof guide for the differences between the arguments.
+As a check on the counting formulas, one may evaluate them at
+$t=23$ on graphs of orders three through seven. Independently relabel
+each card, permute the deck, recover the walk values by the polynomial
+identities of Lemma~\ref{l:input}, and apply the two recurrences in
+Lemma~\ref{l:weighted}. Comparison with direct enumeration on the original
+graphs gave agreement for all 8,869 entries tested on 29 inputs. The
+supplementary programs record these inputs by deterministic generation
+and check further instances of the algebraic identities. The original Lean~4
+supplement checks eight integer deductions, including the three possible
+orders in \eqref{e:sizes}, conditional on their stated inequalities.
+None of these checks is used to infer a general identity from samples.
+
+To reproduce the numerical tests, run \texttt{python3 -B run\_checks.py}
+in the extracted verification supplement, using Python~3.10 or later.
+With Lean~4.14.0 on the search path, append \texttt{-{}-lean} to check
+\texttt{SizeChecks.lean} as well. The driver compares each run with its
+saved transcript. See the separate Lean project for formal proof instructions.
+
+\section*{Acknowledgements}
+The author acknowledges extensive assistance from GPT-6.3 Astra / OpenAI
+Codex in developing the mathematical arguments, identifying related work,
+writing and running verification programs, checking the proof in sections,
+and drafting and revising the manuscript. The Lean formalization was also developed with AI assistance.
+The project has not yet received independent external review.
+
+\begin{thebibliography}{10}
+\bibitem{bs}
+M. Bartha and A. S. Shuva,
+\href{https://www.cs.ubbcluj.ro/journal/studia-mathematica/archive/2014-4/04-bartha-shuva-final.pdf}{Reconstructing graphs from a deck of all distinct cards},
+\emph{Stud. Univ. Babe\c{s}-Bolyai Math.} \textbf{59} (2014), 443--455.
+
+\bibitem{far}
+A. Farrugia, Explicit reconstruction of graphs from walk matrices of corank two,
+preprint (2026), \href{https://arxiv.org/abs/2612.33579v1}{arXiv:2612.33579v1}.
+
+\bibitem{gm}
+C. D. Godsil and B. D. McKay,
+\href{https://users.cecs.anu.edu.au/~bdm/papers/SpectralReconstructibility.pdf}{Spectral conditions for the reconstructibility of a graph},
+\emph{J. Combin. Theory Ser. B} \textbf{30} (1981), 285--289.
+
+\bibitem{hag}
+E. M. Hagos,
+\href{https://doi.org/10.37236/1490}{The characteristic polynomial of a graph is reconstructible from the characteristic polynomials of its vertex-deleted subgraphs and their complements},
+\emph{Electron. J. Combin.} \textbf{7} (2000), R12.
+
+\bibitem{kelly}
+P. J. Kelly, \href{https://msp.org/pjm/1957/7-1/pjm-v7-n1-p14-p.pdf}{A congruence theorem for trees},
+\emph{Pacific J. Math.} \textbf{7} (1957), 961--968.
+
+\bibitem{ls}
+F. Liu and J. Siemons,
+\href{https://doi.org/10.1007/s10801-021-01065-3}{Unlocking the walk matrix of a graph},
+\emph{J. Algebraic Combin.} \textbf{55} (2022), 663--690.
+Theorem numbers refer to \href{https://arxiv.org/abs/1911.00062}{arXiv:1911.00062}.
+
+\bibitem{lv}
+W. Lv, F. Liu, W. Wang and W. Wang,
+\href{https://doi.org/10.1016/j.dam.2025.08.007}{Which graphs are determined by their total number of walks?}
+\emph{Discrete Appl. Math.} \textbf{378} (2026), 337--347.
+
+\bibitem{mckay}
+B. D. McKay,
+\href{https://arxiv.org/abs/2102.01942}{Reconstruction of small graphs and digraphs},
+\emph{Australas. J. Combin.} \textbf{83} (2022), 448--457.
+
+\bibitem{vz}
+O. Verbitsky and M. Zhukovskii,
+\href{https://doi.org/10.4230/LIPIcs.ESA.2023.100}{Canonization of a random graph by two matrix-vector multiplications},
+in \emph{31st Annual European Symposium on Algorithms},
+LIPIcs \textbf{274} (2023), 100:1--100:13.
+Extended version \href{https://arxiv.org/abs/2312.03686v3}{arXiv:2312.03686v3}.
+
+\bibitem{wwg}
+W. Wang, W. Wen and S. Guo,
+\href{https://doi.org/10.37236/13610}{A characterization of generalized cospectrality of rooted graphs with applications in graph reconstruction},
+\emph{Electron. J. Combin.} \textbf{32} (2025), P4.33.
+
+\bibitem{zy}
+C. Zhu and Q. Yue,
+A characterization of walk-matrix equivalence at corank two via reciprocal WQH switching,
+preprint (2026), \href{https://arxiv.org/abs/2609.36895v2}{arXiv:2609.36895v2}.
+\end{thebibliography}
+\end{document}

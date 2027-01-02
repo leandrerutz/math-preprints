@@ -1,10 +1,10 @@
 # The Kelly–Ulam reconstruction conjecture for graphs with distinct walk sequences
 
-[Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · Preprint · 28 December 2026
+[Leandre Rutz](https://orcid.org/0009-0003-7637-1553) · Preprint · Version 2 · 2 January 2027
 
-[Zenodo DOI 10.5281/zenodo.25721868](https://doi.org/10.5281/zenodo.25721868)
+[Zenodo DOI 10.5281/zenodo.25904337](https://doi.org/10.5281/zenodo.25904337)
 
-[Download PDF](https://zenodo.org/records/25721868/files/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.pdf?download=1) · [LaTeX source](paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.tex) · [Verification guide](verification/README.md) · [Download the checks](The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences-verification.zip)
+[Download PDF](https://zenodo.org/records/25904337/files/Kelly-Ulam.pdf?download=1) · [LaTeX source](Kelly-Ulam.tex) · [Lean proof](KellyLean.zip) · [Numerical supplement](Numerical-supplement.zip)
 
 The Kelly–Ulam reconstruction conjecture asks whether a finite simple graph on at least three vertices is determined, up to isomorphism, by the multiset of its unlabelled vertex-deleted subgraphs. This multiset is the vertex deck.
 
@@ -19,16 +19,14 @@ The paper proposes a proof when the rows of the walk matrix are pairwise distinc
 
 ## Verification
 
-Run the following from the `kelly-ulam` directory with Python 3.10 or later. Adding `--lean` checks eight integer deductions with Lean 4.14.0. The Python examples and Lean deductions cover parts of the argument. The full theorem has not been formalized.
+[Download the complete Lean 4.8.0 proof](KellyLean.zip) and start with `KellyLean/README.md`. The main theorem is `Kelly.kelly_ulam`. The formal proof uses formal power series and handles small orders directly. The printed proof follows a different argument in places.
 
-```sh
-python3 -B verification/run_checks.py
-python3 -B verification/run_checks.py --lean
-```
+[Download the numerical supplement](Numerical-supplement.zip) for the five Python checks and eight arithmetic Lean checks. These are separate from the full formal proof.
 
-The LaTeX source includes the bibliography. Compile it with `tectonic paper/The-Kelly-Ulam-Reconstruction-Conjecture-for-Graphs-with-Distinct-Walk-Sequences.tex`. The [checksums](SHA256SUMS) cover the paper, source and verification files.
+The [paper](paper/) and [verification](verification/) directories preserve the original Version 1 materials. The current Version 2 files are linked above.
 
 ## Authorship and AI assistance
+
 
 Leandre Rutz directed the research throughout, focusing on walk counts across vertex-deleted subgraphs. He used OpenAI Codex (GPT-6.3 Astra) to propose key ideas, develop and check the mathematical arguments, identify related work and write and run the verification programs. Codex also drafted the manuscript and helped refine its structure and wording.
 
